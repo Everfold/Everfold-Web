@@ -1,0 +1,124 @@
+{
+  "skills": {
+    "baseline-status": {
+      "commit": "b6e4c16b9ada0fad4792a4305dbcad78ac893823",
+      "computedHash": "4670003828ff4ea29d2f54cb4bde796ce0a42867cba541d75ecf2664f696063c",
+      "skillPath": ".agents/skills/web-baseline/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance-src",
+      "sourceType": "github"
+    },
+    "coherence-auditor": {
+      "commit": "b6e4c16b9ada0fad4792a4305dbcad78ac893823",
+      "computedHash": "355e44d6ed2b9665dcaeeeec75e3b81782df5d30b1fa7ca9983a4767d1e41ac4",
+      "skillPath": ".agents/skills/coherence-auditor/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance-src",
+      "sourceType": "github"
+    },
+    "dev-prompt-canary": {
+      "commit": "b6e4c16b9ada0fad4792a4305dbcad78ac893823",
+      "computedHash": "926ca890834cdbcb683869e93963457395ccc62e2f45ab695aa99567c3fce24e",
+      "skillPath": ".agents/skills/dev-prompt-canary/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance-src",
+      "sourceType": "github"
+    },
+    "grader-replay": {
+      "commit": "b6e4c16b9ada0fad4792a4305dbcad78ac893823",
+      "computedHash": "f2cb1c33e508676c80a9d4c90804e3b2a68eb9fd642cc5dbf38a3b13e8cc5db3",
+      "skillPath": ".agents/skills/grader-replay/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance-src",
+      "sourceType": "github"
+    },
+    "modern-web-guidance": {
+      "commit": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
+      "computedHash": "3bbe99737af239ef4acf33763f7cdf2c9695a0f9a46d07597908a264708d7002",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github"
+    },
+    "nightly-eval-investigation": {
+      "commit": "b6e4c16b9ada0fad4792a4305dbcad78ac893823",
+      "computedHash": "14f6fd2ba19b58ed552bd48e7d57a58bdc70129ca02cf54ff35397b82772977b",
+      "skillPath": ".agents/skills/nightly-eval-investigation/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance-src",
+      "sourceType": "github"
+    },
+    "project-coding-standards": {
+      "commit": "b6e4c16b9ada0fad4792a4305dbcad78ac893823",
+      "computedHash": "251422f2d4f2319d7e09d4d5e91be7f5b43d6e0a034999217cb60d8c90d2a9ae",
+      "skillPath": ".agents/skills/project-coding-standards/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance-src",
+      "sourceType": "github"
+    },
+    "project-discipline-guides": {
+      "commit": "b6e4c16b9ada0fad4792a4305dbcad78ac893823",
+      "computedHash": "9b9c8c6bca0193b1bf26dd4357c06413aab087d11f131d18f116c53f2196579a",
+      "skillPath": ".agents/skills/project-discipline-guides/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance-src",
+      "sourceType": "github"
+    },
+    "project-evals": {
+      "commit": "b6e4c16b9ada0fad4792a4305dbcad78ac893823",
+      "computedHash": "cd2d83db997e695dba8a870a2aa093a16d44ca579db25fa332bc52cfe657f98e",
+      "skillPath": ".agents/skills/project-evals/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance-src",
+      "sourceType": "github"
+    },
+    "project-features": {
+      "commit": "b6e4c16b9ada0fad4792a4305dbcad78ac893823",
+      "computedHash": "b9f832ac44934d62fcd78e05688cd2b470146f353830f27a24d7fd487e75fd91",
+      "skillPath": ".agents/skills/project-features/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance-src",
+      "sourceType": "github"
+    },
+    "project-guide-validation": {
+      "commit": "b6e4c16b9ada0fad4792a4305dbcad78ac893823",
+      "computedHash": "aa7826fd6eacf4fa4d9e3549c4570eb3ea0b50b61c407b51c40b623a9f572446",
+      "skillPath": ".agents/skills/project-guide-validation/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance-src",
+      "sourceType": "github"
+    },
+    "project-guides": {
+      "commit": "b6e4c16b9ada0fad4792a4305dbcad78ac893823",
+      "computedHash": "cdb45ee6920cb80099aa1888c7cd6f9d1c5bcc771e67a7856b538e58227792f2",
+      "skillPath": ".agents/skills/project-guides/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance-src",
+      "sourceType": "github"
+    },
+    "project-maintenance": {
+      "commit": "b6e4c16b9ada0fad4792a4305dbcad78ac893823",
+      "computedHash": "e174846ddf34f904a9e7cf5ab32b2c6de33309303f32690cc330acb7c6250a26",
+      "skillPath": ".agents/skills/project-maintenance/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance-src",
+      "sourceType": "github"
+    },
+    "project-use-cases": {
+      "commit": "b6e4c16b9ada0fad4792a4305dbcad78ac893823",
+      "computedHash": "3c508eeaae7e4adae5a410b58f1b5d378d33e31cbaa659455e9ab9a11d857e82",
+      "skillPath": ".agents/skills/project-use-cases/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance-src",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-native-skills": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "4c160f1f4e623b989cadb71f42a0813be574d172acf5e32a6411c87f3e28c05a",
+      "skillPath": "skills/react-native-skills/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-view-transitions": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "d5bdffc1f132ae0d6d9260c260ae206d48cd83cb148e3e3b75fc1a3b94b249fa",
+      "skillPath": "skills/react-view-transitions/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
