@@ -94,4 +94,37 @@ test.describe("Everfold Agent Workbench", () => {
       "light dark",
     );
   });
+
+  test("switches language between zh-CN and English reactively and persists across reload", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/");
+
+    await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+    await page.getByRole("link", { name: "设置" }).click();
+    await expect(page.getByRole("heading", { name: "外观主题" })).toBeVisible();
+
+    await page.getByText("English", { exact: true }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.getByRole("heading", { name: "Appearance" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Agents" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Runs & approvals" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Settings" })).toBeVisible();
+
+    await page.getByRole("link", { name: "Everfold" }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(
+      page.getByRole("heading", { name: "What should the Agent work on today?" }),
+    ).toBeVisible();
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(
+      page.getByRole("heading", { name: "What should the Agent work on today?" }),
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: "Switch UI language" }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+    await expect(page.getByRole("heading", { name: "今天想让 Agent 协助什么？" })).toBeVisible();
+  });
 });
