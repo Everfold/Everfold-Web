@@ -1,6 +1,6 @@
 <script lang="ts">
-  import './page.css';
-  import Header from './Header.svelte';
+  import "./page.css";
+  import Header from "./Header.svelte";
 
   let user = $state<{ name: string }>();
 </script>
@@ -8,9 +8,9 @@
 <article>
   <Header
     {user}
-    onLogin={() => (user = { name: 'Jane Doe' })}
+    onLogin={() => (user = { name: "Jane Doe" })}
     onLogout={() => (user = undefined)}
-    onCreateAccount={() => (user = { name: 'Jane Doe' })}
+    onCreateAccount={() => (user = { name: "Jane Doe" })}
   />
 
   <section class="storybook-page">
@@ -47,7 +47,7 @@
         Storybook tutorials
       </a>
       . Read more in the
-      <a href="https://storybook.js.org/docs" target="_blank" rel="noopener noreferrer">docs</a>
+      <a href="https://storybook.js.org/docs" target="_blank" rel="noopener noreferrer"> docs </a>
       .
     </p>
     <div class="tip-wrapper">
