@@ -59,6 +59,7 @@ test.describe("Everfold Agent Workbench", () => {
 
     const inspector = page.getByRole("complementary", { name: "检查器面板" });
     await expect(inspector).toBeVisible();
+    await expect(page.getByRole("separator", { name: "调整检查器宽度" })).toBeVisible();
     await expect(inspector.getByText(/AfterSeqQuery/)).toBeVisible();
 
     await inspector.getByRole("tab", { name: /执行日志/ }).click();

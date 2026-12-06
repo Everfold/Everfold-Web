@@ -51,7 +51,7 @@
 </script>
 
 <aside
-  class="fixed inset-y-0 right-0 z-30 flex w-full flex-col border-l border-border bg-surface shadow-lg sm:w-[430px] lg:static lg:w-[440px] lg:shrink-0 lg:shadow-none xl:w-[480px]"
+  class="fixed inset-y-0 right-0 z-30 flex w-full flex-col border-l border-border bg-surface shadow-lg sm:w-[430px] lg:static lg:h-full lg:w-full lg:shadow-none"
   aria-label="检查器面板"
 >
   <header class="flex items-center justify-between border-b border-border px-4 py-2.5">
