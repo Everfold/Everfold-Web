@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { SemanticStatus } from "#lib/agent/types";
+  import { t, type MessageKey } from "#lib/i18n/index.svelte";
 
   interface Props {
     status: SemanticStatus;
@@ -10,14 +11,14 @@
 
   let { status, label, showLabel = false, class: className = "" }: Props = $props();
 
-  const defaultLabels: Record<SemanticStatus, string> = {
-    idle: "空闲",
-    thinking: "思考中",
-    running: "执行中",
-    waiting: "待审批",
-    success: "已完成",
-    error: "失败",
-    cancelled: "已取消",
+  const statusKeys: Record<SemanticStatus, MessageKey> = {
+    idle: "status.idle",
+    thinking: "status.thinking",
+    running: "status.running",
+    waiting: "status.waiting",
+    success: "status.success",
+    error: "status.error",
+    cancelled: "status.cancelled",
   };
 
   const dotColors: Record<SemanticStatus, string> = {
@@ -30,7 +31,7 @@
     cancelled: "bg-ink-muted",
   };
 
-  let displayLabel = $derived(label ?? defaultLabels[status]);
+  let displayLabel = $derived(label ?? t(statusKeys[status]));
 </script>
 
 <span

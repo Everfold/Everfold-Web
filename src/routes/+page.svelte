@@ -6,27 +6,31 @@
   import type { ExecutionMode } from "#lib/agent/types";
   import Composer from "#lib/components/chat/Composer.svelte";
   import StatusDot from "#lib/components/ui/StatusDot.svelte";
+  import { t } from "#lib/i18n/index.svelte";
 
   const store = getWorkspaceContext();
   let mode = $state<ExecutionMode>("plan");
 
-  const starterPrompts = [
+  let starterPrompts = $derived([
     {
-      title: "审查 Rust Axum SSE 路由并生成补丁",
-      desc: "检查断线续传参数与反代 KeepAlive 心跳，输出最小 Diff",
+      id: "starter-1",
+      title: t("home.starter1Title"),
+      desc: t("home.starter1Desc"),
       agentId: "everfold-coder",
     },
     {
-      title: "排查生产容器内存升高并建议操作",
-      desc: "采集 RSS 分配热点，在高危修改前触发人工审批",
+      id: "starter-2",
+      title: t("home.starter2Title"),
+      desc: t("home.starter2Desc"),
       agentId: "everfold-ops",
     },
     {
-      title: "生成一个交互式指标监控 HTML 卡片",
-      desc: "采样 Gateway P95 延迟并在受限沙箱 iframe 中渲染预览",
+      id: "starter-3",
+      title: t("home.starter3Title"),
+      desc: t("home.starter3Desc"),
       agentId: "everfold-analyst",
     },
-  ];
+  ]);
 
   async function launchPrompt(prompt: string, chosenMode: ExecutionMode, agentId?: string) {
     const thread = store.createThread(agentId ?? store.selectedAgentId);
@@ -46,11 +50,11 @@
           store.mobileSidebarOpen = true;
         }}
         class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
-        aria-label="打开会话导航"
+        aria-label={t("home.openNav")}
       >
         <Menu class="h-4 w-4" />
       </button>
-      <span class="text-sm font-medium text-ink">新工作台会话</span>
+      <span class="text-sm font-medium text-ink">{t("home.headerTitle")}</span>
     </div>
 
     <StatusDot
@@ -60,7 +64,7 @@
           ? "running"
           : "error"}
       showLabel
-      label={store.config.mode === "demo" ? "演示模式" : "远端后端"}
+      label={store.config.mode === "demo" ? t("status.demoMode") : t("status.remoteBackend")}
     />
   </header>
 
@@ -68,14 +72,13 @@
     <div class="w-full max-w-[760px] space-y-6">
       <div>
         <h1 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-          今天想让 Agent 协助什么？
+          {t("home.greeting")}
         </h1>
         <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-          当前已连接 <span class="font-medium text-ink">{store.selectedAgent.name}</span>（<span
-            class="font-mono"
-          >
-            {store.selectedAgent.model}
-          </span>），支持流式推理、工具调用、人工审批与右侧 Artifact 沙箱预览。
+          {t("home.connectedDesc", {
+            agent: store.selectedAgent.name,
+            model: store.selectedAgent.model,
+          })}
         </p>
       </div>
 
@@ -91,7 +94,7 @@
       />
 
       <div class="grid gap-3 sm:grid-cols-3">
-        {#each starterPrompts as item (item.title)}
+        {#each starterPrompts as item (item.id)}
           <button
             type="button"
             onclick={() => void launchPrompt(item.title, "plan", item.agentId)}
@@ -104,7 +107,7 @@
             <div
               class="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-brand opacity-80 transition-opacity group-hover:opacity-100"
             >
-              <span>运行示例</span>
+              <span>{t("home.runSample")}</span>
               <ArrowRight class="h-3.5 w-3.5" />
             </div>
           </button>

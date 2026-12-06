@@ -1,4 +1,5 @@
 import * as v from "valibot";
+import { t } from "#lib/i18n/index.svelte";
 import { parseAgentEvent, parseAgentList } from "./schemas";
 import { streamSseEvents } from "./sse";
 import type { AgentEvent, AgentProfile, Artifact, ExecutionMode } from "./types";
@@ -67,20 +68,20 @@ export class HttpAgentClient implements AgentClient {
         return {
           ok: false,
           latencyMs,
-          message: `服务返回状态码 ${res.status}`,
+          message: t("agent.healthRemoteError", { status: res.status }),
         };
       }
       return {
         ok: true,
         latencyMs,
-        message: "后端服务响应正常",
+        message: t("agent.healthRemoteOk"),
       };
     } catch (err) {
       const latencyMs = Math.round(performance.now() - start);
       return {
         ok: false,
         latencyMs,
-        message: err instanceof Error ? err.message : "无法连接到后端服务",
+        message: err instanceof Error ? err.message : t("agent.healthRemoteUnreachable"),
       };
     }
   }
@@ -355,7 +356,7 @@ export class DemoAgentClient implements AgentClient {
     return Promise.resolve({
       ok: true,
       latencyMs: 4,
-      message: "本地演示模拟器就绪（零外部依赖）",
+      message: t("agent.healthDemoOk"),
     });
   }
 

@@ -4,6 +4,7 @@
   import CodeBlock from "#lib/components/chat/CodeBlock.svelte";
   import MarkdownRenderer from "#lib/components/chat/MarkdownRenderer.svelte";
   import { Button } from "#lib/components/ui/button";
+  import { t } from "#lib/i18n/index.svelte";
 
   interface Props {
     thread: Thread;
@@ -52,7 +53,7 @@
 
 <aside
   class="fixed inset-y-0 right-0 z-30 flex w-full flex-col border-l border-border bg-surface shadow-lg sm:w-[430px] lg:static lg:h-full lg:w-full lg:shadow-none"
-  aria-label="检查器面板"
+  aria-label={t("inspector.panelAria")}
 >
   <header class="flex items-center justify-between border-b border-border px-4 py-2.5">
     <div class="inline-flex rounded-lg border border-border bg-subtle/60 p-0.5" role="tablist">
@@ -66,7 +67,7 @@
           tab === "artifact" ? "bg-surface text-ink shadow-xs" : "text-ink-muted hover:text-ink",
         ]}
       >
-        Artifact 预览 ({artifactList.length})
+        {t("inspector.tabArtifact", { count: artifactList.length })}
       </button>
       <button
         type="button"
@@ -78,11 +79,11 @@
           tab === "logs" ? "bg-surface text-ink shadow-xs" : "text-ink-muted hover:text-ink",
         ]}
       >
-        执行日志 ({thread.eventLog.length})
+        {t("inspector.tabLogs", { count: thread.eventLog.length })}
       </button>
     </div>
 
-    <Button variant="ghost" size="icon" onclick={onClose} aria-label="关闭检查器">
+    <Button variant="ghost" size="icon" onclick={onClose} aria-label={t("inspector.closeAria")}>
       <X class="h-4 w-4" />
     </Button>
   </header>
@@ -93,16 +94,14 @@
         <div
           class="flex h-full flex-col items-center justify-center rounded-xl border border-dashed border-border p-6 text-center"
         >
-          <p class="text-sm font-medium text-ink">当前会话暂无 Artifact</p>
-          <p class="mt-1 text-[13px] text-ink-muted">
-            Agent 生成的代码文件、补丁 Diff 或 HTML 预览卡片会集中显示在这里。
-          </p>
+          <p class="text-sm font-medium text-ink">{t("inspector.emptyTitle")}</p>
+          <p class="mt-1 text-[13px] text-ink-muted">{t("inspector.emptyDesc")}</p>
         </div>
       {:else}
         <div class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             {#if artifactList.length > 1}
-              <label for="artifact-switcher" class="sr-only">切换 Artifact</label>
+              <label for="artifact-switcher" class="sr-only">{t("inspector.switchArtifact")}</label>
               <select
                 id="artifact-switcher"
                 value={activeArtifact.id}
@@ -126,7 +125,7 @@
 
             <Button variant="secondary" size="sm" onclick={downloadArtifact}>
               <Download class="h-3.5 w-3.5" />
-              <span>下载</span>
+              <span>{t("inspector.download")}</span>
             </Button>
           </div>
 
@@ -174,7 +173,7 @@
                 class="flex items-center gap-2 rounded-lg border border-border bg-subtle/50 px-3 py-2 text-[13px] text-ink-muted"
               >
                 <ShieldCheck class="h-4 w-4 shrink-0 text-brand" />
-                <span>运行于严格沙箱（sandbox="allow-scripts"），已隔离同源存储与 Cookie。</span>
+                <span>{t("inspector.sandboxNotice")}</span>
               </div>
               <iframe
                 title={activeArtifact.title}
@@ -193,10 +192,10 @@
                 >
                   {#if copiedLog}
                     <Check class="h-3.5 w-3.5 text-status-success" />
-                    <span>已复制</span>
+                    <span>{t("inspector.copied")}</span>
                   {:else}
                     <Copy class="h-3.5 w-3.5" />
-                    <span>复制日志</span>
+                    <span>{t("inspector.copyLog")}</span>
                   {/if}
                 </Button>
               </div>
@@ -208,11 +207,9 @@
       {/if}
     {:else}
       <div class="space-y-2">
-        <div class="text-[13px] text-ink-muted">
-          按事件序号（seq）持久化记录，断线重连后基于 Last-Event-ID 增量续传。
-        </div>
+        <div class="text-[13px] text-ink-muted">{t("inspector.logsDesc")}</div>
         {#if thread.eventLog.length === 0}
-          <p class="py-8 text-center text-sm text-ink-muted">暂无事件记录</p>
+          <p class="py-8 text-center text-sm text-ink-muted">{t("inspector.emptyLogs")}</p>
         {:else}
           <ul class="divide-y divide-border rounded-lg border border-border bg-code/50">
             {#each thread.eventLog as entry (`${entry.seq}-${entry.type}`)}

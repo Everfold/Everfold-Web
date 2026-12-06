@@ -1,11 +1,12 @@
 <script lang="ts">
   import { page } from "$app/state";
   import { resolve } from "$app/paths";
-  import { Activity, Bot, Plus, Settings, Trash2, X } from "@lucide/svelte";
+  import { Activity, Bot, Languages, Plus, Settings, Trash2, X } from "@lucide/svelte";
   import { getWorkspaceContext } from "#lib/agent/store.svelte";
   import type { SemanticStatus, Thread } from "#lib/agent/types";
   import { Button } from "#lib/components/ui/button";
   import StatusDot from "#lib/components/ui/StatusDot.svelte";
+  import { i18n, t } from "#lib/i18n/index.svelte";
 
   interface Props {
     mobileOpen?: boolean;
@@ -38,7 +39,7 @@
 {#if mobileOpen}
   <button
     type="button"
-    aria-label="关闭侧边栏"
+    aria-label={t("sidebar.closeSidebar")}
     onclick={onCloseMobile}
     class="fixed inset-0 z-30 bg-black/40 lg:hidden"
   ></button>
@@ -49,7 +50,7 @@
     "fixed inset-y-0 left-0 z-40 flex w-[272px] shrink-0 flex-col border-r border-border bg-surface transition-transform duration-200 lg:static lg:translate-x-0",
     mobileOpen ? "translate-x-0" : "-translate-x-full",
   ]}
-  aria-label="工作台导航"
+  aria-label={t("sidebar.navLabel")}
 >
   <div class="flex items-center justify-between border-b border-border px-4 py-3.5">
     <a
@@ -68,14 +69,14 @@
         <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" />
         <path d="M12 12 20 7.5M12 12v9M12 12 4 7.5" />
       </svg>
-      <span class="text-base font-semibold tracking-tight">Everfold</span>
+      <span class="text-base font-semibold tracking-tight">{t("app.brand")}</span>
     </a>
 
     <button
       type="button"
       onclick={onCloseMobile}
       class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
-      aria-label="收起导航"
+      aria-label={t("sidebar.collapseNav")}
     >
       <X class="h-4 w-4" />
     </button>
@@ -91,15 +92,17 @@
       }}
     >
       <Plus class="h-4 w-4" />
-      <span>新建会话</span>
+      <span>{t("sidebar.newThread")}</span>
     </Button>
   </div>
 
   <div class="flex-1 overflow-y-auto px-2 pb-3">
-    <div class="px-2 py-1.5 text-[13px] font-medium text-ink-muted">最近会话</div>
+    <div class="px-2 py-1.5 text-[13px] font-medium text-ink-muted">
+      {t("sidebar.recentThreads")}
+    </div>
 
     {#if sortedThreads.length === 0}
-      <p class="px-2 py-4 text-[13px] text-ink-muted">暂无历史会话</p>
+      <p class="px-2 py-4 text-[13px] text-ink-muted">{t("sidebar.emptyThreads")}</p>
     {:else}
       <ul class="space-y-0.5">
         {#each sortedThreads as thread (thread.id)}
@@ -126,7 +129,7 @@
             <button
               type="button"
               onclick={() => store.deleteThread(thread.id)}
-              aria-label={`删除会话 ${thread.title}`}
+              aria-label={t("sidebar.deleteThread", { title: thread.title })}
               class="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded text-ink-muted opacity-0 transition-opacity group-hover:opacity-100 hover:bg-surface hover:text-status-danger focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-brand"
             >
               <Trash2 class="h-3.5 w-3.5" />
@@ -137,7 +140,7 @@
     {/if}
   </div>
 
-  <nav class="border-t border-border p-2" aria-label="系统功能">
+  <nav class="border-t border-border p-2" aria-label={t("sidebar.systemNav")}>
     <a
       href={resolve("/agents")}
       onclick={onCloseMobile}
@@ -149,7 +152,7 @@
       ]}
     >
       <Bot class="h-4 w-4 shrink-0" />
-      <span>Agent 目录</span>
+      <span>{t("sidebar.agents")}</span>
     </a>
 
     <a
@@ -164,7 +167,7 @@
     >
       <span class="flex items-center gap-2.5">
         <Activity class="h-4 w-4 shrink-0" />
-        <span>运行与审批</span>
+        <span>{t("sidebar.runs")}</span>
       </span>
       {#if store.pendingApprovals.length > 0}
         <span
@@ -175,18 +178,31 @@
       {/if}
     </a>
 
-    <a
-      href={resolve("/settings")}
-      onclick={onCloseMobile}
-      class={[
-        "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
-        currentPath === resolve("/settings")
-          ? "bg-subtle text-ink"
-          : "text-ink-muted hover:bg-subtle/60 hover:text-ink",
-      ]}
-    >
-      <Settings class="h-4 w-4 shrink-0" />
-      <span>设置</span>
-    </a>
+    <div class="flex items-center gap-1">
+      <a
+        href={resolve("/settings")}
+        onclick={onCloseMobile}
+        class={[
+          "flex flex-1 items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
+          currentPath === resolve("/settings")
+            ? "bg-subtle text-ink"
+            : "text-ink-muted hover:bg-subtle/60 hover:text-ink",
+        ]}
+      >
+        <Settings class="h-4 w-4 shrink-0" />
+        <span>{t("sidebar.settings")}</span>
+      </a>
+
+      <button
+        type="button"
+        onclick={() => i18n.toggleLocale()}
+        aria-label={t("sidebar.switchLanguage")}
+        title={t("sidebar.switchLanguage")}
+        class="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-[13px] font-medium text-ink-muted transition-colors hover:bg-subtle/60 hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
+      >
+        <Languages class="h-3.5 w-3.5 shrink-0" />
+        <span>{i18n.resolvedLocale === "zh-CN" ? "EN" : "中"}</span>
+      </button>
+    </div>
   </nav>
 </aside>

@@ -2,6 +2,7 @@
   import { ArrowUp, Square } from "@lucide/svelte";
   import type { AgentProfile, ExecutionMode } from "#lib/agent/types";
   import { Button } from "#lib/components/ui/button";
+  import { t } from "#lib/i18n/index.svelte";
 
   interface Props {
     agents?: AgentProfile[];
@@ -20,7 +21,7 @@
     selectedAgentId = "",
     mode = $bindable<ExecutionMode>("plan"),
     isRunning = false,
-    placeholder = "描述任务目标、贴入日志或代码路径（Enter 发送，Shift+Enter 换行）…",
+    placeholder,
     onAgentChange,
     onModeChange,
     onSubmit,
@@ -31,6 +32,8 @@
   const uid = $props.id();
   const textareaId = `${uid}-composer-input`;
   const agentSelectId = `${uid}-agent-select`;
+
+  let resolvedPlaceholder = $derived(placeholder ?? t("composer.placeholder"));
 
   const modes: { value: ExecutionMode; label: string }[] = [
     { value: "chat", label: "Chat" },
@@ -63,12 +66,12 @@
   onsubmit={handleFormSubmit}
   class="rounded-2xl border border-border bg-surface p-3 shadow-xs focus-within:border-border-strong"
 >
-  <label for={textareaId} class="sr-only">向 Agent 发送指令</label>
+  <label for={textareaId} class="sr-only">{t("composer.label")}</label>
   <textarea
     id={textareaId}
     bind:value={prompt}
     onkeydown={handleKeydown}
-    {placeholder}
+    placeholder={resolvedPlaceholder}
     rows={2}
     class="composer-textarea resize-none border-0 bg-transparent p-1 text-[15px] leading-relaxed text-ink placeholder:text-ink-muted focus:ring-0 focus:outline-none"
   ></textarea>
@@ -78,7 +81,7 @@
   >
     <div class="flex flex-wrap items-center gap-2">
       {#if agents.length > 0}
-        <label for={agentSelectId} class="sr-only">选择 Agent</label>
+        <label for={agentSelectId} class="sr-only">{t("composer.selectAgent")}</label>
         <select
           id={agentSelectId}
           value={selectedAgentId}
@@ -94,9 +97,9 @@
 
       <fieldset
         class="inline-flex rounded-lg border border-border bg-subtle/60 p-0.5"
-        aria-label="执行模式"
+        aria-label={t("composer.executionMode")}
       >
-        <legend class="sr-only">执行模式</legend>
+        <legend class="sr-only">{t("composer.executionMode")}</legend>
         {#each modes as item (item.value)}
           <label
             class={[
@@ -127,7 +130,7 @@
       {#if isRunning}
         <Button variant="secondary" size="sm" onclick={onStop}>
           <Square class="h-3.5 w-3.5 fill-current" />
-          <span>停止</span>
+          <span>{t("composer.stop")}</span>
         </Button>
       {:else}
         <Button
@@ -135,10 +138,10 @@
           variant="default"
           size="sm"
           disabled={prompt.trim().length === 0}
-          aria-label="发送指令"
+          aria-label={t("composer.sendAria")}
         >
           <ArrowUp class="h-4 w-4" />
-          <span>发送</span>
+          <span>{t("composer.send")}</span>
         </Button>
       {/if}
     </div>

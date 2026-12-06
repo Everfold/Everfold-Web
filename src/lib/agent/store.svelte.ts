@@ -1,5 +1,6 @@
 import { createContext } from "svelte";
 import { SvelteMap } from "svelte/reactivity";
+import { t } from "#lib/i18n/index.svelte";
 import {
   DEMO_AGENTS,
   DemoAgentClient,
@@ -340,11 +341,11 @@ export class WorkspaceStore {
     return this.agents.find((a) => a.id === agentId);
   }
 
-  createThread(agentId?: string, initialTitle = "新会话"): Thread {
+  createThread(agentId?: string, initialTitle?: string): Thread {
     const now = nowIso();
     const thread: Thread = {
       id: `thr-${crypto.randomUUID().slice(0, 8)}`,
-      title: initialTitle,
+      title: initialTitle ?? t("chat.defaultThreadTitle"),
       agentId: agentId ?? this.selectedAgentId,
       mode: "plan",
       createdAt: now,
@@ -489,7 +490,9 @@ export class WorkspaceStore {
         assistantMsg.blocks.push({
           type: "text",
           id: `blk-err-${crypto.randomUUID().slice(0, 8)}`,
-          markdown: `**执行中断**：${err instanceof Error ? err.message : "未知错误"}`,
+          markdown: t("agent.runInterrupted", {
+            error: err instanceof Error ? err.message : "Unknown error",
+          }),
         });
       }
       thread.activeRunId = null;
@@ -709,7 +712,7 @@ export class WorkspaceStore {
         assistantMsg.blocks.push({
           type: "text",
           id: `blk-err-${event.seq}`,
-          markdown: `**运行失败**：${event.error}`,
+          markdown: t("agent.runFailed", { error: event.error }),
         });
         this.#persistThreads();
         break;

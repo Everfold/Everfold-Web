@@ -4,6 +4,7 @@
   import { getWorkspaceContext } from "#lib/agent/store.svelte";
   import ApprovalCard from "#lib/components/chat/ApprovalCard.svelte";
   import StatusDot from "#lib/components/ui/StatusDot.svelte";
+  import { t } from "#lib/i18n/index.svelte";
 
   const store = getWorkspaceContext();
 
@@ -20,23 +21,23 @@
         store.mobileSidebarOpen = true;
       }}
       class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
-      aria-label="打开会话导航"
+      aria-label={t("home.openNav")}
     >
       <Menu class="h-4 w-4" />
     </button>
-    <h1 class="text-sm font-semibold text-ink">运行历史与 HITL 审批队列</h1>
+    <h1 class="text-sm font-semibold text-ink">{t("runs.pageTitle")}</h1>
   </header>
 
   <div class="flex-1 overflow-y-auto p-6">
     <div class="mx-auto max-w-4xl space-y-8">
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-ink">
-          待处理人工审批 ({store.pendingApprovals.length})
+          {t("runs.pendingHeading", { count: store.pendingApprovals.length })}
         </h2>
 
         {#if store.pendingApprovals.length === 0}
           <div class="rounded-xl border border-border bg-surface p-5 text-sm text-ink-muted">
-            当前没有阻塞等待确认的 Agent 操作。
+            {t("runs.noPending")}
           </div>
         {:else}
           <div class="space-y-4">
@@ -45,12 +46,14 @@
                 <div
                   class="mb-2 flex items-center justify-between gap-2 text-[13px] text-ink-muted"
                 >
-                  <span>来自会话：<strong class="text-ink">{item.threadTitle}</strong></span>
+                  <span>
+                    {t("runs.fromThread")}<strong class="text-ink">{item.threadTitle}</strong>
+                  </span>
                   <a
                     href={resolve("/c/[threadId]", { threadId: item.threadId })}
                     class="inline-flex items-center gap-1 font-medium text-brand hover:underline"
                   >
-                    <span>打开会话</span>
+                    <span>{t("runs.openThread")}</span>
                     <ArrowRight class="h-3.5 w-3.5" />
                   </a>
                 </div>
@@ -69,16 +72,16 @@
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-lg font-semibold text-ink">会话运行记录</h2>
+        <h2 class="text-lg font-semibold text-ink">{t("runs.historyHeading")}</h2>
         <div class="overflow-hidden rounded-xl border border-border bg-surface">
           <table class="w-full border-collapse text-left text-sm">
             <thead>
               <tr class="border-b border-border bg-subtle/60 text-[13px] text-ink-muted">
-                <th class="px-4 py-2.5 font-medium">会话标题</th>
-                <th class="px-4 py-2.5 font-medium">Agent</th>
-                <th class="px-4 py-2.5 font-medium">状态</th>
-                <th class="px-4 py-2.5 font-medium">事件序号</th>
-                <th class="px-4 py-2.5 text-right font-medium">操作</th>
+                <th class="px-4 py-2.5 font-medium">{t("runs.colTitle")}</th>
+                <th class="px-4 py-2.5 font-medium">{t("runs.colAgent")}</th>
+                <th class="px-4 py-2.5 font-medium">{t("runs.colStatus")}</th>
+                <th class="px-4 py-2.5 font-medium">{t("runs.colSeq")}</th>
+                <th class="px-4 py-2.5 text-right font-medium">{t("runs.colAction")}</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-border">
@@ -91,7 +94,7 @@
                     <StatusDot
                       status={isActive ? "running" : "success"}
                       showLabel
-                      label={isActive ? "执行中" : "已同步"}
+                      label={isActive ? t("status.running") : t("status.synced")}
                     />
                   </td>
                   <td class="px-4 py-3 font-mono text-[13px] text-ink-muted tabular-nums">
@@ -102,7 +105,7 @@
                       href={resolve("/c/[threadId]", { threadId: thread.id })}
                       class="font-medium text-brand hover:underline"
                     >
-                      查看详情
+                      {t("runs.viewDetail")}
                     </a>
                   </td>
                 </tr>

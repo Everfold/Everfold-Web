@@ -5,6 +5,7 @@
     ReasoningTrigger,
   } from "#lib/components/ai-elements/reasoning";
   import type { ReasoningBlockData } from "#lib/agent/types";
+  import { t } from "#lib/i18n/index.svelte";
   import { ChevronDown, Sparkles } from "@lucide/svelte";
 
   interface Props {
@@ -15,10 +16,10 @@
 
   let headerText = $derived(
     block.status === "streaming"
-      ? "正在推理…"
+      ? t("chat.reasoningStreaming")
       : block.durationMs !== undefined
-        ? `已完成推理 (${(block.durationMs / 1000).toFixed(2)}s)`
-        : "已完成推理",
+        ? t("chat.reasoningDone", { seconds: (block.durationMs / 1000).toFixed(2) })
+        : t("chat.reasoningDoneShort"),
   );
 </script>
 

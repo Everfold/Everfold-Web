@@ -2,6 +2,7 @@
   import { FileCode2, FileDiff, FileText, Globe, Terminal } from "@lucide/svelte";
   import type { ArtifactKind, Message } from "#lib/agent/types";
   import StatusDot from "#lib/components/ui/StatusDot.svelte";
+  import { t } from "#lib/i18n/index.svelte";
   import ApprovalCard from "./ApprovalCard.svelte";
   import MarkdownRenderer from "./MarkdownRenderer.svelte";
   import ReasoningBlock from "./ReasoningBlock.svelte";
@@ -38,17 +39,17 @@
     </div>
   </div>
 {:else}
-  <article class="py-3" aria-label={`${agentName} 回复`}>
+  <article class="py-3" aria-label={t("chat.assistantReply", { agent: agentName })}>
     <header class="mb-2 flex items-center gap-2.5 text-[13px] font-medium text-ink-muted">
       <span class="text-ink">{agentName}</span>
       {#if message.status === "streaming"}
-        <StatusDot status="running" showLabel label="生成中" />
+        <StatusDot status="running" showLabel label={t("status.generating")} />
       {:else if message.status === "awaiting_approval"}
-        <StatusDot status="waiting" showLabel label="等待确认" />
+        <StatusDot status="waiting" showLabel label={t("status.awaitingConfirm")} />
       {:else if message.status === "error"}
-        <StatusDot status="error" showLabel label="执行失败" />
+        <StatusDot status="error" showLabel label={t("status.failed")} />
       {:else if message.status === "cancelled"}
-        <StatusDot status="cancelled" showLabel label="已停止" />
+        <StatusDot status="cancelled" showLabel label={t("status.stopped")} />
       {/if}
     </header>
 

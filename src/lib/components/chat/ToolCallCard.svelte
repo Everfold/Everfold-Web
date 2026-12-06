@@ -9,6 +9,7 @@
     ToolOutput,
   } from "#lib/components/ai-elements/tool";
   import { Button } from "#lib/components/ui/button";
+  import { t } from "#lib/i18n/index.svelte";
 
   interface Props {
     block: ToolCallBlockData;
@@ -50,7 +51,7 @@
           }}
         >
           <FileCode2 class="h-3.5 w-3.5" />
-          <span>在右侧查看 Artifact</span>
+          <span>{t("chat.viewArtifactRight")}</span>
         </Button>
       </div>
     {/if}

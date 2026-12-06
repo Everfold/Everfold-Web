@@ -14,6 +14,7 @@
     ToolUIPartApproval,
     ToolUIPartState,
   } from "#lib/components/ai-elements/confirmation/confirmation-context.svelte";
+  import { t, type MessageKey } from "#lib/i18n/index.svelte";
 
   interface Props {
     block: ApprovalBlockData;
@@ -26,10 +27,10 @@
 
   const reasonInputId = $derived(`approval-reason-${block.approvalId}`);
 
-  const riskLabel: Record<ApprovalBlockData["riskLevel"], string> = {
-    low: "低风险操作",
-    medium: "中等风险操作",
-    high: "高风险操作",
+  const riskKeys: Record<ApprovalBlockData["riskLevel"], MessageKey> = {
+    low: "chat.riskLow",
+    medium: "chat.riskMedium",
+    high: "chat.riskHigh",
   };
 
   let confirmationState = $derived<ToolUIPartState>(
@@ -67,24 +68,24 @@
       : "border-border bg-subtle/40",
   ]}
   role="region"
-  aria-label={`人工审批请求: ${block.action}`}
+  aria-label={t("chat.approvalAria", { action: block.action })}
 >
   <ConfirmationTitle class="flex flex-wrap items-center justify-between gap-2">
     <div class="flex items-center gap-2 text-sm font-semibold text-ink">
       {#if block.status === "pending"}
         <ShieldAlert class="h-4 w-4 shrink-0 text-status-waiting" />
-        <span>需要人工确认：{block.summary}</span>
+        <span>{t("chat.approvalNeedConfirm", { summary: block.summary })}</span>
       {:else if block.status === "approved"}
         <CheckCircle2 class="h-4 w-4 shrink-0 text-status-success" />
-        <span>已批准：{block.summary}</span>
+        <span>{t("chat.approvalApproved", { summary: block.summary })}</span>
       {:else}
         <XCircle class="h-4 w-4 shrink-0 text-status-danger" />
-        <span>已拒绝：{block.summary}</span>
+        <span>{t("chat.approvalRejected", { summary: block.summary })}</span>
       {/if}
     </div>
 
     <span class="font-mono text-[13px] font-normal text-ink-muted">
-      {block.action} · {riskLabel[block.riskLevel]}
+      {block.action} · {t(riskKeys[block.riskLevel])}
     </span>
   </ConfirmationTitle>
 
@@ -94,12 +95,12 @@
   <ConfirmationRequest>
     <div class="mt-2 flex flex-col gap-2.5 sm:flex-row sm:items-center">
       <div class="flex-1">
-        <label for={reasonInputId} class="sr-only">审批备注（可选）</label>
+        <label for={reasonInputId} class="sr-only">{t("chat.approvalReasonLabel")}</label>
         <input
           id={reasonInputId}
           type="text"
           bind:value={reason}
-          placeholder="可选：填写拒绝理由或执行约束…"
+          placeholder={t("chat.approvalReasonPlaceholder")}
           class="w-full rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:outline-none"
         />
       </div>
@@ -110,7 +111,7 @@
           disabled={submitting}
           onclick={() => submit("reject")}
         >
-          拒绝
+          {t("chat.approvalReject")}
         </ConfirmationAction>
         <ConfirmationAction
           variant="default"
@@ -118,7 +119,7 @@
           disabled={submitting}
           onclick={() => submit("approve")}
         >
-          批准执行
+          {t("chat.approvalApprove")}
         </ConfirmationAction>
       </ConfirmationActions>
     </div>
@@ -126,13 +127,17 @@
 
   <ConfirmationAccepted>
     {#if block.reason}
-      <p class="mt-1 text-[13px] text-ink-muted">备注：{block.reason}</p>
+      <p class="mt-1 text-[13px] text-ink-muted">
+        {t("chat.approvalReasonNote", { reason: block.reason })}
+      </p>
     {/if}
   </ConfirmationAccepted>
 
   <ConfirmationRejected>
     {#if block.reason}
-      <p class="mt-1 text-[13px] text-ink-muted">备注：{block.reason}</p>
+      <p class="mt-1 text-[13px] text-ink-muted">
+        {t("chat.approvalReasonNote", { reason: block.reason })}
+      </p>
     {/if}
   </ConfirmationRejected>
 </Confirmation>

@@ -6,6 +6,7 @@
   import { getWorkspaceContext } from "#lib/agent/store.svelte";
   import InspectorPanel from "#lib/components/layout/InspectorPanel.svelte";
   import ThreadWorkspace from "#lib/components/layout/ThreadWorkspace.svelte";
+  import { t } from "#lib/i18n/index.svelte";
 
   const store = getWorkspaceContext();
   const isDesktop = new MediaQuery("(min-width: 1024px)");
@@ -26,7 +27,7 @@
       </Pane>
 
       <PaneResizer
-        aria-label="调整检查器宽度"
+        aria-label={t("thread.resizeInspector")}
         class="w-1.5 shrink-0 cursor-col-resize bg-border/40 transition-colors hover:bg-brand/60 focus-visible:outline-2 focus-visible:outline-brand active:bg-brand"
       />
 
@@ -74,13 +75,13 @@
   {/if}
 {:else}
   <main class="flex flex-1 flex-col items-center justify-center p-8 text-center">
-    <h1 class="text-lg font-semibold text-ink">未找到该会话</h1>
-    <p class="mt-1 text-sm text-ink-muted">该会话可能已被删除，或仅存在于其他终端的本地缓存中。</p>
+    <h1 class="text-lg font-semibold text-ink">{t("thread.notFoundTitle")}</h1>
+    <p class="mt-1 text-sm text-ink-muted">{t("thread.notFoundDesc")}</p>
     <a
       href={resolve("/")}
       class="mt-4 inline-flex h-9 items-center rounded-lg bg-brand px-4 text-sm font-medium text-brand-ink hover:bg-brand-hover"
     >
-      返回工作台首页
+      {t("thread.backHome")}
     </a>
   </main>
 {/if}

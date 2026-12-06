@@ -12,6 +12,7 @@
   import MessageItem from "#lib/components/chat/MessageItem.svelte";
   import { Button } from "#lib/components/ui/button";
   import StatusDot from "#lib/components/ui/StatusDot.svelte";
+  import { t } from "#lib/i18n/index.svelte";
 
   interface Props {
     thread: Thread;
@@ -35,7 +36,7 @@
         type="button"
         onclick={onOpenMobileMenu}
         class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
-        aria-label="打开会话导航"
+        aria-label={t("home.openNav")}
       >
         <Menu class="h-4 w-4" />
       </button>
@@ -59,7 +60,7 @@
             ? "running"
             : "error"}
         showLabel
-        label={store.config.mode === "demo" ? "演示模式" : "远端后端"}
+        label={store.config.mode === "demo" ? t("status.demoMode") : t("status.remoteBackend")}
         class="hidden sm:inline-flex"
       />
 
@@ -69,7 +70,9 @@
         onclick={() => {
           store.inspectorOpen = !store.inspectorOpen;
         }}
-        aria-label={store.inspectorOpen ? "收起检查器" : "展开检查器"}
+        aria-label={store.inspectorOpen
+          ? t("chat.inspectorCloseAria")
+          : t("chat.inspectorOpenAria")}
       >
         {#if store.inspectorOpen}
           <PanelRightClose class="h-4 w-4" />
@@ -77,7 +80,7 @@
           <PanelRightOpen class="h-4 w-4" />
         {/if}
         <span>
-          检查器{#if artifactCount > 0}
+          {t("chat.inspector")}{#if artifactCount > 0}
             ({artifactCount}){/if}
         </span>
       </Button>
@@ -89,8 +92,8 @@
       <div class="mx-auto w-full max-w-[760px] space-y-2">
         {#if thread.messages.length === 0}
           <ConversationEmptyState
-            title="会话已就绪"
-            description={`在下方输入指令，${agent?.name ?? "Agent"} 将以流式输出推理、工具调用与 Artifact。`}
+            title={t("chat.emptyTitle")}
+            description={t("chat.emptyDesc", { agent: agent?.name ?? "Agent" })}
           />
         {:else}
           {#each thread.messages as message (message.id)}
@@ -105,7 +108,7 @@
         {/if}
       </div>
     </ConversationContent>
-    <ConversationScrollButton aria-label="回到底部" />
+    <ConversationScrollButton aria-label={t("chat.scrollToBottom")} />
   </Conversation>
 
   <div class="shrink-0 border-t border-border/70 bg-canvas px-4 py-3 sm:px-6">

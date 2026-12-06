@@ -5,6 +5,7 @@
   import favicon from "#lib/assets/favicon.svg";
   import { WorkspaceStore, setWorkspaceContext } from "#lib/agent/store.svelte";
   import AppSidebar from "#lib/components/layout/AppSidebar.svelte";
+  import { t } from "#lib/i18n/index.svelte";
   import type { LayoutProps } from "./$types";
 
   let { children }: LayoutProps = $props();
@@ -20,6 +21,7 @@
 
 <svelte:head>
   <link rel="icon" href={favicon} />
+  <title>{t("app.title")}</title>
 </svelte:head>
 
 <div class="flex h-dvh w-full overflow-hidden bg-canvas text-ink">
