@@ -5,7 +5,7 @@
   import type { ExecutionMode, Thread } from "#lib/agent/types";
   import Composer from "#lib/components/chat/Composer.svelte";
   import MessageItem from "#lib/components/chat/MessageItem.svelte";
-  import Button from "#lib/components/ui/Button.svelte";
+  import { Button } from "#lib/components/ui/button";
   import StatusDot from "#lib/components/ui/StatusDot.svelte";
 
   interface Props {
@@ -144,7 +144,7 @@
             pinnedToBottom = true;
             manualScrollBump += 1;
           }}
-          class="pointer-events-auto inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-elevated px-3.5 py-1.5 text-[13px] font-medium text-ink shadow-md transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-accent"
+          class="pointer-events-auto inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-elevated px-3.5 py-1.5 text-[13px] font-medium text-ink shadow-md transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-brand"
         >
           <ArrowDown class="h-3.5 w-3.5" />
           <span>回到底部</span>

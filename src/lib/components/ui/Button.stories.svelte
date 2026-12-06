@@ -1,6 +1,6 @@
 <script module lang="ts">
   import preview from "../../../../.storybook/preview";
-  import Button from "./Button.svelte";
+  import { Button } from "./button";
   import { expect, fn } from "storybook/test";
 
   const { Story } = preview.meta({
@@ -15,7 +15,7 @@
 <!-- Primary call-to-action button -->
 <Story
   name="Primary"
-  args={{ variant: "primary" }}
+  args={{ variant: "default" }}
   play={async ({ canvas, userEvent, args }) => {
     const btn = canvas.getByRole("button", { name: "新建会话" });
     await userEvent.click(btn);
@@ -31,13 +31,13 @@
 <!-- Ghost button -->
 <Story name="Ghost" args={{ variant: "ghost" }}>查看日志</Story>
 
-<!-- Danger action button -->
-<Story name="Danger" args={{ variant: "danger" }}>删除会话</Story>
+<!-- Destructive action button -->
+<Story name="Destructive" args={{ variant: "destructive" }}>删除会话</Story>
 
 <!-- Disabled button state -->
 <Story
   name="Disabled"
-  args={{ variant: "primary", disabled: true }}
+  args={{ variant: "default", disabled: true }}
   play={async ({ canvas }) => {
     const btn = canvas.getByRole("button", { name: "发送中" });
     await expect(btn).toBeDisabled();

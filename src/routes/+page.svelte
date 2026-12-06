@@ -95,14 +95,14 @@
           <button
             type="button"
             onclick={() => void launchPrompt(item.title, "plan", item.agentId)}
-            class="group flex cursor-pointer flex-col justify-between rounded-xl border border-border bg-surface p-4 text-left transition-colors hover:border-border-strong hover:bg-subtle/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            class="group flex cursor-pointer flex-col justify-between rounded-xl border border-border bg-surface p-4 text-left transition-colors hover:border-border-strong hover:bg-subtle/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <div>
               <div class="text-sm font-medium text-ink">{item.title}</div>
               <p class="mt-1.5 text-[13px] leading-relaxed text-ink-muted">{item.desc}</p>
             </div>
             <div
-              class="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-accent opacity-80 transition-opacity group-hover:opacity-100"
+              class="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-brand opacity-80 transition-opacity group-hover:opacity-100"
             >
               <span>运行示例</span>
               <ArrowRight class="h-3.5 w-3.5" />

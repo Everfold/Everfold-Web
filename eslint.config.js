@@ -43,6 +43,24 @@ export default defineConfig(
     },
   },
   {
+    files: [
+      "src/lib/components/ui/**/*.svelte",
+      "src/lib/components/ui/**/*.ts",
+      "src/lib/components/ai-elements/**/*.svelte",
+      "src/lib/components/ai-elements/**/*.ts",
+    ],
+    rules: {
+      "@typescript-eslint/no-explicit-any": "off",
+      "@typescript-eslint/no-unsafe-assignment": "off",
+      "@typescript-eslint/no-unsafe-member-access": "off",
+      "@typescript-eslint/no-unsafe-call": "off",
+      "@typescript-eslint/no-unsafe-return": "off",
+      "@typescript-eslint/no-unsafe-argument": "off",
+      "svelte/prefer-svelte-reactivity": "off",
+      "svelte/no-navigation-without-resolve": "off",
+    },
+  },
+  {
     // Override or add rule settings here, such as:
     // 'svelte/button-has-type': 'error'
     rules: {},

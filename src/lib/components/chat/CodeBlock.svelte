@@ -36,7 +36,7 @@
     <button
       type="button"
       onclick={handleCopy}
-      class="inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 text-[13px] text-ink-muted transition-colors hover:bg-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      class="inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 text-[13px] text-ink-muted transition-colors hover:bg-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       aria-label={copied ? "已复制代码" : "复制代码"}
     >
       {#if copied}

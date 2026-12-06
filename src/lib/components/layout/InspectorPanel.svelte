@@ -3,7 +3,7 @@
   import type { Thread } from "#lib/agent/types";
   import CodeBlock from "#lib/components/chat/CodeBlock.svelte";
   import MarkdownRenderer from "#lib/components/chat/MarkdownRenderer.svelte";
-  import Button from "#lib/components/ui/Button.svelte";
+  import { Button } from "#lib/components/ui/button";
 
   interface Props {
     thread: Thread;
@@ -107,7 +107,7 @@
                 id="artifact-switcher"
                 value={activeArtifact.id}
                 onchange={(e) => onSelectArtifact(e.currentTarget.value)}
-                class="h-8 max-w-[260px] rounded-md border border-border bg-subtle/60 py-0 pr-7 pl-2.5 text-[13px] font-medium text-ink focus:border-accent focus:outline-none"
+                class="h-8 max-w-[260px] rounded-md border border-border bg-subtle/60 py-0 pr-7 pl-2.5 text-[13px] font-medium text-ink focus:border-brand focus:outline-none"
               >
                 {#each artifactList as item (item.id)}
                   <option value={item.id}>{item.title}</option>
@@ -173,7 +173,7 @@
               <div
                 class="flex items-center gap-2 rounded-lg border border-border bg-subtle/50 px-3 py-2 text-[13px] text-ink-muted"
               >
-                <ShieldCheck class="h-4 w-4 shrink-0 text-accent" />
+                <ShieldCheck class="h-4 w-4 shrink-0 text-brand" />
                 <span>运行于严格沙箱（sandbox="allow-scripts"），已隔离同源存储与 Cookie。</span>
               </div>
               <iframe

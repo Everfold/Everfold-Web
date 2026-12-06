@@ -23,7 +23,7 @@
     type="button"
     onclick={() => (expanded = !expanded)}
     aria-expanded={expanded}
-    class="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-[13px] font-medium text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    class="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-[13px] font-medium text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
   >
     <span class="inline-flex items-center gap-2">
       <Sparkles

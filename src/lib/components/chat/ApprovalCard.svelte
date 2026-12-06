@@ -1,7 +1,7 @@
 <script lang="ts">
   import { CheckCircle2, ShieldAlert, XCircle } from "@lucide/svelte";
   import type { ApprovalBlockData } from "#lib/agent/types";
-  import Button from "#lib/components/ui/Button.svelte";
+  import { Button } from "#lib/components/ui/button";
 
   interface Props {
     block: ApprovalBlockData;
@@ -72,7 +72,7 @@
           type="text"
           bind:value={reason}
           placeholder="可选：填写拒绝理由或执行约束…"
-          class="w-full rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
+          class="w-full rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:outline-none"
         />
       </div>
       <div class="flex items-center justify-end gap-2">
@@ -84,7 +84,7 @@
         >
           拒绝
         </Button>
-        <Button variant="primary" size="sm" disabled={submitting} onclick={() => submit("approve")}>
+        <Button variant="default" size="sm" disabled={submitting} onclick={() => submit("approve")}>
           批准执行
         </Button>
       </div>

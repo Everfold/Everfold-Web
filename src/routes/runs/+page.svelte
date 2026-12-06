@@ -48,7 +48,7 @@
                   <span>来自会话：<strong class="text-ink">{item.threadTitle}</strong></span>
                   <a
                     href={resolve("/c/[threadId]", { threadId: item.threadId })}
-                    class="inline-flex items-center gap-1 font-medium text-accent hover:underline"
+                    class="inline-flex items-center gap-1 font-medium text-brand hover:underline"
                   >
                     <span>打开会话</span>
                     <ArrowRight class="h-3.5 w-3.5" />
@@ -100,7 +100,7 @@
                   <td class="px-4 py-3 text-right">
                     <a
                       href={resolve("/c/[threadId]", { threadId: thread.id })}
-                      class="font-medium text-accent hover:underline"
+                      class="font-medium text-brand hover:underline"
                     >
                       查看详情
                     </a>

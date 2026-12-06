@@ -2,7 +2,7 @@
   import { ChevronDown, ChevronRight, FileCode2, Wrench } from "@lucide/svelte";
   import type { ToolCallBlockData } from "#lib/agent/types";
   import StatusDot from "#lib/components/ui/StatusDot.svelte";
-  import Button from "#lib/components/ui/Button.svelte";
+  import { Button } from "#lib/components/ui/button";
 
   interface Props {
     block: ToolCallBlockData;
@@ -20,7 +20,7 @@
     type="button"
     onclick={() => (expanded = !expanded)}
     aria-expanded={expanded}
-    class="flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left text-[13px] transition-colors hover:bg-subtle/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    class="flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left text-[13px] transition-colors hover:bg-subtle/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
   >
     <span class="flex min-w-0 items-center gap-2">
       <Wrench class="h-3.5 w-3.5 shrink-0 text-ink-muted" />

@@ -3,7 +3,7 @@
   import { resolve } from "$app/paths";
   import { Menu, Server } from "@lucide/svelte";
   import { getWorkspaceContext } from "#lib/agent/store.svelte";
-  import Button from "#lib/components/ui/Button.svelte";
+  import { Button } from "#lib/components/ui/button";
   import StatusDot from "#lib/components/ui/StatusDot.svelte";
 
   const store = getWorkspaceContext();
@@ -90,7 +90,7 @@
 
             <div class="mt-5 flex items-center justify-between border-t border-border pt-4">
               <span class="truncate font-mono text-[13px] text-ink-muted">{agent.endpoint}</span>
-              <Button variant="primary" size="sm" onclick={() => startWithAgent(agent.id)}>
+              <Button variant="default" size="sm" onclick={() => startWithAgent(agent.id)}>
                 使用此 Agent 新建会话
               </Button>
             </div>

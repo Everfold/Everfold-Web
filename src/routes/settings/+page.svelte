@@ -2,7 +2,7 @@
   import { Menu } from "@lucide/svelte";
   import { getWorkspaceContext } from "#lib/agent/store.svelte";
   import type { HealthCheckResult } from "#lib/agent/client";
-  import Button from "#lib/components/ui/Button.svelte";
+  import { Button } from "#lib/components/ui/button";
   import StatusDot from "#lib/components/ui/StatusDot.svelte";
   import { theme, type ThemePreference } from "#lib/theme.svelte";
 
@@ -72,7 +72,7 @@
               class={[
                 "flex cursor-pointer flex-col rounded-lg border p-3 transition-colors",
                 theme.preference === opt.value
-                  ? "border-accent bg-accent-soft"
+                  ? "border-brand bg-brand-soft"
                   : "border-border bg-canvas/50 hover:border-border-strong",
               ]}
             >
@@ -106,7 +106,7 @@
               class={[
                 "flex cursor-pointer flex-col rounded-lg border p-3 transition-colors",
                 backendMode === "demo"
-                  ? "border-accent bg-accent-soft"
+                  ? "border-brand bg-brand-soft"
                   : "border-border bg-canvas/50 hover:border-border-strong",
               ]}
             >
@@ -130,7 +130,7 @@
               class={[
                 "flex cursor-pointer flex-col rounded-lg border p-3 transition-colors",
                 backendMode === "remote"
-                  ? "border-accent bg-accent-soft"
+                  ? "border-brand bg-brand-soft"
                   : "border-border bg-canvas/50 hover:border-border-strong",
               ]}
             >
@@ -158,12 +158,12 @@
               type="text"
               bind:value={baseUrl}
               placeholder="/api/v1"
-              class="mt-1.5 w-full rounded-lg border border-border bg-canvas px-3 py-2 font-mono text-sm text-ink focus:border-accent focus:outline-none"
+              class="mt-1.5 w-full rounded-lg border border-border bg-canvas px-3 py-2 font-mono text-sm text-ink focus:border-brand focus:outline-none"
             />
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
-            <Button type="submit" variant="primary" disabled={checking}>
+            <Button type="submit" variant="default" disabled={checking}>
               {checking ? "检测中…" : "保存并测试连接"}
             </Button>
 
@@ -185,24 +185,24 @@
             <table class="w-full border-collapse text-left text-[13px]">
               <tbody class="divide-y divide-border font-mono">
                 <tr>
-                  <td class="px-3 py-2 text-accent">GET</td>
+                  <td class="px-3 py-2 text-brand">GET</td>
                   <td class="px-3 py-2 text-ink">/agents, /health</td>
                   <td class="px-3 py-2 font-sans text-ink-muted">列出可用 Agent 及健康探针</td>
                 </tr>
                 <tr>
-                  <td class="px-3 py-2 text-accent">POST</td>
+                  <td class="px-3 py-2 text-brand">POST</td>
                   <td class="px-3 py-2 text-ink">/threads/:id/runs</td>
                   <td class="px-3 py-2 font-sans text-ink-muted">提交输入并返回 run_id</td>
                 </tr>
                 <tr>
-                  <td class="px-3 py-2 text-accent">GET</td>
+                  <td class="px-3 py-2 text-brand">GET</td>
                   <td class="px-3 py-2 text-ink">/runs/:id/events?after_seq=0</td>
                   <td class="px-3 py-2 font-sans text-ink-muted">
                     SSE 增量事件流（支持 Last-Event-ID）
                   </td>
                 </tr>
                 <tr>
-                  <td class="px-3 py-2 text-accent">POST</td>
+                  <td class="px-3 py-2 text-brand">POST</td>
                   <td class="px-3 py-2 text-ink">/approvals/:id, /runs/:id/cancel</td>
                   <td class="px-3 py-2 font-sans text-ink-muted">提交 HITL 审批决策或中止运行</td>
                 </tr>

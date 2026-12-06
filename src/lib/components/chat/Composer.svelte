@@ -1,7 +1,7 @@
 <script lang="ts">
   import { ArrowUp, Square } from "@lucide/svelte";
   import type { AgentProfile, ExecutionMode } from "#lib/agent/types";
-  import Button from "#lib/components/ui/Button.svelte";
+  import { Button } from "#lib/components/ui/button";
 
   interface Props {
     agents?: AgentProfile[];
@@ -84,7 +84,7 @@
           value={selectedAgentId}
           onchange={(e) => onAgentChange?.(e.currentTarget.value)}
           disabled={isRunning}
-          class="h-8 rounded-md border border-border bg-subtle/60 py-0 pr-7 pl-2.5 text-[13px] font-medium text-ink focus:border-accent focus:ring-0 focus:outline-none disabled:opacity-60"
+          class="h-8 rounded-md border border-border bg-subtle/60 py-0 pr-7 pl-2.5 text-[13px] font-medium text-ink focus:border-brand focus:ring-0 focus:outline-none disabled:opacity-60"
         >
           {#each agents as agent (agent.id)}
             <option value={agent.id}>{agent.name}</option>
@@ -132,7 +132,7 @@
       {:else}
         <Button
           type="submit"
-          variant="primary"
+          variant="default"
           size="sm"
           disabled={prompt.trim().length === 0}
           aria-label="发送指令"

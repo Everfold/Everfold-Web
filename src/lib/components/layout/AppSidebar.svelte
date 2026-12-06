@@ -4,7 +4,7 @@
   import { Activity, Bot, Plus, Settings, Trash2, X } from "@lucide/svelte";
   import { getWorkspaceContext } from "#lib/agent/store.svelte";
   import type { SemanticStatus, Thread } from "#lib/agent/types";
-  import Button from "#lib/components/ui/Button.svelte";
+  import { Button } from "#lib/components/ui/button";
   import StatusDot from "#lib/components/ui/StatusDot.svelte";
 
   interface Props {
@@ -55,11 +55,11 @@
     <a
       href={resolve("/")}
       onclick={onCloseMobile}
-      class="flex items-center gap-2.5 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      class="flex items-center gap-2.5 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
     >
       <svg
         viewBox="0 0 24 24"
-        class="h-6 w-6 shrink-0 text-accent"
+        class="h-6 w-6 shrink-0 text-brand"
         fill="none"
         stroke="currentColor"
         stroke-width="2"
@@ -83,7 +83,7 @@
 
   <div class="p-3">
     <Button
-      variant="primary"
+      variant="default"
       class="w-full justify-start"
       onclick={() => {
         onNewThread();
@@ -115,7 +115,7 @@
             <a
               {href}
               onclick={onCloseMobile}
-              class="flex min-w-0 flex-1 items-center gap-2 px-2.5 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              class="flex min-w-0 flex-1 items-center gap-2 px-2.5 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               {#if status}
                 <StatusDot {status} />
@@ -127,7 +127,7 @@
               type="button"
               onclick={() => store.deleteThread(thread.id)}
               aria-label={`删除会话 ${thread.title}`}
-              class="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded text-ink-muted opacity-0 transition-opacity group-hover:opacity-100 hover:bg-surface hover:text-status-danger focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-accent"
+              class="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded text-ink-muted opacity-0 transition-opacity group-hover:opacity-100 hover:bg-surface hover:text-status-danger focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-brand"
             >
               <Trash2 class="h-3.5 w-3.5" />
             </button>

@@ -9,6 +9,16 @@
   });
 
   const xssScript = "<scr" + "ipt>window.__xssTriggered = true;</scr" + "ipt>";
+  const goSnippet = [
+    "```go",
+    "package main",
+    "",
+    "imp" + 'ort "embed"',
+    "",
+    "//go:embed all:build",
+    "var spaFS embed.FS",
+    "```",
+  ].join("\n");
   const sampleMarkdown = `## Agent 部署校验摘要
 
 已完成静态产物与后端协议核对：
@@ -21,14 +31,7 @@
 | Rust Axum | rust-embed | 就绪 |
 | Go Gin | embed.FS | 就绪 |
 
-\`\`\`go
-package main
-
-import "embed"
-
-//go:embed all:build
-var spaFS embed.FS
-\`\`\`
+${goSnippet}
 `;
 </script>
 

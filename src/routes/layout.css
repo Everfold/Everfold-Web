@@ -25,10 +25,30 @@
   --color-border: light-dark(#e2e6ee, #263042);
   --color-border-strong: light-dark(#cbd2df, #384660);
 
-  --color-accent: light-dark(#0f766e, #2dd4bf);
-  --color-accent-hover: light-dark(#115e59, #5eead4);
-  --color-accent-soft: light-dark(#f0fdfa, #112a29);
-  --color-accent-ink: light-dark(#ffffff, #042f2e);
+  --color-brand: light-dark(#0f766e, #2dd4bf);
+  --color-brand-hover: light-dark(#115e59, #5eead4);
+  --color-brand-soft: light-dark(#f0fdfa, #112a29);
+  --color-brand-ink: light-dark(#ffffff, #042f2e);
+
+  /* shadcn-svelte / Svelte AI Elements semantic tokens */
+  --color-background: light-dark(#f8f9fb, #0e1116);
+  --color-foreground: light-dark(#11151c, #eef1f6);
+  --color-card: light-dark(#ffffff, #141922);
+  --color-card-foreground: light-dark(#11151c, #eef1f6);
+  --color-popover: light-dark(#ffffff, #1b2230);
+  --color-popover-foreground: light-dark(#11151c, #eef1f6);
+  --color-primary: light-dark(#0f766e, #2dd4bf);
+  --color-primary-foreground: light-dark(#ffffff, #042f2e);
+  --color-secondary: light-dark(#f1f3f7, #18202c);
+  --color-secondary-foreground: light-dark(#11151c, #eef1f6);
+  --color-muted: light-dark(#f1f3f7, #18202c);
+  --color-muted-foreground: light-dark(#4b5565, #9aa5b8);
+  --color-accent: light-dark(#f1f3f7, #1b2230);
+  --color-accent-foreground: light-dark(#11151c, #eef1f6);
+  --color-destructive: light-dark(#be123c, #fb7185);
+  --color-destructive-foreground: #ffffff;
+  --color-input: light-dark(#cbd2df, #384660);
+  --color-ring: light-dark(#0f766e, #2dd4bf);
 
   --color-status-thinking: light-dark(#4f46e5, #818cf8);
   --color-status-running: light-dark(#0e7490, #22d3ee);
@@ -87,7 +107,7 @@
 }
 
 .everfold-prose :where(a) {
-  color: var(--color-accent);
+  color: var(--color-brand);
   text-decoration: underline;
   text-underline-offset: 2px;
 }

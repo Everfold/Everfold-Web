@@ -66,9 +66,9 @@
             <button
               type="button"
               onclick={() => onOpenArtifact(block.artifactId)}
-              class="inline-flex cursor-pointer items-center gap-2.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-left text-sm transition-colors hover:border-accent hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              class="inline-flex cursor-pointer items-center gap-2.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-left text-sm transition-colors hover:border-brand hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
-              <Icon class="h-4 w-4 shrink-0 text-accent" />
+              <Icon class="h-4 w-4 shrink-0 text-brand" />
               <span class="font-medium text-ink">{block.title}</span>
               <span class="font-mono text-[13px] text-ink-muted">{block.kind}</span>
             </button>
