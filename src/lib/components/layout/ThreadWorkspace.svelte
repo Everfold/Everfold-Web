@@ -1,8 +1,13 @@
 <script lang="ts">
-  import { ArrowDown, Menu, PanelRightClose, PanelRightOpen } from "@lucide/svelte";
-  import type { Attachment } from "svelte/attachments";
+  import { Menu, PanelRightClose, PanelRightOpen } from "@lucide/svelte";
   import { getWorkspaceContext } from "#lib/agent/store.svelte";
   import type { ExecutionMode, Thread } from "#lib/agent/types";
+  import {
+    Conversation,
+    ConversationContent,
+    ConversationEmptyState,
+    ConversationScrollButton,
+  } from "#lib/components/ai-elements/conversation";
   import Composer from "#lib/components/chat/Composer.svelte";
   import MessageItem from "#lib/components/chat/MessageItem.svelte";
   import { Button } from "#lib/components/ui/button";
@@ -16,38 +21,9 @@
   let { thread, onOpenMobileMenu }: Props = $props();
   const store = getWorkspaceContext();
 
-  let pinnedToBottom = $state(true);
-  let manualScrollBump = $state(0);
-
   let agent = $derived(store.getAgent(thread.agentId));
   let isRunning = $derived(thread.activeRunId !== null);
   let artifactCount = $derived(Object.keys(thread.artifacts).length);
-
-  let streamFingerprint = $derived.by(() => {
-    const last = thread.messages.at(-1);
-    const blockSum = last
-      ? last.blocks.reduce((acc, b) => {
-          if (b.type === "text") return acc + b.markdown.length;
-          if (b.type === "reasoning") return acc + b.content.length;
-          return acc + 1;
-        }, 0)
-      : 0;
-    return thread.messages.length * 10000 + blockSum + thread.lastEventSeq + manualScrollBump;
-  });
-
-  function smartScroll(fingerprint: number): Attachment<HTMLElement> {
-    return (el) => {
-      if (fingerprint >= 0 && pinnedToBottom) {
-        el.scrollTop = el.scrollHeight;
-      }
-    };
-  }
-
-  function handleScroll(event: Event & { currentTarget: HTMLDivElement }) {
-    const el = event.currentTarget;
-    const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
-    pinnedToBottom = distanceFromBottom < 80;
-  }
 </script>
 
 <div class="flex min-w-0 flex-1 flex-col bg-canvas">
@@ -108,20 +84,14 @@
     </div>
   </header>
 
-  <div class="relative flex-1 overflow-hidden">
-    <div
-      class="h-full overflow-y-auto px-4 py-6 sm:px-6"
-      onscroll={handleScroll}
-      {@attach smartScroll(streamFingerprint)}
-    >
-      <div class="mx-auto max-w-[760px] space-y-2">
+  <Conversation class="flex-1">
+    <ConversationContent class="gap-2 p-0 px-4 py-6 sm:px-6">
+      <div class="mx-auto w-full max-w-[760px] space-y-2">
         {#if thread.messages.length === 0}
-          <div class="py-12 text-center">
-            <p class="text-sm font-medium text-ink">会话已就绪</p>
-            <p class="mt-1 text-[13px] text-ink-muted">
-              在下方输入指令，{agent?.name ?? "Agent"} 将以流式输出推理、工具调用与 Artifact。
-            </p>
-          </div>
+          <ConversationEmptyState
+            title="会话已就绪"
+            description={`在下方输入指令，${agent?.name ?? "Agent"} 将以流式输出推理、工具调用与 Artifact。`}
+          />
         {:else}
           {#each thread.messages as message (message.id)}
             <MessageItem
@@ -134,24 +104,9 @@
           {/each}
         {/if}
       </div>
-    </div>
-
-    {#if !pinnedToBottom}
-      <div class="pointer-events-none absolute right-0 bottom-4 left-0 flex justify-center">
-        <button
-          type="button"
-          onclick={() => {
-            pinnedToBottom = true;
-            manualScrollBump += 1;
-          }}
-          class="pointer-events-auto inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-elevated px-3.5 py-1.5 text-[13px] font-medium text-ink shadow-md transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-brand"
-        >
-          <ArrowDown class="h-3.5 w-3.5" />
-          <span>回到底部</span>
-        </button>
-      </div>
-    {/if}
-  </div>
+    </ConversationContent>
+    <ConversationScrollButton aria-label="回到底部" />
+  </Conversation>
 
   <div class="shrink-0 border-t border-border/70 bg-canvas px-4 py-3 sm:px-6">
     <div class="mx-auto max-w-[760px]">

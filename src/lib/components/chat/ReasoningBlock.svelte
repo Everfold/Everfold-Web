@@ -1,13 +1,17 @@
 <script lang="ts">
-  import { ChevronDown, ChevronRight, Sparkles } from "@lucide/svelte";
+  import {
+    Reasoning,
+    ReasoningContent,
+    ReasoningTrigger,
+  } from "#lib/components/ai-elements/reasoning";
   import type { ReasoningBlockData } from "#lib/agent/types";
+  import { ChevronDown, Sparkles } from "@lucide/svelte";
 
   interface Props {
     block: ReasoningBlockData;
   }
 
   let { block }: Props = $props();
-  let expanded = $state(false);
 
   let headerText = $derived(
     block.status === "streaming"
@@ -18,32 +22,30 @@
   );
 </script>
 
-<div class="my-2 rounded-lg border border-border bg-subtle/40">
-  <button
-    type="button"
-    onclick={() => (expanded = !expanded)}
-    aria-expanded={expanded}
-    class="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-left text-[13px] font-medium text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+<div class="my-2 rounded-lg border border-border bg-subtle/40 px-3 py-2">
+  <Reasoning
+    class="mb-0"
+    isStreaming={block.status === "streaming"}
+    defaultOpen={block.status === "streaming"}
+    duration={block.durationMs !== undefined
+      ? Math.max(1, Math.ceil(block.durationMs / 1000))
+      : undefined}
   >
-    <span class="inline-flex items-center gap-2">
-      <Sparkles
-        class={[
-          "h-3.5 w-3.5 shrink-0",
-          block.status === "streaming" ? "animate-pulse text-status-thinking" : "text-ink-muted",
-        ]}
-      />
-      <span>{headerText}</span>
-    </span>
-    {#if expanded}
+    <ReasoningTrigger class="justify-between text-[13px] font-medium text-ink-muted hover:text-ink">
+      <span class="inline-flex items-center gap-2">
+        <Sparkles
+          class={[
+            "h-3.5 w-3.5 shrink-0",
+            block.status === "streaming" ? "animate-pulse text-status-thinking" : "text-ink-muted",
+          ]}
+        />
+        <span>{headerText}</span>
+      </span>
       <ChevronDown class="h-4 w-4 shrink-0" />
-    {:else}
-      <ChevronRight class="h-4 w-4 shrink-0" />
-    {/if}
-  </button>
-
-  {#if expanded}
-    <div class="border-t border-border px-3 py-2.5 text-[13px] leading-relaxed text-ink-muted">
-      {block.content}
-    </div>
-  {/if}
+    </ReasoningTrigger>
+    <ReasoningContent
+      content={block.content}
+      class="mt-2 border-t border-border pt-2.5 text-[13px] leading-relaxed text-ink-muted"
+    />
+  </Reasoning>
 </div>

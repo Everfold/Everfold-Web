@@ -29,9 +29,6 @@ importers:
       katex:
         specifier: ^0.19.1
         version: 0.19.1
-      marked:
-        specifier: ^18.4.0
-        version: 18.4.0
       paneforge:
         specifier: ^1.0.2
         version: 1.0.2(svelte@5.60.2(@typescript-eslint/types@8.74.0))
@@ -2411,11 +2408,6 @@ packages:
 
   marked@16.4.2:
     resolution: {integrity: sha512-TI3V8YYWvkVf3KJe1dRkpnjs68JUPyEa5vjKrp1XEEJUAOaQc+Qj+L1qWbPd0SJuAdQkFU0h73sXXqwDYxsiDA==}
-    engines: {node: '>= 20'}
-    hasBin: true
-
-  marked@18.4.0:
-    resolution: {integrity: sha512-evbvoaiBPFO2lk2kSkIbrwjPMuX/HjKyefPdZbtwccsJWY91xlLF/SzB5hRsAOwStztmKC09i+IGsUcTYMt//A==}
     engines: {node: '>= 20'}
     hasBin: true
 
@@ -5560,8 +5552,6 @@ snapshots:
   markdown-table@3.1.0: {}
 
   marked@16.4.2: {}
-
-  marked@18.4.0: {}
 
   mdast-util-find-and-replace@3.0.5:
     dependencies:

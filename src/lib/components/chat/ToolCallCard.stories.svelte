@@ -46,7 +46,12 @@
   play={async ({ canvas, userEvent, args }) => {
     const toggle = canvas.getByRole("button", { name: /workspace\.apply_patch/i });
     await userEvent.click(toggle);
-    await expect(canvas.getByText(/patched 1 file/)).toBeVisible();
+    await expect(canvas.getByRole("heading", { name: "Parameters" })).toBeVisible();
+    await expect(canvas.getByRole("heading", { name: "Result" })).toBeVisible();
+    const outputCode = await canvas.findByText(
+      (_content, node) => node?.tagName === "CODE" && /patched 1 file/.test(node.textContent ?? ""),
+    );
+    await expect(outputCode).toBeVisible();
     const openBtn = canvas.getByRole("button", { name: /在右侧查看 Artifact/ });
     await userEvent.click(openBtn);
     await expect(args.onOpenArtifact).toHaveBeenCalledWith("art-1");
