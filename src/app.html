@@ -12,6 +12,10 @@
           const meta = document.querySelector('meta[name="color-scheme"]');
           if (meta) meta.setAttribute("content", saved);
         }
+        const savedLocale = localStorage.getItem("everfold:locale");
+        if (savedLocale === "zh-CN" || savedLocale === "en") {
+          document.documentElement.lang = savedLocale;
+        }
       } catch {}
     </script>
     <title>Everfold — Agent 工作台</title>
