@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source "../../node_modules/streamdown-svelte/dist/**/*.{js,svelte,ts}";
+@import "katex/dist/katex.min.css";
 @plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/typography";
 
