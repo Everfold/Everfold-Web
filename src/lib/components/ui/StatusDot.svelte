@@ -1,7 +1,9 @@
-<script lang="ts">
+<script module lang="ts">
   export type SemanticStatus =
     "idle" | "thinking" | "running" | "waiting" | "success" | "error" | "cancelled";
+</script>
 
+<script lang="ts">
   interface Props {
     status: SemanticStatus;
     label?: string;

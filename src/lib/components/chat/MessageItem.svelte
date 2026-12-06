@@ -1,0 +1,82 @@
+<script lang="ts">
+  import { FileCode2, FileDiff, FileText, Globe, Terminal } from "@lucide/svelte";
+  import type { ArtifactKind, Message } from "#lib/agent/types";
+  import StatusDot from "#lib/components/ui/StatusDot.svelte";
+  import ApprovalCard from "./ApprovalCard.svelte";
+  import MarkdownRenderer from "./MarkdownRenderer.svelte";
+  import ReasoningBlock from "./ReasoningBlock.svelte";
+  import ToolCallCard from "./ToolCallCard.svelte";
+
+  interface Props {
+    message: Message;
+    agentName?: string;
+    onApprove: (approvalId: string, decision: "approve" | "reject", reason?: string) => void;
+    onOpenArtifact: (artifactId: string) => void;
+  }
+
+  let { message, agentName = "Everfold Agent", onApprove, onOpenArtifact }: Props = $props();
+
+  const artifactIcons: Record<ArtifactKind, typeof FileCode2> = {
+    code: FileCode2,
+    diff: FileDiff,
+    markdown: FileText,
+    html: Globe,
+    log: Terminal,
+  };
+</script>
+
+{#if message.role === "user"}
+  <div class="flex justify-end py-2">
+    <div
+      class="max-w-[85%] rounded-2xl border border-border bg-subtle px-4 py-2.5 text-[15px] leading-relaxed text-ink sm:max-w-[75%]"
+    >
+      {#each message.blocks as block (block.id)}
+        {#if block.type === "text"}
+          <p class="whitespace-pre-wrap">{block.markdown}</p>
+        {/if}
+      {/each}
+    </div>
+  </div>
+{:else}
+  <article class="py-3" aria-label={`${agentName} 回复`}>
+    <header class="mb-2 flex items-center gap-2.5 text-[13px] font-medium text-ink-muted">
+      <span class="text-ink">{agentName}</span>
+      {#if message.status === "streaming"}
+        <StatusDot status="running" showLabel label="生成中" />
+      {:else if message.status === "awaiting_approval"}
+        <StatusDot status="waiting" showLabel label="等待确认" />
+      {:else if message.status === "error"}
+        <StatusDot status="error" showLabel label="执行失败" />
+      {:else if message.status === "cancelled"}
+        <StatusDot status="cancelled" showLabel label="已停止" />
+      {/if}
+    </header>
+
+    <div class="space-y-1">
+      {#each message.blocks as block (block.id)}
+        {#if block.type === "reasoning"}
+          <ReasoningBlock {block} />
+        {:else if block.type === "tool_call"}
+          <ToolCallCard {block} {onOpenArtifact} />
+        {:else if block.type === "approval"}
+          <ApprovalCard {block} onDecision={onApprove} />
+        {:else if block.type === "artifact_ref"}
+          {@const Icon = artifactIcons[block.kind]}
+          <div class="my-2">
+            <button
+              type="button"
+              onclick={() => onOpenArtifact(block.artifactId)}
+              class="inline-flex cursor-pointer items-center gap-2.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-left text-sm transition-colors hover:border-accent hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <Icon class="h-4 w-4 shrink-0 text-accent" />
+              <span class="font-medium text-ink">{block.title}</span>
+              <span class="font-mono text-[13px] text-ink-muted">{block.kind}</span>
+            </button>
+          </div>
+        {:else if block.type === "text"}
+          <MarkdownRenderer markdown={block.markdown} />
+        {/if}
+      {/each}
+    </div>
+  </article>
+{/if}
