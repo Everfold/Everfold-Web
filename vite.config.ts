@@ -31,6 +31,11 @@ export default defineConfig({
       emitTsDeclarations: true,
     }),
   ],
+  server: {
+    watch: {
+      ignored: ["**/.direnv/**"],
+    },
+  },
   test: {
     expect: { requireAssertions: true },
     projects: [
