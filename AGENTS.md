@@ -2,7 +2,7 @@
 
 - **Language**: TypeScript
 - **Package Manager**: pnpm
-- **Add-ons**: prettier, eslint, vitest, playwright, tailwindcss, enhanced-img, devtools, sveltekit-adapter, drizzle, better-auth, paraglide, storybook, ai-tools
+- **Add-ons**: prettier, eslint, tailwindcss, vitest, playwright, devtools, storybook, ai-tools
 
 ---
 

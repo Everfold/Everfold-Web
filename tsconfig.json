@@ -11,6 +11,6 @@
     "prettier.config.js",
     "eslint.config.js",
     "playwright.config.ts",
-    "drizzle.config.ts"
+    "vitest.shims.d.ts"
   ]
 }

@@ -6,14 +6,11 @@
 # Installs dependencies
 pnpm install
 
-# Environment variables
-cp .env.example .env
-
-# Database
-pnpm db:push
-
 # Dev
 pnpm dev
+
+# Build
+pnpm build
 
 # Preview
 pnpm preview

@@ -20,31 +20,23 @@
     "test": "npm run test:unit -- --run && npm run test:e2e",
     "test:e2e": "playwright test",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
-    "db:push": "drizzle-kit push",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio",
-    "auth:schema": "auth generate --config src/lib/server/auth.ts --output src/lib/server/db/auth.schema.ts --yes"
+    "build-storybook": "storybook build"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "latest",
     "@eslint/js": "^10.0.1",
-    "@inlang/paraglide-js": "^3.5.0",
     "@playwright/test": "1.64.1",
     "@storybook/addon-a11y": "^11.0.2",
     "@storybook/addon-docs": "^11.0.2",
     "@storybook/addon-vitest": "^11.0.2",
     "@storybook/sveltekit": "^11.0.2",
     "@sveltejs/adapter-auto": "^9.0.0",
-    "@sveltejs/enhanced-img": "^1.0.1",
     "@sveltejs/kit": "^3.5.0",
     "@sveltejs/vite-devtools-svelte": "^0.11.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26.6.11",
     "@vitejs/devtools": "^0.9.1",
     "@vitejs/devtools-oxc": "^0.9.1",
@@ -52,11 +44,6 @@
     "@vitejs/devtools-vite": "^0.9.1",
     "@vitejs/devtools-vitest": "^0.9.1",
     "@vitest/browser-playwright": "^5.1.2",
-    "@vitest/coverage-v8": "^5.1.2",
-    "auth": "^1.7.29",
-    "better-auth": "^1.7.29",
-    "drizzle-kit": "^0.31.11",
-    "drizzle-orm": "^0.45.4",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-storybook": "^11.0.2",
@@ -75,8 +62,5 @@
     "vite": "^8.4.1",
     "vitest": "^5.1.2",
     "vitest-browser-svelte": "^3.1.0"
-  },
-  "dependencies": {
-    "better-sqlite3": "^13.2.0"
   }
 }
