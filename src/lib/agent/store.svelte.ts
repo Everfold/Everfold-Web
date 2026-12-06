@@ -274,6 +274,7 @@ export class WorkspaceStore {
   inspectorOpen = $state<boolean>(false);
   inspectorTab = $state<"artifact" | "logs">("artifact");
   selectedArtifactId = $state<string | null>(null);
+  mobileSidebarOpen = $state<boolean>(false);
 
   #demoClient = new DemoAgentClient();
   #runAbortControllers = new SvelteMap<string, AbortController>();

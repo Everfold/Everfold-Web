@@ -1,9 +1,6 @@
-<script module lang="ts">
-  export type SemanticStatus =
-    "idle" | "thinking" | "running" | "waiting" | "success" | "error" | "cancelled";
-</script>
-
 <script lang="ts">
+  import type { SemanticStatus } from "#lib/agent/types";
+
   interface Props {
     status: SemanticStatus;
     label?: string;

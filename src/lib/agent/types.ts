@@ -1,4 +1,6 @@
 export type AgentStatus = "online" | "busy" | "offline";
+export type SemanticStatus =
+  "idle" | "thinking" | "running" | "waiting" | "success" | "error" | "cancelled";
 export type ExecutionMode = "chat" | "plan" | "auto";
 export type ArtifactKind = "code" | "diff" | "markdown" | "html" | "log";
 export type ConnectionState = "connected" | "connecting" | "disconnected";
