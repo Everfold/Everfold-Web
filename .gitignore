@@ -249,9 +249,34 @@ sketch
 
 # End of https://www.toptal.com/developers/gitignore/api/node,astro,emacs,linux,react,direnv,visualstudiocode
 
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+.cloudflare
+/build
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
 # Playwright
-/test-results/
-/playwright-report/
-/blob-report/
-/playwright/.cache/
-/playwright/.auth/
+test-results
+# Paraglide
+src/lib/paraglide
+project.inlang/cache/
+
+*storybook.log
+storybook-static
+# SQLite
+*.db

@@ -14,6 +14,15 @@
       "source": "GoogleChrome/modern-web-guidance-src",
       "sourceType": "github"
     },
+    "component-docs": {
+      "commit": "2c124c53511fe9db437557833f72a1984aa66226",
+      "computedHash": "9023298e1534c5dfc4d807c87374645dc9da4975424ef2caac55222407cd1797",
+      "installMode": "copy",
+      "ref": "v11.0.2",
+      "skillPath": "skills/component-docs/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
     "dev-prompt-canary": {
       "commit": "b6e4c16b9ada0fad4792a4305dbcad78ac893823",
       "computedHash": "926ca890834cdbcb683869e93963457395ccc62e2f45ab695aa99567c3fce24e",
@@ -98,6 +107,72 @@
       "source": "GoogleChrome/modern-web-guidance-src",
       "sourceType": "github"
     },
+    "storybook-init": {
+      "commit": "2c124c53511fe9db437557833f72a1984aa66226",
+      "computedHash": "5f69de886d5f079f02d3f111b8fe91f2497110d127d190c47f19ad235feaa42a",
+      "installMode": "copy",
+      "ref": "v11.0.2",
+      "skillPath": "skills/storybook-init/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
+    "storybook-setup": {
+      "commit": "2c124c53511fe9db437557833f72a1984aa66226",
+      "computedHash": "a7d19d80e3362781a5c39a2c45eca1eda5d5d0947fd18b831a79c62759a55586",
+      "installMode": "copy",
+      "ref": "v11.0.2",
+      "skillPath": "skills/storybook-setup/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
+    "storybook-upgrade": {
+      "commit": "2c124c53511fe9db437557833f72a1984aa66226",
+      "computedHash": "c3f1eaa43e85887e70e7c6bb1f5dd2697c322585663c0732a6dc408ad4af1b30",
+      "installMode": "copy",
+      "ref": "v11.0.2",
+      "skillPath": "skills/storybook-upgrade/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
+    "svelte-code-writer": {
+      "commit": "5c3ad9bac30f332e3e539d0a36a2c7822c44def2",
+      "computedHash": "8eccb2e23091d482aeaca1c95db6c5aa34d055ac2d0c9797efbbecbe5a8e4fd0",
+      "skillPath": "tools/skills/svelte-code-writer/SKILL.md",
+      "source": "sveltejs/ai-tools",
+      "sourceType": "github"
+    },
+    "svelte-core-bestpractices": {
+      "commit": "5c3ad9bac30f332e3e539d0a36a2c7822c44def2",
+      "computedHash": "32070b91f54f92dba3f6e1739d82bf944c14e7a4a75cfe609a59bf1117c34338",
+      "skillPath": "tools/skills/svelte-core-bestpractices/SKILL.md",
+      "source": "sveltejs/ai-tools",
+      "sourceType": "github"
+    },
+    "svelte-mcp-feedback": {
+      "commit": "5c3ad9bac30f332e3e539d0a36a2c7822c44def2",
+      "computedHash": "f2b1f2873f394611c8c39567e982523c6dbf9a018125f92a3fb501eeca027248",
+      "skillPath": "tools/skills/svelte-mcp-feedback/SKILL.md",
+      "source": "sveltejs/ai-tools",
+      "sourceType": "github"
+    },
+    "test-stories": {
+      "commit": "2c124c53511fe9db437557833f72a1984aa66226",
+      "computedHash": "eaef98166ba3cc644e5bc6c90a9ab0dfd2c3490c339dee992789123aa50ad203",
+      "installMode": "copy",
+      "ref": "v11.0.2",
+      "skillPath": "skills/test-stories/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
+    "ui-review": {
+      "commit": "2c124c53511fe9db437557833f72a1984aa66226",
+      "computedHash": "a591f65c32c897543f3f3514ea049df1ac88c0db98d2c2a810b713e0a1a69afd",
+      "installMode": "copy",
+      "ref": "v11.0.2",
+      "skillPath": "skills/ui-review/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
     "vercel-react-best-practices": {
       "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
@@ -117,6 +192,15 @@
       "computedHash": "d5bdffc1f132ae0d6d9260c260ae206d48cd83cb148e3e3b75fc1a3b94b249fa",
       "skillPath": "skills/react-view-transitions/SKILL.md",
       "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "write-stories": {
+      "commit": "2c124c53511fe9db437557833f72a1984aa66226",
+      "computedHash": "1d4296b4ca4d9c26efa1672cf150c075ef86222c913749b4843e97d1da200a90",
+      "installMode": "copy",
+      "ref": "v11.0.2",
+      "skillPath": "skills/write-stories/SKILL.md",
+      "source": "storybookjs/skills",
       "sourceType": "github"
     }
   },
