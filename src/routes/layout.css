@@ -1,3 +1,136 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/forms";
 @plugin "@tailwindcss/typography";
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+@theme {
+  --color-canvas: light-dark(#f8f9fb, #0e1116);
+  --color-surface: light-dark(#ffffff, #141922);
+  --color-elevated: light-dark(#ffffff, #1b2230);
+  --color-subtle: light-dark(#f1f3f7, #18202c);
+  --color-code: light-dark(#f4f6fa, #10151e);
+  --color-ink: light-dark(#11151c, #eef1f6);
+  --color-ink-muted: light-dark(#4b5565, #9aa5b8);
+  --color-border: light-dark(#e2e6ee, #263042);
+  --color-border-strong: light-dark(#cbd2df, #384660);
+
+  --color-accent: light-dark(#0f766e, #2dd4bf);
+  --color-accent-hover: light-dark(#115e59, #5eead4);
+  --color-accent-soft: light-dark(#f0fdfa, #112a29);
+  --color-accent-ink: light-dark(#ffffff, #042f2e);
+
+  --color-status-thinking: light-dark(#4f46e5, #818cf8);
+  --color-status-running: light-dark(#0e7490, #22d3ee);
+  --color-status-waiting: light-dark(#b45309, #f59e0b);
+  --color-status-success: light-dark(#15803d, #4ade80);
+  --color-status-danger: light-dark(#be123c, #fb7185);
+
+  --font-sans:
+    "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system,
+    sans-serif;
+  --font-mono:
+    "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.composer-textarea {
+  field-sizing: content;
+  width: 100%;
+  height: auto;
+  min-block-size: 2.5lh;
+  max-block-size: 10lh;
+}
+
+.shiki-token {
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
+}
+
+.everfold-prose {
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  max-width: 760px;
+}
+
+.everfold-prose :where(h1, h2, h3, h4) {
+  color: var(--color-ink);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+}
+
+.everfold-prose :where(p, ul, ol, blockquote, table) {
+  margin-top: 0.65em;
+  margin-bottom: 0.65em;
+}
+
+.everfold-prose :where(a) {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.everfold-prose :where(blockquote) {
+  border-left: 2px solid var(--color-border-strong);
+  padding-left: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+.everfold-prose :where(code):not(pre code) {
+  background-color: var(--color-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  padding: 0.1em 0.35em;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.everfold-prose :where(table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.everfold-prose :where(th, td) {
+  border: 1px solid var(--color-border);
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+}
+
+.everfold-prose :where(th) {
+  background-color: var(--color-subtle);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
