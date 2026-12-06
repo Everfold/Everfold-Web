@@ -24,19 +24,9 @@ pnpm format
 # Test
 pnpm test
 
-# Unit Test
-pnpm test:unit
-
-# E2E Test
-pnpm test:e2e
-
-# Storybook
-pnpm storybook
-pnpx build-storybook
-
 # Update
 pnpm update -L
 
 # AI
-npx skills update
+pnpx skills update
 ```

@@ -12,9 +12,13 @@ const gitignorePath = path.resolve(import.meta.dirname, ".gitignore");
 
 export default defineConfig(
   includeIgnoreFile(gitignorePath),
+  { ignores: [".agents/**"] },
   js.configs.recommended,
   ts.configs.recommendedTypeChecked,
   svelte.configs.recommended,
+  /** @type {import("eslint").Linter.Config[]} */ (
+    /** @type {unknown} */ (storybook.configs["flat/recommended"])
+  ),
   prettier,
   svelte.configs.prettier,
   {
