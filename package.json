@@ -74,12 +74,12 @@
     "dompurify": "^3.5.1",
     "katex": "^0.19.1",
     "paneforge": "^1.0.2",
-    "runed": "^0.37.1",
+    "runed": "^0.38.0",
     "shiki": "^4.6.0",
     "streamdown-svelte": "^3.0.6",
-    "svelte-toolbelt": "^0.10.7",
+    "svelte-toolbelt": "^0.13.0",
     "tailwind-merge": "^3.7.3",
-    "tailwind-variants": "^3.3.1",
+    "tailwind-variants": "^4.1.0",
     "valibot": "^1.6.0"
   }
 }
