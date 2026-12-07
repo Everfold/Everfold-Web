@@ -1,3 +1,8 @@
 engineStrict: true
 allowBuilds:
   esbuild: true
+update:
+  ignoreDeps:
+    - typescript
+    - playwright
+    - "@playwright/test"
