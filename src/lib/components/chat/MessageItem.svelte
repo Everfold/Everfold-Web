@@ -33,7 +33,7 @@
     >
       {#each message.blocks as block (block.id)}
         {#if block.type === "text"}
-          <p class="whitespace-pre-wrap">{block.markdown}</p>
+          <p class="break-words whitespace-pre-wrap">{block.markdown}</p>
         {/if}
       {/each}
     </div>
@@ -67,11 +67,11 @@
             <button
               type="button"
               onclick={() => onOpenArtifact(block.artifactId)}
-              class="inline-flex cursor-pointer items-center gap-2.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-left text-sm transition-colors hover:border-brand hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              class="inline-flex min-h-11 max-w-full cursor-pointer items-center gap-2.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-left text-sm transition-colors hover:border-brand hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:min-h-0"
             >
               <Icon class="h-4 w-4 shrink-0 text-brand" />
-              <span class="font-medium text-ink">{block.title}</span>
-              <span class="font-mono text-[13px] text-ink-muted">{block.kind}</span>
+              <span class="min-w-0 truncate font-medium text-ink">{block.title}</span>
+              <span class="shrink-0 font-mono text-[13px] text-ink-muted">{block.kind}</span>
             </button>
           </div>
         {:else if block.type === "text"}

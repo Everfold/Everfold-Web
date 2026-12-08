@@ -75,7 +75,7 @@
     <button
       type="button"
       onclick={onCloseMobile}
-      class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden lg:h-8 lg:w-8"
       aria-label={t("sidebar.collapseNav")}
     >
       <X class="h-4 w-4" />
@@ -118,7 +118,7 @@
             <a
               {href}
               onclick={onCloseMobile}
-              class="flex min-w-0 flex-1 items-center gap-2 px-2.5 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              class="flex min-h-11 min-w-0 flex-1 items-center gap-2 px-2.5 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:min-h-0"
             >
               {#if status}
                 <StatusDot {status} />
@@ -130,7 +130,7 @@
               type="button"
               onclick={() => store.deleteThread(thread.id)}
               aria-label={t("sidebar.deleteThread", { title: thread.title })}
-              class="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded text-ink-muted opacity-0 transition-opacity group-hover:opacity-100 hover:bg-surface hover:text-status-danger focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-brand"
+              class="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded text-ink-muted opacity-100 transition-opacity hover:bg-surface hover:text-status-danger focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-brand lg:h-7 lg:w-7 lg:[@media(hover:hover)]:opacity-0 lg:[@media(hover:hover)]:group-hover:opacity-100"
             >
               <Trash2 class="h-3.5 w-3.5" />
             </button>
@@ -140,12 +140,15 @@
     {/if}
   </div>
 
-  <nav class="border-t border-border p-2" aria-label={t("sidebar.systemNav")}>
+  <nav
+    class="border-t border-border p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]"
+    aria-label={t("sidebar.systemNav")}
+  >
     <a
       href={resolve("/agents")}
       onclick={onCloseMobile}
       class={[
-        "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
+        "flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors lg:min-h-0",
         currentPath === resolve("/agents")
           ? "bg-subtle text-ink"
           : "text-ink-muted hover:bg-subtle/60 hover:text-ink",
@@ -159,7 +162,7 @@
       href={resolve("/runs")}
       onclick={onCloseMobile}
       class={[
-        "flex items-center justify-between rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
+        "flex min-h-11 items-center justify-between rounded-lg px-2.5 py-2 text-sm font-medium transition-colors lg:min-h-0",
         currentPath === resolve("/runs")
           ? "bg-subtle text-ink"
           : "text-ink-muted hover:bg-subtle/60 hover:text-ink",
@@ -183,7 +186,7 @@
         href={resolve("/settings")}
         onclick={onCloseMobile}
         class={[
-          "flex flex-1 items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
+          "flex min-h-11 flex-1 items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors lg:min-h-0",
           currentPath === resolve("/settings")
             ? "bg-subtle text-ink"
             : "text-ink-muted hover:bg-subtle/60 hover:text-ink",
@@ -198,7 +201,7 @@
         onclick={() => i18n.toggleLocale()}
         aria-label={t("sidebar.switchLanguage")}
         title={t("sidebar.switchLanguage")}
-        class="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-[13px] font-medium text-ink-muted transition-colors hover:bg-subtle/60 hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
+        class="inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-ink-muted transition-colors hover:bg-subtle/60 hover:text-ink focus-visible:outline-2 focus-visible:outline-brand lg:h-8 lg:px-2"
       >
         <Languages class="h-3.5 w-3.5 shrink-0" />
         <span>{i18n.resolvedLocale === "zh-CN" ? "EN" : "中"}</span>

@@ -74,13 +74,15 @@
 </script>
 
 <main class="flex min-w-0 flex-1 flex-col overflow-hidden bg-canvas">
-  <header class="flex h-13 shrink-0 items-center gap-3 border-b border-border bg-surface/80 px-4">
+  <header
+    class="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-surface/80 px-4 lg:h-13"
+  >
     <button
       type="button"
       onclick={() => {
         store.mobileSidebarOpen = true;
       }}
-      class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
+      class="-ml-2 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
       aria-label={t("home.openNav")}
     >
       <Menu class="h-4 w-4" />
@@ -88,7 +90,7 @@
     <h1 class="text-sm font-semibold text-ink">{t("settings.pageTitle")}</h1>
   </header>
 
-  <div class="flex-1 overflow-y-auto p-6">
+  <div class="flex-1 overflow-y-auto p-4 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:p-6">
     <div class="mx-auto max-w-3xl space-y-8">
       <section class="rounded-xl border border-border bg-surface p-5">
         <h2 class="text-base font-semibold text-ink">{t("settings.languageTitle")}</h2>
@@ -211,7 +213,7 @@
               type="text"
               bind:value={baseUrl}
               placeholder="/api/v1"
-              class="mt-1.5 w-full rounded-lg border border-border bg-canvas px-3 py-2 font-mono text-sm text-ink focus:border-brand focus:outline-none"
+              class="mt-1.5 w-full rounded-lg border border-border bg-canvas px-3 py-2 font-mono text-base text-ink focus:border-brand focus:outline-none sm:text-sm"
             />
           </div>
 
@@ -238,23 +240,25 @@
             <table class="w-full border-collapse text-left text-[13px]">
               <tbody class="divide-y divide-border font-mono">
                 <tr>
-                  <td class="px-3 py-2 text-brand">GET</td>
-                  <td class="px-3 py-2 text-ink">/agents, /health</td>
+                  <td class="px-3 py-2 whitespace-nowrap text-brand">GET</td>
+                  <td class="px-3 py-2 whitespace-nowrap text-ink">/agents, /health</td>
                   <td class="px-3 py-2 font-sans text-ink-muted">{t("settings.contractAgents")}</td>
                 </tr>
                 <tr>
-                  <td class="px-3 py-2 text-brand">POST</td>
-                  <td class="px-3 py-2 text-ink">/threads/:id/runs</td>
+                  <td class="px-3 py-2 whitespace-nowrap text-brand">POST</td>
+                  <td class="px-3 py-2 whitespace-nowrap text-ink">/threads/:id/runs</td>
                   <td class="px-3 py-2 font-sans text-ink-muted">{t("settings.contractRuns")}</td>
                 </tr>
                 <tr>
-                  <td class="px-3 py-2 text-brand">GET</td>
-                  <td class="px-3 py-2 text-ink">/runs/:id/events?after_seq=0</td>
+                  <td class="px-3 py-2 whitespace-nowrap text-brand">GET</td>
+                  <td class="px-3 py-2 whitespace-nowrap text-ink">/runs/:id/events?after_seq=0</td>
                   <td class="px-3 py-2 font-sans text-ink-muted">{t("settings.contractEvents")}</td>
                 </tr>
                 <tr>
-                  <td class="px-3 py-2 text-brand">POST</td>
-                  <td class="px-3 py-2 text-ink">/approvals/:id, /runs/:id/cancel</td>
+                  <td class="px-3 py-2 whitespace-nowrap text-brand">POST</td>
+                  <td class="px-3 py-2 whitespace-nowrap text-ink">
+                    /approvals/:id, /runs/:id/cancel
+                  </td>
                   <td class="px-3 py-2 font-sans text-ink-muted">
                     {t("settings.contractApprovals")}
                   </td>

@@ -41,7 +41,7 @@
 
 <main class="flex min-w-0 flex-1 flex-col bg-canvas">
   <header
-    class="flex h-13 shrink-0 items-center justify-between border-b border-border bg-surface/80 px-4"
+    class="flex h-14 shrink-0 items-center justify-between border-b border-border bg-surface/80 px-4 lg:h-13"
   >
     <div class="flex items-center gap-2.5">
       <button
@@ -49,7 +49,7 @@
         onclick={() => {
           store.mobileSidebarOpen = true;
         }}
-        class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
+        class="-ml-2 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
         aria-label={t("home.openNav")}
       >
         <Menu class="h-4 w-4" />
@@ -68,7 +68,9 @@
     />
   </header>
 
-  <div class="flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-8 sm:px-6">
+  <div
+    class="flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-8 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] sm:px-6"
+  >
     <div class="w-full max-w-[760px] space-y-6">
       <div>
         <h1 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">

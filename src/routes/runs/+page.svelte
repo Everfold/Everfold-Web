@@ -14,13 +14,15 @@
 </script>
 
 <main class="flex min-w-0 flex-1 flex-col overflow-hidden bg-canvas">
-  <header class="flex h-13 shrink-0 items-center gap-3 border-b border-border bg-surface/80 px-4">
+  <header
+    class="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-surface/80 px-4 lg:h-13"
+  >
     <button
       type="button"
       onclick={() => {
         store.mobileSidebarOpen = true;
       }}
-      class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
+      class="-ml-2 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
       aria-label={t("home.openNav")}
     >
       <Menu class="h-4 w-4" />
@@ -28,7 +30,7 @@
     <h1 class="text-sm font-semibold text-ink">{t("runs.pageTitle")}</h1>
   </header>
 
-  <div class="flex-1 overflow-y-auto p-6">
+  <div class="flex-1 overflow-y-auto p-4 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:p-6">
     <div class="mx-auto max-w-4xl space-y-8">
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-ink">
@@ -44,7 +46,7 @@
             {#each store.pendingApprovals as item (item.approval.approvalId)}
               <div class="rounded-xl border border-border bg-surface p-4">
                 <div
-                  class="mb-2 flex items-center justify-between gap-2 text-[13px] text-ink-muted"
+                  class="mb-2 flex flex-wrap items-center justify-between gap-2 text-[13px] text-ink-muted"
                 >
                   <span>
                     {t("runs.fromThread")}<strong class="text-ink">{item.threadTitle}</strong>
@@ -73,15 +75,49 @@
 
       <section class="space-y-3">
         <h2 class="text-lg font-semibold text-ink">{t("runs.historyHeading")}</h2>
-        <div class="overflow-hidden rounded-xl border border-border bg-surface">
+
+        <div class="space-y-2.5 md:hidden" data-testid="runs-mobile-list">
+          {#each recentThreads as thread (thread.id)}
+            {@const isActive = thread.activeRunId !== null}
+            <article class="rounded-xl border border-border bg-surface p-4">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="min-w-0 text-sm font-medium text-ink">{thread.title}</h3>
+                <StatusDot
+                  status={isActive ? "running" : "success"}
+                  showLabel
+                  label={isActive ? t("status.running") : t("status.synced")}
+                  class="shrink-0"
+                />
+              </div>
+              <div
+                class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2.5 text-[13px]"
+              >
+                <div class="flex items-center gap-3 font-mono text-ink-muted">
+                  <span>{thread.agentId}</span>
+                  <span class="tabular-nums">#{thread.lastEventSeq}</span>
+                </div>
+                <a
+                  href={resolve("/c/[threadId]", { threadId: thread.id })}
+                  class="inline-flex min-h-10 items-center font-medium text-brand hover:underline"
+                >
+                  {t("runs.viewDetail")}
+                </a>
+              </div>
+            </article>
+          {/each}
+        </div>
+
+        <div class="hidden overflow-x-auto rounded-xl border border-border bg-surface md:block">
           <table class="w-full border-collapse text-left text-sm">
             <thead>
               <tr class="border-b border-border bg-subtle/60 text-[13px] text-ink-muted">
                 <th class="px-4 py-2.5 font-medium">{t("runs.colTitle")}</th>
                 <th class="px-4 py-2.5 font-medium">{t("runs.colAgent")}</th>
-                <th class="px-4 py-2.5 font-medium">{t("runs.colStatus")}</th>
-                <th class="px-4 py-2.5 font-medium">{t("runs.colSeq")}</th>
-                <th class="px-4 py-2.5 text-right font-medium">{t("runs.colAction")}</th>
+                <th class="px-4 py-2.5 font-medium whitespace-nowrap">{t("runs.colStatus")}</th>
+                <th class="px-4 py-2.5 font-medium whitespace-nowrap">{t("runs.colSeq")}</th>
+                <th class="px-4 py-2.5 text-right font-medium whitespace-nowrap">
+                  {t("runs.colAction")}
+                </th>
               </tr>
             </thead>
             <tbody class="divide-y divide-border">
@@ -90,17 +126,19 @@
                 <tr>
                   <td class="px-4 py-3 font-medium text-ink">{thread.title}</td>
                   <td class="px-4 py-3 font-mono text-[13px] text-ink-muted">{thread.agentId}</td>
-                  <td class="px-4 py-3">
+                  <td class="px-4 py-3 whitespace-nowrap">
                     <StatusDot
                       status={isActive ? "running" : "success"}
                       showLabel
                       label={isActive ? t("status.running") : t("status.synced")}
                     />
                   </td>
-                  <td class="px-4 py-3 font-mono text-[13px] text-ink-muted tabular-nums">
+                  <td
+                    class="px-4 py-3 font-mono text-[13px] whitespace-nowrap text-ink-muted tabular-nums"
+                  >
                     #{thread.lastEventSeq}
                   </td>
-                  <td class="px-4 py-3 text-right">
+                  <td class="px-4 py-3 text-right whitespace-nowrap">
                     <a
                       href={resolve("/c/[threadId]", { threadId: thread.id })}
                       class="font-medium text-brand hover:underline"

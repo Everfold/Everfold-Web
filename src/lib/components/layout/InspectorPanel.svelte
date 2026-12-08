@@ -63,7 +63,7 @@
         aria-selected={tab === "artifact"}
         onclick={() => onTabChange("artifact")}
         class={[
-          "cursor-pointer rounded-md px-3 py-1 text-[13px] font-medium transition-colors",
+          "min-h-9 cursor-pointer rounded-md px-3 py-1 text-[13px] font-medium transition-colors lg:min-h-0",
           tab === "artifact" ? "bg-surface text-ink shadow-xs" : "text-ink-muted hover:text-ink",
         ]}
       >
@@ -75,7 +75,7 @@
         aria-selected={tab === "logs"}
         onclick={() => onTabChange("logs")}
         class={[
-          "cursor-pointer rounded-md px-3 py-1 text-[13px] font-medium transition-colors",
+          "min-h-9 cursor-pointer rounded-md px-3 py-1 text-[13px] font-medium transition-colors lg:min-h-0",
           tab === "logs" ? "bg-surface text-ink shadow-xs" : "text-ink-muted hover:text-ink",
         ]}
       >
@@ -83,12 +83,18 @@
       </button>
     </div>
 
-    <Button variant="ghost" size="icon" onclick={onClose} aria-label={t("inspector.closeAria")}>
+    <Button
+      variant="ghost"
+      size="icon"
+      onclick={onClose}
+      aria-label={t("inspector.closeAria")}
+      class="h-11 w-11 lg:h-9 lg:w-9"
+    >
       <X class="h-4 w-4" />
     </Button>
   </header>
 
-  <div class="flex-1 overflow-y-auto p-4">
+  <div class="flex-1 overflow-y-auto p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))]">
     {#if tab === "artifact"}
       {#if !activeArtifact}
         <div
@@ -106,7 +112,7 @@
                 id="artifact-switcher"
                 value={activeArtifact.id}
                 onchange={(e) => onSelectArtifact(e.currentTarget.value)}
-                class="h-8 max-w-[260px] rounded-md border border-border bg-subtle/60 py-0 pr-7 pl-2.5 text-[13px] font-medium text-ink focus:border-brand focus:outline-none"
+                class="h-10 max-w-full rounded-md border border-border bg-subtle/60 py-0 pr-7 pl-2.5 text-base font-medium text-ink focus:border-brand focus:outline-none sm:h-8 sm:max-w-[260px] sm:text-[13px]"
               >
                 {#each artifactList as item (item.id)}
                   <option value={item.id}>{item.title}</option>

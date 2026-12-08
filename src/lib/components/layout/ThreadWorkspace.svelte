@@ -29,13 +29,13 @@
 
 <div class="flex h-full min-w-0 flex-1 flex-col bg-canvas">
   <header
-    class="flex h-13 shrink-0 items-center justify-between gap-3 border-b border-border bg-surface/80 px-4 backdrop-blur-xs"
+    class="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-surface/80 px-4 backdrop-blur-xs lg:h-13"
   >
     <div class="flex min-w-0 items-center gap-2.5">
       <button
         type="button"
         onclick={onOpenMobileMenu}
-        class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
+        class="-ml-2 inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
         aria-label={t("home.openNav")}
       >
         <Menu class="h-4 w-4" />
@@ -111,7 +111,9 @@
     <ConversationScrollButton aria-label={t("chat.scrollToBottom")} />
   </Conversation>
 
-  <div class="shrink-0 border-t border-border/70 bg-canvas px-4 py-3 sm:px-6">
+  <div
+    class="shrink-0 border-t border-border/70 bg-canvas px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:px-6"
+  >
     <div class="mx-auto max-w-[760px]">
       <Composer
         mode={thread.mode}

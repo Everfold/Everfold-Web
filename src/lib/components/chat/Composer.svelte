@@ -73,7 +73,7 @@
     onkeydown={handleKeydown}
     placeholder={resolvedPlaceholder}
     rows={2}
-    class="composer-textarea resize-none border-0 bg-transparent p-1 text-[15px] leading-relaxed text-ink placeholder:text-ink-muted focus:ring-0 focus:outline-none"
+    class="composer-textarea resize-none border-0 bg-transparent p-1 text-base leading-relaxed text-ink placeholder:text-ink-muted focus:ring-0 focus:outline-none sm:text-[15px]"
   ></textarea>
 
   <div
@@ -87,7 +87,7 @@
           value={selectedAgentId}
           onchange={(e) => onAgentChange?.(e.currentTarget.value)}
           disabled={isRunning}
-          class="h-8 rounded-md border border-border bg-subtle/60 py-0 pr-7 pl-2.5 text-[13px] font-medium text-ink focus:border-brand focus:ring-0 focus:outline-none disabled:opacity-60"
+          class="h-10 rounded-md border border-border bg-subtle/60 py-0 pr-7 pl-2.5 text-base font-medium text-ink focus:border-brand focus:ring-0 focus:outline-none disabled:opacity-60 sm:h-8 sm:text-[13px]"
         >
           {#each agents as agent (agent.id)}
             <option value={agent.id}>{agent.name}</option>
@@ -103,7 +103,7 @@
         {#each modes as item (item.value)}
           <label
             class={[
-              "cursor-pointer rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors",
+              "cursor-pointer rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors sm:py-1",
               mode === item.value
                 ? "bg-surface text-ink shadow-xs"
                 : "text-ink-muted hover:text-ink",

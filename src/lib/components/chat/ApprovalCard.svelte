@@ -101,7 +101,7 @@
           type="text"
           bind:value={reason}
           placeholder={t("chat.approvalReasonPlaceholder")}
-          class="w-full rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-ink placeholder:text-ink-muted focus:border-brand focus:outline-none"
+          class="w-full rounded-lg border border-border bg-surface px-3 py-2 text-base text-ink placeholder:text-ink-muted focus:border-brand focus:outline-none sm:py-1.5 sm:text-sm"
         />
       </div>
       <ConfirmationActions class="mt-0 justify-end">

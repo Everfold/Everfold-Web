@@ -17,13 +17,15 @@
 </script>
 
 <main class="flex min-w-0 flex-1 flex-col overflow-hidden bg-canvas">
-  <header class="flex h-13 shrink-0 items-center gap-3 border-b border-border bg-surface/80 px-4">
+  <header
+    class="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-surface/80 px-4 lg:h-13"
+  >
     <button
       type="button"
       onclick={() => {
         store.mobileSidebarOpen = true;
       }}
-      class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
+      class="-ml-2 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
       aria-label={t("home.openNav")}
     >
       <Menu class="h-4 w-4" />
@@ -31,7 +33,7 @@
     <h1 class="text-sm font-semibold text-ink">{t("agents.pageTitle")}</h1>
   </header>
 
-  <div class="flex-1 overflow-y-auto p-6">
+  <div class="flex-1 overflow-y-auto p-4 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:p-6">
     <div class="mx-auto max-w-4xl space-y-6">
       <div>
         <h2 class="text-lg font-semibold text-ink">{t("agents.heading")}</h2>
@@ -75,7 +77,7 @@
                 <div class="font-medium text-ink">{t("agents.mcpLabel")}</div>
                 <ul class="space-y-1">
                   {#each agent.mcpServers as mcp (mcp.name)}
-                    <li class="flex items-center justify-between text-ink-muted">
+                    <li class="flex flex-wrap items-center justify-between gap-2 text-ink-muted">
                       <span class="inline-flex items-center gap-1.5 font-mono">
                         <Server class="h-3.5 w-3.5" />
                         <span>{mcp.name}</span>
@@ -89,9 +91,18 @@
               </div>
             </div>
 
-            <div class="mt-5 flex items-center justify-between border-t border-border pt-4">
-              <span class="truncate font-mono text-[13px] text-ink-muted">{agent.endpoint}</span>
-              <Button variant="default" size="sm" onclick={() => startWithAgent(agent.id)}>
+            <div
+              class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4"
+            >
+              <span class="min-w-0 truncate font-mono text-[13px] text-ink-muted">
+                {agent.endpoint}
+              </span>
+              <Button
+                variant="default"
+                size="sm"
+                class="shrink-0"
+                onclick={() => startWithAgent(agent.id)}
+              >
                 {t("agents.startWithAgent")}
               </Button>
             </div>

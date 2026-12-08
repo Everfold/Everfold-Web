@@ -53,10 +53,10 @@
   class={cn("flex w-full items-center justify-between gap-4 p-3", className)}
   {...restProps}
 >
-  <div class="flex items-center gap-2">
-    <WrenchIcon class="size-4 text-muted-foreground" />
-    <span class="text-sm font-medium">{type}</span>
-    <Badge class="gap-1.5 rounded-full text-xs" variant="secondary">
+  <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2 text-left">
+    <WrenchIcon class="size-4 shrink-0 text-muted-foreground" />
+    <span class="text-sm font-medium break-words">{type}</span>
+    <Badge class="shrink-0 gap-1.5 rounded-full text-xs" variant="secondary">
       <!-- <svelte:component
         this={getStatusBadge.IconComponent}
         class={cn(
@@ -79,6 +79,6 @@
     </Badge>
   </div>
   <ChevronDownIcon
-    class="size-4 text-muted-foreground transition-transform group-data-[state=open]:rotate-180"
+    class="size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180"
   />
 </CollapsibleTrigger>

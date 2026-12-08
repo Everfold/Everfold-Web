@@ -127,4 +127,93 @@ test.describe("Everfold Agent Workbench", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
     await expect(page.getByRole("heading", { name: "今天想让 Agent 协助什么？" })).toBeVisible();
   });
+
+  test("supports touch-friendly navigation, zero overflow across all routes, and overlay Inspector on mobile", async ({
+    page,
+  }) => {
+    const assertNoHorizontalOverflow = async () => {
+      const hasOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      expect(hasOverflow).toBe(false);
+    };
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await assertNoHorizontalOverflow();
+
+    const menuButton = page.getByRole("button", { name: "打开会话导航" });
+    await expect(menuButton).toBeVisible();
+    const menuBox = await menuButton.boundingBox();
+    expect(menuBox).not.toBeNull();
+    expect(menuBox!.width).toBeGreaterThanOrEqual(44);
+    expect(menuBox!.height).toBeGreaterThanOrEqual(44);
+
+    const composer = page.getByRole("textbox", { name: "向 Agent 发送指令" });
+    const composerFontSize = await composer.evaluate((el) =>
+      Number.parseFloat(getComputedStyle(el).fontSize),
+    );
+    expect(composerFontSize).toBeGreaterThanOrEqual(16);
+
+    await menuButton.click();
+    const deleteThreadBtn = page.getByRole("button", { name: /删除会话/ }).first();
+    await expect(deleteThreadBtn).toBeVisible();
+    const deleteOpacity = await deleteThreadBtn.evaluate((el) => getComputedStyle(el).opacity);
+    expect(deleteOpacity).toBe("1");
+
+    await page.getByRole("link", { name: "Agent 目录" }).click();
+    await expect(page).toHaveURL(/\/agents$/);
+    await expect(page.getByRole("heading", { name: "已部署的 Agent 实例" })).toBeVisible();
+    await assertNoHorizontalOverflow();
+
+    await page.getByRole("button", { name: "打开会话导航" }).click();
+    await page.getByRole("link", { name: "运行与审批" }).click();
+    await expect(page).toHaveURL(/\/runs$/);
+    await expect(page.getByTestId("runs-mobile-list")).toBeVisible();
+    await assertNoHorizontalOverflow();
+
+    await page.getByRole("button", { name: "打开会话导航" }).click();
+    await page.getByRole("link", { name: "设置" }).click();
+    await expect(page).toHaveURL(/\/settings$/);
+    const baseUrlInput = page.locator("#backend-base-url");
+    await expect(baseUrlInput).toBeVisible();
+    const baseUrlFontSize = await baseUrlInput.evaluate((el) =>
+      Number.parseFloat(getComputedStyle(el).fontSize),
+    );
+    expect(baseUrlFontSize).toBeGreaterThanOrEqual(16);
+    await assertNoHorizontalOverflow();
+
+    await page.getByRole("button", { name: "打开会话导航" }).click();
+    await page.getByRole("link", { name: "Everfold" }).click();
+    await expect(page).toHaveURL(/\/$/);
+
+    await composer.fill("审查 Rust Axum SSE 路由并生成补丁");
+    await page.getByRole("button", { name: "发送指令" }).click();
+    await expect(page).toHaveURL(/\/c\/thr-/);
+    await assertNoHorizontalOverflow();
+
+    const approveBtn = page.getByRole("button", { name: "批准执行" });
+    await expect(approveBtn).toBeVisible({ timeout: 10000 });
+    await approveBtn.click();
+
+    await expect(page.getByText(/已批准：/)).toBeVisible({ timeout: 10000 });
+    await assertNoHorizontalOverflow();
+
+    const artifactBtn = page.getByRole("button", {
+      name: /Axum SSE Keepalive 与断点续传补丁/,
+    });
+    await expect(artifactBtn).toBeVisible({ timeout: 10000 });
+    await artifactBtn.click();
+
+    const inspector = page.getByRole("complementary", { name: "检查器面板" });
+    await expect(inspector).toBeVisible();
+    await expect(page.getByRole("separator", { name: "调整检查器宽度" })).not.toBeVisible();
+    const inspectorBox = await inspector.boundingBox();
+    expect(inspectorBox).not.toBeNull();
+    expect(inspectorBox!.width).toBeGreaterThanOrEqual(380);
+    await assertNoHorizontalOverflow();
+
+    await inspector.getByRole("button", { name: "关闭检查器" }).click();
+    await expect(inspector).not.toBeVisible();
+  });
 });
