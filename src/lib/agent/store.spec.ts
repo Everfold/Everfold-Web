@@ -41,7 +41,6 @@ describe("WorkspaceStore & DemoAgentClient", () => {
       blockId: "blk-text",
       delta: "第一段",
     });
-    // Duplicate seq=2 must be ignored
     store.applyEvent(thread.id, {
       type: "text_delta",
       seq: 2,
@@ -59,6 +58,7 @@ describe("WorkspaceStore & DemoAgentClient", () => {
 
     const updated = store.getThread(thread.id);
     expect(updated?.lastEventSeq).toBe(3);
+    expect(updated?.loopState).toBe("completed");
     expect(updated?.messages).toHaveLength(1);
     const block = updated?.messages[0].blocks[0];
     expect(block?.type).toBe("text");
@@ -86,9 +86,9 @@ describe("WorkspaceStore & DemoAgentClient", () => {
 
     const doneThread = store.getThread(threadApprove.id);
     expect(doneThread?.activeRunId).toBeNull();
+    expect(doneThread?.loopState).toBe("completed");
     expect(Object.keys(doneThread?.artifacts ?? {}).length).toBeGreaterThan(0);
 
-    // Now test rejection path
     const threadReject = store.createThread();
     const rejectRun = store.sendMessage(threadReject.id, "排查容器内存升高", "plan");
 
@@ -115,5 +115,63 @@ describe("WorkspaceStore & DemoAgentClient", () => {
     if (textBlock?.type === "text") {
       expect(textBlock.markdown).toContain("当前窗口禁止修改配置");
     }
+  });
+
+  it("supports pausing an active loop and resuming with steering guidance", async () => {
+    const store = new WorkspaceStore();
+    const thread = store.createThread();
+
+    const runPromise = store.sendMessage(thread.id, "长时分析 SSE 路由补丁", "auto");
+
+    await vi.waitFor(() => {
+      const live = store.getThread(thread.id);
+      expect(live?.activeRunId).not.toBeNull();
+      expect(live?.activeRunId).not.toBe("pending");
+    });
+
+    await store.pauseActiveRun(thread.id);
+    expect(store.getThread(thread.id)?.loopState).toBe("paused");
+
+    await store.resumeActiveRun(thread.id, "保留原有 API 接口兼容性");
+    await runPromise;
+
+    const completed = store.getThread(thread.id);
+    expect(completed?.loopState).toBe("completed");
+    const assistant = completed?.messages.findLast((m) => m.role === "assistant");
+    const textBlock = assistant?.blocks.find((b) => b.type === "text");
+    expect(textBlock?.type).toBe("text");
+    if (textBlock?.type === "text") {
+      expect(textBlock.markdown).toContain("保留原有 API 接口兼容性");
+    }
+  });
+
+  it("manages pin, rename, archive with undo, and multi-facet session search", () => {
+    const store = new WorkspaceStore();
+    const activeSeed = store.getThread("seed-axum-gateway");
+    expect(activeSeed?.isPinned).toBe(true);
+
+    store.renameThread("seed-axum-gateway", "Axum SPA 路由规范");
+    expect(store.getThread("seed-axum-gateway")?.title).toBe("Axum SPA 路由规范");
+
+    store.setThreadArchived("seed-axum-gateway", true);
+    expect(store.getThread("seed-axum-gateway")?.isArchived).toBe(true);
+    expect(store.lastArchivedUndo?.threadId).toBe("seed-axum-gateway");
+
+    const excludedHits = store.searchThreads("Axum", { includeArchived: false });
+    expect(excludedHits.some((h) => h.thread.id === "seed-axum-gateway")).toBe(false);
+
+    const includedHits = store.searchThreads("Axum", {
+      includeArchived: true,
+      nodeName: "Cloud Authority",
+    });
+    expect(includedHits.some((h) => h.thread.id === "seed-axum-gateway")).toBe(true);
+
+    store.undoArchive();
+    expect(store.getThread("seed-axum-gateway")?.isArchived).toBe(false);
+    expect(store.lastArchivedUndo).toBeNull();
+
+    const bodyHits = store.searchThreads("rust-embed", { includeArchived: false });
+    expect(bodyHits).toHaveLength(1);
+    expect(bodyHits[0].matchSource).toBe("message");
   });
 });
