@@ -1,8 +1,17 @@
 <script lang="ts">
-  import { FileCode2, FileDiff, FileText, Globe, Terminal } from "@lucide/svelte";
+  import {
+    ChevronDown,
+    ChevronUp,
+    FileCode2,
+    FileDiff,
+    FileText,
+    Globe,
+    Terminal,
+  } from "@lucide/svelte";
   import type { ArtifactKind, Message } from "#lib/agent/types";
   import StatusDot from "#lib/components/ui/StatusDot.svelte";
   import { t } from "#lib/i18n/index.svelte";
+  import { preferences } from "#lib/preferences.svelte";
   import ApprovalCard from "./ApprovalCard.svelte";
   import MarkdownRenderer from "./MarkdownRenderer.svelte";
   import ReasoningBlock from "./ReasoningBlock.svelte";
@@ -16,6 +25,15 @@
   }
 
   let { message, agentName = "Everfold Agent", onApprove, onOpenArtifact }: Props = $props();
+  let expandedLongText = $state(false);
+
+  const LONG_MESSAGE_CHARS = 900;
+  const LONG_MESSAGE_LINES = 16;
+
+  function isLongMarkdown(markdown: string): boolean {
+    if (markdown.length > LONG_MESSAGE_CHARS) return true;
+    return markdown.split("\n").length > LONG_MESSAGE_LINES;
+  }
 
   const artifactIcons: Record<ArtifactKind, typeof FileCode2> = {
     code: FileCode2,
@@ -29,8 +47,29 @@
 {#if message.role === "user"}
   <div class="flex justify-end py-2">
     <div
-      class="max-w-[85%] rounded-2xl border border-border bg-subtle px-4 py-2.5 text-[15px] leading-relaxed text-ink sm:max-w-[75%]"
+      class="chat-scaled-text max-w-[85%] rounded-2xl border border-border bg-subtle px-4 py-2.5 leading-relaxed text-ink sm:max-w-[75%]"
     >
+      {#if message.attachments?.length}
+        <div class="mb-2 flex flex-wrap gap-1.5">
+          {#each message.attachments as att (att.id)}
+            <span
+              class="inline-flex max-w-full items-center gap-1.5 rounded-md border border-border bg-surface px-2 py-1 text-[12px] text-ink"
+            >
+              {#if att.previewUrl}
+                <img
+                  src={att.previewUrl}
+                  alt={att.displayName}
+                  class="h-4 w-4 shrink-0 rounded object-cover"
+                />
+              {:else}
+                <FileText class="h-3.5 w-3.5 shrink-0 text-ink-muted" />
+              {/if}
+              <span class="truncate">{att.displayName}</span>
+            </span>
+          {/each}
+        </div>
+      {/if}
+
       {#each message.blocks as block (block.id)}
         {#if block.type === "text"}
           <p class="break-words whitespace-pre-wrap">{block.markdown}</p>
@@ -44,6 +83,8 @@
       <span class="text-ink">{agentName}</span>
       {#if message.status === "streaming"}
         <StatusDot status="running" showLabel label={t("status.generating")} />
+      {:else if message.status === "paused"}
+        <StatusDot status="waiting" showLabel label={t("status.paused")} />
       {:else if message.status === "awaiting_approval"}
         <StatusDot status="waiting" showLabel label={t("status.awaitingConfirm")} />
       {:else if message.status === "error"}
@@ -75,7 +116,42 @@
             </button>
           </div>
         {:else if block.type === "text"}
-          <MarkdownRenderer markdown={block.markdown} />
+          {@const collapsible =
+            preferences.autoCollapseLongMessages &&
+            message.status === "done" &&
+            isLongMarkdown(block.markdown)}
+          {#if collapsible && !expandedLongText}
+            <div class="relative max-h-64 overflow-hidden">
+              <MarkdownRenderer markdown={block.markdown} />
+              <div
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-canvas to-transparent"
+              ></div>
+            </div>
+            <button
+              type="button"
+              onclick={() => {
+                expandedLongText = true;
+              }}
+              class="mt-1 inline-flex cursor-pointer items-center gap-1 text-[13px] font-medium text-brand hover:underline"
+            >
+              <span>{t("chat.expandMessage")}</span>
+              <ChevronDown class="h-3.5 w-3.5" />
+            </button>
+          {:else}
+            <MarkdownRenderer markdown={block.markdown} />
+            {#if collapsible}
+              <button
+                type="button"
+                onclick={() => {
+                  expandedLongText = false;
+                }}
+                class="mt-1 inline-flex cursor-pointer items-center gap-1 text-[13px] font-medium text-brand hover:underline"
+              >
+                <span>{t("chat.collapseMessage")}</span>
+                <ChevronUp class="h-3.5 w-3.5" />
+              </button>
+            {/if}
+          {/if}
         {/if}
       {/each}
     </div>

@@ -3,8 +3,9 @@
   import { resolve } from "$app/paths";
   import { ArrowRight, Menu } from "@lucide/svelte";
   import { buildRuntimeContext, getWorkspaceContext } from "#lib/agent/store.svelte";
-  import type { ExecutionMode } from "#lib/agent/types";
+  import type { ExecutionMode, ReasoningEffort, SessionAttachment } from "#lib/agent/types";
   import Composer from "#lib/components/chat/Composer.svelte";
+  import ContextPickerPopover from "#lib/components/chat/ContextPickerPopover.svelte";
   import StatusDot from "#lib/components/ui/StatusDot.svelte";
   import { t } from "#lib/i18n/index.svelte";
 
@@ -44,6 +45,7 @@
   async function launchPrompt(
     prompt: string,
     chosenMode: ExecutionMode,
+    attachments?: SessionAttachment[],
     nodeIndex?: number,
     workspaceIndex?: number,
   ) {
@@ -55,7 +57,7 @@
       node ? { runtimeContext: buildRuntimeContext(node, workspace) } : undefined,
     );
     await goto(resolve("/c/[threadId]", { threadId: thread.id }));
-    void store.sendMessage(thread.id, prompt, chosenMode);
+    void store.sendMessage(thread.id, prompt, chosenMode, attachments);
   }
 </script>
 
@@ -94,27 +96,38 @@
     class="flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-8 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] sm:px-6"
   >
     <div class="w-full max-w-[760px] space-y-6">
-      <div>
-        <h1 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-          {t("home.greeting")}
-        </h1>
-        <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-          {t("home.connectedDesc", {
-            context: contextLabel,
-            model: store.selectedModel.displayName,
-          })}
-        </p>
+      <div class="space-y-3">
+        <ContextPickerPopover
+          nodes={store.nodes}
+          selectedNodeId={store.selectedNodeId}
+          selectedWorkspaceId={store.selectedWorkspaceId}
+          onSelect={(nodeId: string, workspaceId?: string) =>
+            store.selectDraftContext(nodeId, workspaceId)}
+        />
+
+        <div>
+          <h1 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+            {t("home.greeting")}
+          </h1>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            {t("home.connectedDesc", {
+              context: contextLabel,
+              model: store.selectedModel.displayName,
+            })}
+          </p>
+        </div>
       </div>
 
       <Composer
         models={store.models}
         selectedModelId={store.selectedModelId}
+        reasoningEffort={store.selectedReasoningEffort}
         bind:mode
-        onModelChange={(id: string) => {
-          store.selectDraftModel(id);
+        onModelEffortChange={(id: string, effort?: ReasoningEffort) => {
+          store.selectDraftModel(id, effort);
         }}
-        onSubmit={(prompt: string, chosenMode: ExecutionMode) =>
-          void launchPrompt(prompt, chosenMode)}
+        onSubmit={(prompt: string, chosenMode: ExecutionMode, atts?: SessionAttachment[]) =>
+          void launchPrompt(prompt, chosenMode, atts)}
       />
 
       <div class="grid gap-3 sm:grid-cols-3">
@@ -122,7 +135,7 @@
           <button
             type="button"
             onclick={() =>
-              void launchPrompt(item.title, "plan", item.nodeIndex, item.workspaceIndex)}
+              void launchPrompt(item.title, "plan", undefined, item.nodeIndex, item.workspaceIndex)}
             class="group flex cursor-pointer flex-col justify-between rounded-xl border border-border bg-surface p-4 text-left transition-colors hover:border-border-strong hover:bg-subtle/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <div>

@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { FileCode2 } from "@lucide/svelte";
+  import { FileCode2, Server } from "@lucide/svelte";
+  import { ACTION_KIND_KEYS } from "#lib/agent/labels";
   import type { ToolCallBlockData } from "#lib/agent/types";
   import {
     Tool,
@@ -10,6 +11,7 @@
   } from "#lib/components/ai-elements/tool";
   import { Button } from "#lib/components/ui/button";
   import { t } from "#lib/i18n/index.svelte";
+  import { preferences } from "#lib/preferences.svelte";
 
   interface Props {
     block: ToolCallBlockData;
@@ -17,6 +19,13 @@
   }
 
   let { block, onOpenArtifact }: Props = $props();
+  let manualOpen = $state<boolean | null>(null);
+
+  let isRunning = $derived(block.status === "running");
+  let defaultOpen = $derived(
+    isRunning ? preferences.expandRunningActionTraces : preferences.expandCompletedActionTraces,
+  );
+  let open = $derived(manualOpen ?? defaultOpen);
 
   let toolState = $derived(
     block.status === "running"
@@ -31,8 +40,43 @@
   );
 </script>
 
-<Tool class="my-2 rounded-lg border-border bg-surface">
+<Tool
+  {open}
+  onOpenChange={(next: boolean) => {
+    manualOpen = next;
+  }}
+  class="my-2 rounded-lg border-border bg-surface"
+>
   <ToolHeader type={headerLabel} state={toolState} />
+
+  {#if block.actionKind || block.executedOn || block.durationMs !== undefined}
+    <div
+      class="flex flex-wrap items-center gap-2 border-t border-border/60 px-3 py-1.5 text-[12px] text-ink-muted"
+    >
+      {#if block.actionKind}
+        <span
+          class="rounded border border-border bg-subtle px-1.5 py-0.5 font-mono text-[11px] text-ink"
+        >
+          {t(ACTION_KIND_KEYS[block.actionKind])}
+        </span>
+      {/if}
+      {#if block.executedOn}
+        <span class="inline-flex items-center gap-1 rounded bg-subtle/80 px-2 py-0.5">
+          <Server class="h-3 w-3 shrink-0 text-brand" />
+          <span>
+            {t("chat.executedOn", {
+              node: block.executedOn.nodeName,
+              platform: block.executedOn.platform,
+            })}
+          </span>
+        </span>
+      {/if}
+      {#if block.durationMs !== undefined}
+        <span class="ml-auto font-mono tabular-nums">{block.durationMs}ms</span>
+      {/if}
+    </div>
+  {/if}
+
   <ToolContent>
     <ToolInput input={block.input} />
     {#if block.output}

@@ -36,6 +36,12 @@
       id: "tc-ok",
       toolName: "workspace.apply_patch",
       summary: "应用 src/routes/events.rs 保活补丁",
+      actionKind: "code_mode",
+      executedOn: {
+        nodeId: "node-worker-desktop",
+        nodeName: "Workstation",
+        platform: "Linux Desktop",
+      },
       input: { path: "src/routes/events.rs" },
       output: "patched 1 file, cargo check ok",
       status: "success",

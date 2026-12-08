@@ -1,7 +1,8 @@
 <script lang="ts">
   import { Archive, Menu, PanelRightClose, PanelRightOpen, RotateCcw } from "@lucide/svelte";
+  import { LOOP_STATE_KEYS, loopStateToSemanticStatus } from "#lib/agent/labels";
   import { getWorkspaceContext } from "#lib/agent/store.svelte";
-  import type { ExecutionMode, Thread } from "#lib/agent/types";
+  import type { ExecutionMode, ReasoningEffort, SessionAttachment, Thread } from "#lib/agent/types";
   import {
     Conversation,
     ConversationContent,
@@ -23,7 +24,16 @@
   const store = getWorkspaceContext();
 
   let model = $derived(store.getModel(thread.modelId));
-  let isRunning = $derived(thread.activeRunId !== null);
+  let isRunning = $derived(
+    thread.activeRunId !== null &&
+      (thread.loopState === "planning" || thread.loopState === "executing_action"),
+  );
+  let showLiveLoopStatus = $derived(
+    thread.loopState === "planning" ||
+      thread.loopState === "executing_action" ||
+      thread.loopState === "paused" ||
+      thread.loopState === "awaiting_input",
+  );
   let artifactCount = $derived(Object.keys(thread.artifacts).length);
   let contextLabel = $derived(
     thread.runtimeContext.workspaceName
@@ -65,18 +75,27 @@
     </div>
 
     <div class="flex shrink-0 items-center gap-2.5">
-      <StatusDot
-        status={store.connectionState === "connected"
-          ? "success"
-          : store.connectionState === "connecting"
-            ? "running"
-            : "error"}
-        showLabel
-        label={store.hostedMode === "authority"
-          ? t("status.authorityOnline")
-          : t("status.demoPreview")}
-        class="hidden sm:inline-flex"
-      />
+      {#if showLiveLoopStatus}
+        <StatusDot
+          status={loopStateToSemanticStatus(thread.loopState)}
+          showLabel
+          label={t(LOOP_STATE_KEYS[thread.loopState])}
+          class="hidden sm:inline-flex"
+        />
+      {:else}
+        <StatusDot
+          status={store.connectionState === "connected"
+            ? "success"
+            : store.connectionState === "connecting"
+              ? "running"
+              : "error"}
+          showLabel
+          label={store.hostedMode === "authority"
+            ? t("status.authorityOnline")
+            : t("status.demoPreview")}
+          class="hidden sm:inline-flex"
+        />
+      {/if}
 
       <Button
         variant="secondary"
@@ -148,13 +167,22 @@
         </div>
       {:else}
         <Composer
+          models={store.models}
+          selectedModelId={thread.modelId}
+          reasoningEffort={thread.reasoningEffort}
           mode={thread.mode}
+          loopState={thread.loopState}
           {isRunning}
+          onModelEffortChange={(mId: string, eff?: ReasoningEffort) =>
+            store.updateThreadModel(thread.id, mId, eff)}
           onModeChange={(nextMode: ExecutionMode) => {
             thread.mode = nextMode;
           }}
-          onSubmit={(prompt: string, chosenMode: ExecutionMode) =>
-            void store.sendMessage(thread.id, prompt, chosenMode)}
+          onSubmit={(prompt: string, chosenMode: ExecutionMode, atts?: SessionAttachment[]) =>
+            void store.sendMessage(thread.id, prompt, chosenMode, atts)}
+          onPause={() => void store.pauseActiveRun(thread.id)}
+          onResume={(steeringMessage?: string, atts?: SessionAttachment[]) =>
+            void store.resumeActiveRun(thread.id, steeringMessage, atts)}
           onStop={() => void store.cancelActiveRun(thread.id)}
         />
       {/if}
