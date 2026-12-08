@@ -49,7 +49,6 @@
   --color-brand-soft: light-dark(#f0fdfa, #112a29);
   --color-brand-ink: light-dark(#ffffff, #042f2e);
 
-  /* shadcn-svelte / Svelte AI Elements semantic tokens */
   --color-background: light-dark(#f8f9fb, #0e1116);
   --color-foreground: light-dark(#11151c, #eef1f6);
   --color-card: light-dark(#ffffff, #141922);

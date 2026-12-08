@@ -189,7 +189,6 @@
         >
           <Search class="h-8 w-8 text-ink-muted/60" />
           <p class="mt-3 text-sm font-medium text-ink">{t("search.emptyTitle")}</p>
-          <p class="mt-1 text-[13px] text-ink-muted">{t("search.emptySubtitle")}</p>
           {#if query || hasActiveFilters}
             <Button variant="secondary" size="sm" class="mt-4" onclick={resetAll}>
               {t("search.resetFilters")}

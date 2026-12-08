@@ -127,8 +127,6 @@
           </button>
         {/each}
       </div>
-
-      <p class="mt-2.5 text-[11px] text-ink-muted">{t("model.applyNextTurn")}</p>
     </div>
   {/if}
 </div>

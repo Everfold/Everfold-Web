@@ -55,7 +55,6 @@
     <div class="mx-auto max-w-4xl space-y-6">
       <div>
         <h2 class="text-lg font-semibold text-ink">{t("nodes.heading")}</h2>
-        <p class="mt-1 text-sm text-ink-muted">{t("nodes.subheading")}</p>
       </div>
 
       <div class="space-y-4">

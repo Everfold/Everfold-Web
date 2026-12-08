@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
-  import { ArrowRight, Menu } from "@lucide/svelte";
+  import { Menu } from "@lucide/svelte";
   import { buildRuntimeContext, getWorkspaceContext } from "#lib/agent/store.svelte";
   import type { ExecutionMode, ReasoningEffort, SessionAttachment } from "#lib/agent/types";
   import Composer from "#lib/components/chat/Composer.svelte";
@@ -12,31 +12,22 @@
   const store = getWorkspaceContext();
   let mode = $state<ExecutionMode>("plan");
 
-  let contextLabel = $derived(
-    store.selectedWorkspace
-      ? `${store.selectedNode.name} · ${store.selectedWorkspace.name}`
-      : store.selectedNode.name,
-  );
-
   let starterPrompts = $derived([
     {
       id: "starter-1",
       title: t("home.starter1Title"),
-      desc: t("home.starter1Desc"),
       nodeIndex: 0,
       workspaceIndex: 0,
     },
     {
       id: "starter-2",
       title: t("home.starter2Title"),
-      desc: t("home.starter2Desc"),
       nodeIndex: 0,
       workspaceIndex: 1,
     },
     {
       id: "starter-3",
       title: t("home.starter3Title"),
-      desc: t("home.starter3Desc"),
       nodeIndex: 1,
       workspaceIndex: 0,
     },
@@ -109,12 +100,6 @@
           <h1 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
             {t("home.greeting")}
           </h1>
-          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-            {t("home.connectedDesc", {
-              context: contextLabel,
-              model: store.selectedModel.displayName,
-            })}
-          </p>
         </div>
       </div>
 
@@ -136,18 +121,9 @@
             type="button"
             onclick={() =>
               void launchPrompt(item.title, "plan", undefined, item.nodeIndex, item.workspaceIndex)}
-            class="group flex cursor-pointer flex-col justify-between rounded-xl border border-border bg-surface p-4 text-left transition-colors hover:border-border-strong hover:bg-subtle/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            class="flex cursor-pointer items-center rounded-xl border border-border bg-surface p-4 text-left transition-colors hover:border-border-strong hover:bg-subtle/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
-            <div>
-              <div class="text-sm font-medium text-ink">{item.title}</div>
-              <p class="mt-1.5 text-[13px] leading-relaxed text-ink-muted">{item.desc}</p>
-            </div>
-            <div
-              class="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-brand opacity-80 transition-opacity group-hover:opacity-100"
-            >
-              <span>{t("home.runSample")}</span>
-              <ArrowRight class="h-3.5 w-3.5" />
-            </div>
+            <span class="text-sm font-medium text-ink">{item.title}</span>
           </button>
         {/each}
       </div>

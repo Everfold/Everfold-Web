@@ -114,7 +114,6 @@
           class="flex h-full flex-col items-center justify-center rounded-xl border border-dashed border-border p-6 text-center"
         >
           <p class="text-sm font-medium text-ink">{t("inspector.emptyTitle")}</p>
-          <p class="mt-1 text-[13px] text-ink-muted">{t("inspector.emptyDesc")}</p>
         </div>
       {:else}
         <div class="space-y-3">
@@ -286,7 +285,6 @@
       </div>
     {:else}
       <div class="space-y-2">
-        <div class="text-[13px] text-ink-muted">{t("inspector.logsDesc")}</div>
         {#if thread.eventLog.length === 0}
           <p class="py-8 text-center text-sm text-ink-muted">{t("inspector.emptyLogs")}</p>
         {:else}

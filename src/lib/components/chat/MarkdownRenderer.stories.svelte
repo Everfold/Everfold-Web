@@ -35,7 +35,6 @@ ${goSnippet}
 `;
 </script>
 
-<!-- Rich Markdown with Rust/Go code blocks, table, and XSS sanitization check -->
 <Story
   name="RichMarkdown"
   args={{

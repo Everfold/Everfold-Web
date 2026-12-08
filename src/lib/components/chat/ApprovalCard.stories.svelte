@@ -12,7 +12,6 @@
   });
 </script>
 
-<!-- Pending approval awaiting user decision -->
 <Story
   name="Pending"
   args={{
@@ -28,13 +27,12 @@
     },
   }}
   play={async ({ canvas, userEvent, args }) => {
-    const approveBtn = canvas.getByRole("button", { name: "批准执行" });
+    const approveBtn = canvas.getByRole("button", { name: "批准" });
     await userEvent.click(approveBtn);
     await expect(args.onDecision).toHaveBeenCalledWith("apr-1", "approve", undefined);
   }}
 />
 
-<!-- Approved immutable state -->
 <Story
   name="Approved"
   args={{
@@ -51,7 +49,6 @@
   }}
 />
 
-<!-- Rejected immutable state with reason -->
 <Story
   name="Rejected"
   args={{

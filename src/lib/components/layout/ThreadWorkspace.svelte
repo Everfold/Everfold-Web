@@ -124,10 +124,7 @@
     <ConversationContent class="gap-2 p-0 px-4 py-6 sm:px-6">
       <div class="mx-auto w-full max-w-[760px] space-y-2">
         {#if thread.messages.length === 0}
-          <ConversationEmptyState
-            title={t("chat.emptyTitle")}
-            description={t("chat.emptyDesc", { model: model?.displayName ?? "Everfold Agent" })}
-          />
+          <ConversationEmptyState title={t("chat.emptyTitle")} description="" />
         {:else}
           {#each thread.messages as message (message.id)}
             <MessageItem

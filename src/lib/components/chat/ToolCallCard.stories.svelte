@@ -12,7 +12,6 @@
   });
 </script>
 
-<!-- Running tool call -->
 <Story
   name="Running"
   args={{
@@ -27,7 +26,6 @@
   }}
 />
 
-<!-- Successful tool call with expandable details and Artifact button -->
 <Story
   name="Success"
   args={{
@@ -58,13 +56,12 @@
       (_content, node) => node?.tagName === "CODE" && /patched 1 file/.test(node.textContent ?? ""),
     );
     await expect(outputCode).toBeVisible();
-    const openBtn = canvas.getByRole("button", { name: /在右侧查看 Artifact/ });
+    const openBtn = canvas.getByRole("button", { name: /查看 Artifact/ });
     await userEvent.click(openBtn);
     await expect(args.onOpenArtifact).toHaveBeenCalledWith("art-1");
   }}
 />
 
-<!-- Failed tool call -->
 <Story
   name="Error"
   exportName="ErrorState"

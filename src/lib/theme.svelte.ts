@@ -11,7 +11,7 @@ function readStoredPreference(): ThemePreference {
       return value;
     }
   } catch {
-    // Ignore storage access errors in restricted contexts
+    return "system";
   }
   return "system";
 }
@@ -63,6 +63,7 @@ export class ThemeController {
 
   setPreference(next: ThemePreference): void {
     this.preference = next;
+    syncMetaColorScheme(next);
     try {
       if (typeof localStorage !== "undefined") {
         if (next === "system") {
@@ -72,9 +73,8 @@ export class ThemeController {
         }
       }
     } catch {
-      // Ignore storage write errors
+      return;
     }
-    syncMetaColorScheme(next);
   }
 }
 

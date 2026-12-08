@@ -361,7 +361,7 @@ function loadInitialThreads(): Thread[] {
       }
     }
   } catch {
-    // Ignore storage read failure
+    return createSeedThreads();
   }
   return createSeedThreads();
 }
@@ -450,7 +450,7 @@ export class WorkspaceStore {
         localStorage.setItem(THREADS_STORAGE_KEY, JSON.stringify(this.threads));
       }
     } catch {
-      // Ignore storage write error
+      return;
     }
   }
 
@@ -476,11 +476,9 @@ export class WorkspaceStore {
     if (effort && model.supportedEfforts.includes(effort)) {
       this.selectedReasoningEffort = effort;
     } else if (
-      this.selectedReasoningEffort &&
-      model.supportedEfforts.includes(this.selectedReasoningEffort)
+      !this.selectedReasoningEffort ||
+      !model.supportedEfforts.includes(this.selectedReasoningEffort)
     ) {
-      // Keep compatible effort
-    } else {
       this.selectedReasoningEffort = model.defaultEffort ?? model.supportedEfforts[0];
     }
   }
@@ -492,9 +490,10 @@ export class WorkspaceStore {
     thread.modelId = model.id;
     if (effort && model.supportedEfforts.includes(effort)) {
       thread.reasoningEffort = effort;
-    } else if (thread.reasoningEffort && model.supportedEfforts.includes(thread.reasoningEffort)) {
-      // keep existing compatible effort
-    } else {
+    } else if (
+      !thread.reasoningEffort ||
+      !model.supportedEfforts.includes(thread.reasoningEffort)
+    ) {
       thread.reasoningEffort = model.defaultEffort ?? model.supportedEfforts[0];
     }
     this.#persistThreads();
@@ -660,7 +659,7 @@ export class WorkspaceStore {
         this.connectionState = "connected";
         return;
       } catch {
-        // Fall through to standalone demo runtime if backend routes are absent
+        this.hostedMode = "demo";
       }
     }
     this.hostedMode = "demo";
@@ -885,11 +884,9 @@ export class WorkspaceStore {
       this.#runAbortControllers.delete(threadId);
     }
     if (thread?.activeRunId && thread.activeRunId !== "pending") {
-      try {
-        await this.#getClient().cancelRun(thread.activeRunId);
-      } catch {
-        // Ignore remote cancel network errors after local abort
-      }
+      await this.#getClient()
+        .cancelRun(thread.activeRunId)
+        .catch(() => undefined);
     }
     if (thread) {
       thread.activeRunId = null;

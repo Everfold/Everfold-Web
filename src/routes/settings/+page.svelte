@@ -17,47 +17,39 @@
         : "English",
   );
 
-  let languageOptions = $derived<{ value: LocalePreference; label: string; hint: string }[]>([
+  let languageOptions = $derived<{ value: LocalePreference; label: string; hint?: string }[]>([
     {
       value: "system",
       label: t("settings.languageSystem"),
-      hint: t("settings.languageSystemHint", { locale: detectedLocaleName }),
+      hint: detectedLocaleName,
     },
     {
       value: "zh-CN",
       label: t("settings.languageZhHans"),
-      hint: t("settings.languageZhHansHint"),
     },
     {
       value: "zh-Hant",
       label: t("settings.languageZhHant"),
-      hint: t("settings.languageZhHantHint"),
     },
     {
       value: "en",
       label: t("settings.languageEn"),
-      hint: t("settings.languageEnHint"),
     },
   ]);
 
-  let themeOptions = $derived<{ value: ThemePreference; label: string; hint: string }[]>([
+  let themeOptions = $derived<{ value: ThemePreference; label: string; hint?: string }[]>([
     {
       value: "system",
       label: t("settings.themeSystem"),
-      hint: t("settings.themeSystemHint", {
-        scheme:
-          theme.resolvedScheme === "dark" ? t("settings.schemeDark") : t("settings.schemeLight"),
-      }),
+      hint: theme.resolvedScheme === "dark" ? t("settings.schemeDark") : t("settings.schemeLight"),
     },
     {
       value: "light",
       label: t("settings.themeLight"),
-      hint: t("settings.themeLightHint"),
     },
     {
       value: "dark",
       label: t("settings.themeDark"),
-      hint: t("settings.themeDarkHint"),
     },
   ]);
 
@@ -97,7 +89,6 @@
     <div class="mx-auto max-w-3xl space-y-6">
       <section class="rounded-xl border border-border bg-surface p-5">
         <h2 class="text-base font-semibold text-ink">{t("settings.languageTitle")}</h2>
-        <p class="mt-1 text-sm text-ink-muted">{t("settings.languageDesc")}</p>
 
         <fieldset
           class="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4"
@@ -122,7 +113,9 @@
                 class="sr-only"
               />
               <span class="text-sm font-medium text-ink">{opt.label}</span>
-              <span class="mt-1 text-[13px] text-ink-muted">{opt.hint}</span>
+              {#if opt.hint}
+                <span class="mt-0.5 text-[12px] text-ink-muted">{opt.hint}</span>
+              {/if}
             </label>
           {/each}
         </fieldset>
@@ -131,7 +124,6 @@
       <section class="space-y-5 rounded-xl border border-border bg-surface p-5">
         <div>
           <h2 class="text-base font-semibold text-ink">{t("settings.themeTitle")}</h2>
-          <p class="mt-1 text-sm text-ink-muted">{t("settings.themeDesc")}</p>
 
           <fieldset class="mt-4 grid gap-2.5 sm:grid-cols-3" aria-label={t("settings.themeTitle")}>
             <legend class="sr-only">{t("settings.themeTitle")}</legend>
@@ -153,7 +145,9 @@
                   class="sr-only"
                 />
                 <span class="text-sm font-medium text-ink">{opt.label}</span>
-                <span class="mt-1 text-[13px] text-ink-muted">{opt.hint}</span>
+                {#if opt.hint}
+                  <span class="mt-0.5 text-[12px] text-ink-muted">{opt.hint}</span>
+                {/if}
               </label>
             {/each}
           </fieldset>
@@ -161,7 +155,6 @@
 
         <div class="border-t border-border pt-4">
           <h3 class="text-sm font-semibold text-ink">{t("settings.motionTitle")}</h3>
-          <p class="mt-1 text-[13px] text-ink-muted">{t("settings.motionDesc")}</p>
 
           <fieldset
             class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4"
@@ -195,7 +188,6 @@
       <section class="space-y-5 rounded-xl border border-border bg-surface p-5">
         <div>
           <h2 class="text-base font-semibold text-ink">{t("settings.sessionsTitle")}</h2>
-          <p class="mt-1 text-sm text-ink-muted">{t("settings.sessionsDesc")}</p>
         </div>
 
         <div class="space-y-3 border-t border-border pt-4">
@@ -234,10 +226,7 @@
 
         <div class="divide-y divide-border rounded-xl border border-border">
           <label class="flex cursor-pointer items-center justify-between gap-4 px-4 py-3.5">
-            <div>
-              <div class="text-sm font-medium text-ink">{t("settings.autoCollapseTitle")}</div>
-              <div class="mt-0.5 text-[13px] text-ink-muted">{t("settings.autoCollapseDesc")}</div>
-            </div>
+            <span class="text-sm font-medium text-ink">{t("settings.autoCollapseTitle")}</span>
             <input
               type="checkbox"
               checked={preferences.autoCollapseLongMessages}
@@ -248,10 +237,7 @@
           </label>
 
           <label class="flex cursor-pointer items-center justify-between gap-4 px-4 py-3.5">
-            <div>
-              <div class="text-sm font-medium text-ink">{t("settings.expandRunningTitle")}</div>
-              <div class="mt-0.5 text-[13px] text-ink-muted">{t("settings.expandRunningDesc")}</div>
-            </div>
+            <span class="text-sm font-medium text-ink">{t("settings.expandRunningTitle")}</span>
             <input
               type="checkbox"
               checked={preferences.expandRunningActionTraces}
@@ -262,12 +248,7 @@
           </label>
 
           <label class="flex cursor-pointer items-center justify-between gap-4 px-4 py-3.5">
-            <div>
-              <div class="text-sm font-medium text-ink">{t("settings.expandCompletedTitle")}</div>
-              <div class="mt-0.5 text-[13px] text-ink-muted">
-                {t("settings.expandCompletedDesc")}
-              </div>
-            </div>
+            <span class="text-sm font-medium text-ink">{t("settings.expandCompletedTitle")}</span>
             <input
               type="checkbox"
               checked={preferences.expandCompletedActionTraces}
@@ -299,7 +280,6 @@
 
       <section class="rounded-xl border border-border bg-surface p-5">
         <h2 class="text-base font-semibold text-ink">{t("settings.aboutTitle")}</h2>
-        <p class="mt-1 text-sm leading-relaxed text-ink-muted">{t("settings.aboutDesc")}</p>
 
         <dl
           class="mt-4 divide-y divide-border rounded-lg border border-border bg-canvas/50 text-[13px]"

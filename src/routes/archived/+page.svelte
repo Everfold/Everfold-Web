@@ -54,7 +54,6 @@
         <h2 class="text-lg font-semibold text-ink">
           {t("archived.heading", { count: archivedThreads.length })}
         </h2>
-        <p class="mt-1 text-sm text-ink-muted">{t("archived.subheading")}</p>
       </div>
 
       {#if archivedThreads.length === 0}
@@ -63,7 +62,6 @@
         >
           <Archive class="h-8 w-8 text-ink-muted/60" />
           <p class="mt-3 text-sm font-medium text-ink">{t("archived.emptyTitle")}</p>
-          <p class="mt-1 text-[13px] text-ink-muted">{t("archived.emptySubtitle")}</p>
         </div>
       {:else}
         <div class="space-y-3">

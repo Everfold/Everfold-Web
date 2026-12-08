@@ -76,7 +76,6 @@
 {:else}
   <main class="flex flex-1 flex-col items-center justify-center p-8 text-center">
     <h1 class="text-lg font-semibold text-ink">{t("thread.notFoundTitle")}</h1>
-    <p class="mt-1 text-sm text-ink-muted">{t("thread.notFoundDesc")}</p>
     <a
       href={resolve("/")}
       class="mt-4 inline-flex h-9 items-center rounded-lg bg-brand px-4 text-sm font-medium text-brand-ink hover:bg-brand-hover"

@@ -20,7 +20,6 @@
   });
 </script>
 
-<!-- Idle composer ready for input and submit -->
 <Story
   name="Idle"
   args={{
@@ -37,7 +36,6 @@
   }}
 />
 
-<!-- Streaming composer showing Pause and Stop buttons -->
 <Story
   name="Running"
   args={{
@@ -56,7 +54,6 @@
   }}
 />
 
-<!-- Paused composer ready for steering guidance or direct resume -->
 <Story
   name="Paused"
   args={{

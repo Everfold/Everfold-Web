@@ -85,7 +85,7 @@ export class PreferencesController {
         return parseStoredPreferences(localStorage.getItem(STORAGE_KEY));
       }
     } catch {
-      // Ignore storage read failure
+      return { ...DEFAULT_PREFERENCES };
     }
     return { ...DEFAULT_PREFERENCES };
   }
@@ -112,26 +112,26 @@ export class PreferencesController {
 
   update(patch: Partial<AppPreferences>): void {
     this.#state = { ...this.#state, ...patch };
+    syncDocumentAttributes(this.#state);
     try {
       if (typeof localStorage !== "undefined") {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(this.#state));
       }
     } catch {
-      // Ignore storage write errors
+      return;
     }
-    syncDocumentAttributes(this.#state);
   }
 
   reset(): void {
     this.#state = { ...DEFAULT_PREFERENCES };
+    syncDocumentAttributes(this.#state);
     try {
       if (typeof localStorage !== "undefined") {
         localStorage.removeItem(STORAGE_KEY);
       }
     } catch {
-      // Ignore storage remove errors
+      return;
     }
-    syncDocumentAttributes(this.#state);
   }
 }
 

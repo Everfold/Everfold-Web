@@ -36,7 +36,7 @@ function readStoredPreference(): LocalePreference {
       return value;
     }
   } catch {
-    // Ignore storage read errors in restricted contexts
+    return "system";
   }
   return "system";
 }
@@ -76,6 +76,7 @@ export class LocaleController {
 
   setPreference(next: LocalePreference): void {
     this.preference = next;
+    syncDocumentLang(this.resolvedLocale);
     try {
       if (typeof localStorage !== "undefined") {
         if (next === "system") {
@@ -85,9 +86,8 @@ export class LocaleController {
         }
       }
     } catch {
-      // Ignore storage write errors
+      return;
     }
-    syncDocumentLang(this.resolvedLocale);
   }
 
   toggleLocale(): void {

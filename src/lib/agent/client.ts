@@ -72,7 +72,6 @@ export const DEMO_NODES: NodeDescriptor[] = [
         fileScope: "/srv/repos/everfold-web",
         permissionLevel: "workspace_write",
         capabilities: ["file_edit", "mcp", "code_mode"],
-        description: "主仓库源码读写与 MCP / CodeMode 构建验证区",
       },
       {
         id: "ws-cloud-infra",
@@ -80,7 +79,6 @@ export const DEMO_NODES: NodeDescriptor[] = [
         fileScope: "/srv/infra/cluster-ops",
         permissionLevel: "full_access",
         capabilities: ["shell", "file_edit", "mcp", "network"],
-        description: "生产运维脚本、集群配置与外网探测权限",
       },
       {
         id: "ws-cloud-spec",
@@ -88,7 +86,6 @@ export const DEMO_NODES: NodeDescriptor[] = [
         fileScope: "/srv/docs/specs",
         permissionLevel: "read_only",
         capabilities: ["mcp", "network"],
-        description: "架构文档只读检索，禁止文件写入",
       },
     ],
   },
@@ -107,7 +104,6 @@ export const DEMO_NODES: NodeDescriptor[] = [
         fileScope: "/home/dev/Everfold-Web",
         permissionLevel: "full_access",
         capabilities: ["shell", "file_edit", "mcp", "code_mode", "network"],
-        description: "开发工作站完整编译、测试与 Git 操作环境",
       },
       {
         id: "ws-workstation-sandbox",
@@ -115,7 +111,6 @@ export const DEMO_NODES: NodeDescriptor[] = [
         fileScope: "/tmp/everfold-sandbox",
         permissionLevel: "workspace_write",
         capabilities: ["shell", "code_mode"],
-        description: "隔离沙箱目录，仅可读写临时实验文件",
       },
     ],
   },
