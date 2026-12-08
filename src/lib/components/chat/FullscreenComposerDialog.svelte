@@ -1,5 +1,6 @@
 <script lang="ts">
   import { ArrowUp, Minimize2, Paperclip, Pause, Play, Square } from "@lucide/svelte";
+  import { Dialog, RadioGroup } from "bits-ui";
   import type {
     ExecutionMode,
     LoopState,
@@ -73,35 +74,34 @@
       el.focus();
     });
   }
-
-  function handleWindowKeydown(event: KeyboardEvent) {
-    if (open && event.key === "Escape") {
-      onClose();
-    }
-  }
 </script>
 
-<svelte:window onkeydown={handleWindowKeydown} />
-
-{#if open}
-  <div
-    class="fixed inset-0 z-50 flex flex-col bg-canvas/95 p-3 backdrop-blur-xs sm:p-6"
-    role="dialog"
-    aria-modal="true"
-    aria-label={t("composer.fullscreenTitle")}
-  >
-    <div
-      class="mx-auto flex h-full w-full max-w-4xl flex-col rounded-2xl border border-border bg-surface p-4 shadow-xl sm:p-5"
+<Dialog.Root
+  {open}
+  onOpenChange={(nextOpen: boolean) => {
+    if (!nextOpen) onClose();
+  }}
+>
+  <Dialog.Portal>
+    <Dialog.Overlay class="bits-overlay fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px]" />
+    <Dialog.Content
+      aria-label={t("composer.fullscreenTitle")}
+      onOpenAutoFocus={(e: Event) => {
+        e.preventDefault();
+      }}
+      class="bits-dialog fixed inset-3 z-50 mx-auto flex max-w-4xl flex-col rounded-2xl border border-border bg-surface p-4 shadow-popover outline-none sm:inset-6 sm:p-5"
     >
       <div class="flex items-center justify-between gap-3 border-b border-border pb-3">
-        <span class="text-sm font-semibold text-ink">{t("composer.fullscreenTitle")}</span>
+        <Dialog.Title class="text-sm font-semibold text-ink">
+          {t("composer.fullscreenTitle")}
+        </Dialog.Title>
         <Button
           type="button"
           variant="ghost"
           size="icon"
           onclick={onClose}
           aria-label={t("composer.collapseFullscreen")}
-          class="h-10 w-10"
+          class="h-9 w-9"
         >
           <Minimize2 class="h-4 w-4" />
         </Button>
@@ -111,7 +111,7 @@
         <div class="mt-3 flex flex-wrap gap-2">
           {#each attachments as item (item.id)}
             <span
-              class="inline-flex max-w-full items-center gap-2 rounded-lg border border-border bg-subtle/60 px-2.5 py-1 text-[12px] text-ink"
+              class="inline-flex max-w-full items-center gap-2 rounded-lg border border-border bg-subtle/60 px-2.5 py-1 text-[12px] text-ink shadow-mini"
             >
               {#if item.previewUrl}
                 <img
@@ -162,9 +162,9 @@
             for={fileInputId}
             aria-label={t("composer.attach")}
             title={t("composer.attach")}
-            class="inline-flex h-8 cursor-pointer items-center justify-center rounded-md px-2.5 text-ink-muted transition-colors hover:bg-subtle hover:text-ink"
+            class="inline-flex h-8 cursor-pointer items-center justify-center rounded-[9px] border border-border bg-surface px-2.5 text-ink-muted shadow-mini transition-all hover:border-border-strong hover:bg-subtle/60 hover:text-ink active:scale-[0.98]"
           >
-            <Paperclip class="h-4 w-4" />
+            <Paperclip class="h-3.5 w-3.5" />
           </label>
 
           {#if models.length > 0}
@@ -177,32 +177,21 @@
             />
           {/if}
 
-          <fieldset
-            class="inline-flex rounded-lg border border-border bg-subtle/60 p-0.5"
+          <RadioGroup.Root
+            value={mode}
+            onValueChange={(next: string) => onModeChange(next as ExecutionMode)}
             aria-label={t("composer.executionMode")}
+            class="inline-flex rounded-[9px] bg-subtle p-0.5 shadow-mini-inset"
           >
-            <legend class="sr-only">{t("composer.executionMode")}</legend>
             {#each modes as item (item.value)}
-              <label
-                class={[
-                  "cursor-pointer rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors",
-                  mode === item.value
-                    ? "bg-surface text-ink shadow-xs"
-                    : "text-ink-muted hover:text-ink",
-                ]}
+              <RadioGroup.Item
+                value={item.value}
+                class="cursor-pointer rounded-[7px] px-2.5 py-1 text-[13px] font-medium text-ink-muted transition-all outline-none hover:text-ink data-[state=checked]:bg-surface data-[state=checked]:text-ink data-[state=checked]:shadow-mini"
               >
-                <input
-                  type="radio"
-                  name={`${uid}-fullscreen-mode`}
-                  value={item.value}
-                  checked={mode === item.value}
-                  onchange={() => onModeChange(item.value)}
-                  class="sr-only"
-                />
-                <span>{item.label}</span>
-              </label>
+                {item.label}
+              </RadioGroup.Item>
             {/each}
-          </fieldset>
+          </RadioGroup.Root>
         </div>
 
         <div class="flex items-center gap-2">
@@ -249,6 +238,6 @@
           {/if}
         </div>
       </div>
-    </div>
-  </div>
-{/if}
+    </Dialog.Content>
+  </Dialog.Portal>
+</Dialog.Root>

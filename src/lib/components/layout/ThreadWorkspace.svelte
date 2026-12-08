@@ -44,13 +44,13 @@
 
 <div class="flex h-full min-w-0 flex-1 flex-col bg-canvas">
   <header
-    class="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-surface/80 px-4 backdrop-blur-xs lg:h-13"
+    class="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-surface/85 px-4 backdrop-blur-md lg:h-13"
   >
     <div class="flex min-w-0 items-center gap-2.5">
       <button
         type="button"
         onclick={onOpenMobileMenu}
-        class="-ml-2 inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
+        class="-ml-2 inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
         aria-label={t("home.openNav")}
       >
         <Menu class="h-4 w-4" />
@@ -58,12 +58,12 @@
 
       <div class="min-w-0">
         <h1 class="truncate text-sm font-semibold text-ink">{thread.title}</h1>
-        <div class="flex items-center gap-2 text-[13px] text-ink-muted">
+        <div class="flex items-center gap-1.5 text-[12px] text-ink-muted">
           <button
             type="button"
             onclick={() => store.openContext()}
             aria-label={t("chat.contextBadgeAria", { context: contextLabel })}
-            class="cursor-pointer truncate hover:text-ink hover:underline"
+            class="cursor-pointer truncate rounded px-1 py-0.5 transition-colors hover:bg-subtle hover:text-ink"
           >
             {contextLabel}
           </button>
@@ -76,25 +76,31 @@
 
     <div class="flex shrink-0 items-center gap-2.5">
       {#if showLiveLoopStatus}
-        <StatusDot
-          status={loopStateToSemanticStatus(thread.loopState)}
-          showLabel
-          label={t(LOOP_STATE_KEYS[thread.loopState])}
-          class="hidden sm:inline-flex"
-        />
+        <span
+          class="hidden items-center rounded-full border border-border bg-surface px-2.5 py-1 shadow-mini sm:inline-flex"
+        >
+          <StatusDot
+            status={loopStateToSemanticStatus(thread.loopState)}
+            showLabel
+            label={t(LOOP_STATE_KEYS[thread.loopState])}
+          />
+        </span>
       {:else}
-        <StatusDot
-          status={store.connectionState === "connected"
-            ? "success"
-            : store.connectionState === "connecting"
-              ? "running"
-              : "error"}
-          showLabel
-          label={store.hostedMode === "authority"
-            ? t("status.authorityOnline")
-            : t("status.demoPreview")}
-          class="hidden sm:inline-flex"
-        />
+        <span
+          class="hidden items-center rounded-full border border-border bg-surface px-2.5 py-1 shadow-mini sm:inline-flex"
+        >
+          <StatusDot
+            status={store.connectionState === "connected"
+              ? "success"
+              : store.connectionState === "connecting"
+                ? "running"
+                : "error"}
+            showLabel
+            label={store.hostedMode === "authority"
+              ? t("status.authorityOnline")
+              : t("status.demoPreview")}
+          />
+        </span>
       {/if}
 
       <Button
@@ -122,7 +128,7 @@
 
   <Conversation class="flex-1">
     <ConversationContent class="gap-2 p-0 px-4 py-6 sm:px-6">
-      <div class="mx-auto w-full max-w-[760px] space-y-2">
+      <div class="mx-auto w-full max-w-[740px] space-y-2">
         {#if thread.messages.length === 0}
           <ConversationEmptyState title={t("chat.emptyTitle")} description="" />
         {:else}
@@ -144,10 +150,10 @@
   <div
     class="shrink-0 border-t border-border/70 bg-canvas px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:px-6"
   >
-    <div class="mx-auto max-w-[760px]">
+    <div class="mx-auto max-w-[740px]">
       {#if thread.isArchived}
         <div
-          class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-4 py-3"
+          class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-4 py-3 shadow-card"
         >
           <div class="flex items-center gap-2.5 text-sm text-ink-muted">
             <Archive class="h-4 w-4 shrink-0" />

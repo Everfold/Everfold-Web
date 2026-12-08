@@ -1,5 +1,6 @@
 <script lang="ts">
   import { ArrowUp, FileText, Maximize2, Paperclip, Pause, Play, Square, X } from "@lucide/svelte";
+  import { RadioGroup } from "bits-ui";
   import type {
     ExecutionMode,
     LoopState,
@@ -158,15 +159,15 @@
     }
   }}
   class={[
-    "rounded-2xl border bg-surface p-3 shadow-xs transition-colors focus-within:border-border-strong",
-    dragOver ? "border-brand bg-brand-soft/40" : "border-border",
+    "rounded-2xl border bg-surface p-3 shadow-card transition-all focus-within:border-ink/30 focus-within:ring-2 focus-within:ring-ring",
+    dragOver ? "border-ink bg-subtle/60" : "border-border-strong/70",
   ]}
 >
   {#if attachments.length > 0}
     <div class="mb-2 flex flex-wrap gap-2">
       {#each attachments as item (item.id)}
         <span
-          class="inline-flex max-w-full items-center gap-2 rounded-lg border border-border bg-subtle/60 px-2.5 py-1 text-[12px] text-ink"
+          class="inline-flex max-w-full items-center gap-2 rounded-lg border border-border bg-subtle/60 px-2.5 py-1 text-[12px] text-ink shadow-mini"
         >
           {#if item.previewUrl}
             <img
@@ -217,14 +218,14 @@
       }}
       aria-label={t("composer.expand")}
       title={t("composer.expand")}
-      class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-subtle hover:text-ink"
+      class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[9px] border border-transparent text-ink-muted transition-all hover:border-border hover:bg-subtle/60 hover:text-ink active:scale-[0.96]"
     >
       <Maximize2 class="h-3.5 w-3.5" />
     </button>
   </div>
 
   <div
-    class="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-2"
+    class="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-2.5"
   >
     <div class="flex flex-wrap items-center gap-2">
       <input
@@ -243,7 +244,7 @@
         for={fileInputId}
         aria-label={t("composer.attach")}
         title={t("composer.attach")}
-        class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-border bg-subtle/40 text-ink-muted transition-colors hover:border-border-strong hover:text-ink sm:h-8 sm:w-8"
+        class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[9px] border border-border bg-surface text-ink-muted shadow-mini transition-all hover:border-border-strong hover:bg-subtle/60 hover:text-ink active:scale-[0.98] sm:h-8 sm:w-8"
       >
         <Paperclip class="h-3.5 w-3.5" />
       </label>
@@ -258,35 +259,25 @@
         />
       {/if}
 
-      <fieldset
-        class="inline-flex rounded-lg border border-border bg-subtle/60 p-0.5"
+      <RadioGroup.Root
+        value={mode}
+        onValueChange={(next: string) => {
+          const nextMode = next as ExecutionMode;
+          mode = nextMode;
+          onModeChange?.(nextMode);
+        }}
         aria-label={t("composer.executionMode")}
+        class="inline-flex rounded-[9px] bg-subtle p-0.5 shadow-mini-inset"
       >
-        <legend class="sr-only">{t("composer.executionMode")}</legend>
         {#each modes as item (item.value)}
-          <label
-            class={[
-              "cursor-pointer rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors sm:py-1",
-              mode === item.value
-                ? "bg-surface text-ink shadow-xs"
-                : "text-ink-muted hover:text-ink",
-            ]}
+          <RadioGroup.Item
+            value={item.value}
+            class="cursor-pointer rounded-[7px] px-2.5 py-1.5 text-[13px] font-medium text-ink-muted transition-all outline-none hover:text-ink data-[state=checked]:bg-surface data-[state=checked]:text-ink data-[state=checked]:shadow-mini sm:py-1"
           >
-            <input
-              type="radio"
-              name={`${uid}-mode`}
-              value={item.value}
-              checked={mode === item.value}
-              onchange={() => {
-                mode = item.value;
-                onModeChange?.(item.value);
-              }}
-              class="sr-only"
-            />
-            <span>{item.label}</span>
-          </label>
+            {item.label}
+          </RadioGroup.Item>
         {/each}
-      </fieldset>
+      </RadioGroup.Root>
     </div>
 
     <div class="flex items-center gap-2">

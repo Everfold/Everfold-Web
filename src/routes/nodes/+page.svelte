@@ -26,7 +26,7 @@
 
 <main class="flex min-w-0 flex-1 flex-col overflow-hidden bg-canvas">
   <header
-    class="flex h-14 shrink-0 items-center justify-between border-b border-border bg-surface/80 px-4 lg:h-13"
+    class="flex h-14 shrink-0 items-center justify-between border-b border-border bg-surface/85 px-4 backdrop-blur-md lg:h-13"
   >
     <div class="flex items-center gap-2.5">
       <button
@@ -34,7 +34,7 @@
         onclick={() => {
           store.mobileSidebarOpen = true;
         }}
-        class="-ml-2 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
+        class="-ml-2 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
         aria-label={t("home.openNav")}
       >
         <Menu class="h-4 w-4" />
@@ -42,13 +42,17 @@
       <h1 class="text-sm font-semibold text-ink">{t("nodes.pageTitle")}</h1>
     </div>
 
-    <StatusDot
-      status="success"
-      showLabel
-      label={store.hostedMode === "authority"
-        ? t("status.authorityOnline")
-        : t("status.demoPreview")}
-    />
+    <span
+      class="inline-flex items-center rounded-full border border-border bg-surface px-2.5 py-1 shadow-mini"
+    >
+      <StatusDot
+        status="success"
+        showLabel
+        label={store.hostedMode === "authority"
+          ? t("status.authorityOnline")
+          : t("status.demoPreview")}
+      />
+    </span>
   </header>
 
   <div class="flex-1 overflow-y-auto p-4 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:p-6">
@@ -59,11 +63,11 @@
 
       <div class="space-y-4">
         {#each store.nodes as node (node.id)}
-          <section class="rounded-xl border border-border bg-surface p-5">
+          <section class="rounded-xl border border-border bg-surface p-5 shadow-card">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-2">
-                  <Server class="h-4 w-4 shrink-0 text-brand" />
+                  <Server class="h-4 w-4 shrink-0 text-ink" />
                   <h3 class="text-base font-semibold text-ink">{node.name}</h3>
                   {#each node.roles as role (role)}
                     <span
@@ -74,7 +78,7 @@
                   {/each}
                   {#if node.isLocalDevice}
                     <span
-                      class="rounded-md bg-brand-soft px-2 py-0.5 text-[12px] font-medium text-brand"
+                      class="rounded-md border border-border bg-surface px-2 py-0.5 text-[12px] font-medium text-ink shadow-mini"
                     >
                       {t("nodes.localDevice")}
                     </span>
@@ -125,7 +129,7 @@
                 <div class="grid gap-3 md:grid-cols-2">
                   {#each node.workspaces as ws (ws.id)}
                     <div
-                      class="flex flex-col justify-between rounded-lg border border-border bg-canvas/50 p-3.5"
+                      class="flex flex-col justify-between rounded-xl border border-border bg-canvas/60 p-3.5 transition-colors hover:border-border-strong hover:bg-surface"
                     >
                       <div>
                         <div class="flex items-start justify-between gap-2">

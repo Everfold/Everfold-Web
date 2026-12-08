@@ -62,9 +62,9 @@
   approval={approvalPayload}
   state={confirmationState}
   class={[
-    "my-3 rounded-xl border p-4",
+    "my-3 rounded-xl border p-4 shadow-card",
     block.status === "pending"
-      ? "border-status-waiting/60 bg-status-waiting/6"
+      ? "border-status-waiting/55 bg-surface"
       : "border-border bg-subtle/40",
   ]}
   role="region"
@@ -101,7 +101,7 @@
           type="text"
           bind:value={reason}
           placeholder={t("chat.approvalReasonPlaceholder")}
-          class="w-full rounded-lg border border-border bg-surface px-3 py-2 text-base text-ink placeholder:text-ink-muted focus:border-brand focus:outline-none sm:py-1.5 sm:text-sm"
+          class="w-full rounded-[9px] border border-border-strong/80 bg-canvas px-3 py-2 text-base text-ink shadow-mini-inset placeholder:text-ink-muted focus:border-ink/40 focus:ring-2 focus:ring-ring focus:outline-none sm:py-1.5 sm:text-sm"
         />
       </div>
       <ConfirmationActions class="mt-0 justify-end">

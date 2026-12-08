@@ -33,14 +33,14 @@
 
 <main class="flex min-w-0 flex-1 flex-col overflow-hidden bg-canvas">
   <header
-    class="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-surface/80 px-4 lg:h-13"
+    class="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-surface/85 px-4 backdrop-blur-md lg:h-13"
   >
     <button
       type="button"
       onclick={() => {
         store.mobileSidebarOpen = true;
       }}
-      class="-ml-2 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
+      class="-ml-2 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
       aria-label={t("home.openNav")}
     >
       <Menu class="h-4 w-4" />
@@ -58,16 +58,22 @@
 
       {#if archivedThreads.length === 0}
         <div
-          class="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface p-10 text-center"
+          class="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface p-10 text-center shadow-card"
         >
-          <Archive class="h-8 w-8 text-ink-muted/60" />
+          <span
+            class="flex size-11 items-center justify-center rounded-xl border border-border bg-subtle/70 text-ink-muted shadow-mini-inset"
+          >
+            <Archive class="h-5 w-5" />
+          </span>
           <p class="mt-3 text-sm font-medium text-ink">{t("archived.emptyTitle")}</p>
         </div>
       {:else}
         <div class="space-y-3">
           {#each archivedThreads as thread (thread.id)}
             {@const preview = latestPreview(thread)}
-            <article class="rounded-xl border border-border bg-surface p-4">
+            <article
+              class="rounded-xl border border-border bg-surface p-4 shadow-card transition-all hover:border-border-strong"
+            >
               <div class="flex flex-wrap items-start justify-between gap-2">
                 <a
                   href={resolve("/c/[threadId]", { threadId: thread.id })}

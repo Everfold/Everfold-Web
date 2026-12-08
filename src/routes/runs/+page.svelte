@@ -18,14 +18,14 @@
 
 <main class="flex min-w-0 flex-1 flex-col overflow-hidden bg-canvas">
   <header
-    class="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-surface/80 px-4 lg:h-13"
+    class="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-surface/85 px-4 backdrop-blur-md lg:h-13"
   >
     <button
       type="button"
       onclick={() => {
         store.mobileSidebarOpen = true;
       }}
-      class="-ml-2 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
+      class="-ml-2 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-ink-muted hover:bg-subtle hover:text-ink lg:hidden"
       aria-label={t("home.openNav")}
     >
       <Menu class="h-4 w-4" />
@@ -41,13 +41,15 @@
         </h2>
 
         {#if store.pendingApprovals.length === 0}
-          <div class="rounded-xl border border-border bg-surface p-5 text-sm text-ink-muted">
+          <div
+            class="rounded-xl border border-border bg-surface p-5 text-sm text-ink-muted shadow-card"
+          >
             {t("runs.noPending")}
           </div>
         {:else}
           <div class="space-y-4">
             {#each store.pendingApprovals as item (item.approval.approvalId)}
-              <div class="rounded-xl border border-border bg-surface p-4">
+              <div class="rounded-xl border border-border bg-surface p-4 shadow-card">
                 <div
                   class="mb-2 flex flex-wrap items-center justify-between gap-2 text-[13px] text-ink-muted"
                 >
@@ -83,7 +85,7 @@
         <div class="space-y-2.5 md:hidden" data-testid="runs-mobile-list">
           {#each recentThreads as thread (thread.id)}
             {@const model = store.getModel(thread.modelId)}
-            <article class="rounded-xl border border-border bg-surface p-4">
+            <article class="rounded-xl border border-border bg-surface p-4 shadow-card">
               <div class="flex items-start justify-between gap-3">
                 <h3 class="min-w-0 text-sm font-medium text-ink">{thread.title}</h3>
                 <StatusDot
@@ -115,7 +117,9 @@
           {/each}
         </div>
 
-        <div class="hidden overflow-x-auto rounded-xl border border-border bg-surface md:block">
+        <div
+          class="hidden overflow-x-auto rounded-xl border border-border bg-surface shadow-card md:block"
+        >
           <table class="w-full border-collapse text-left text-sm">
             <thead>
               <tr class="border-b border-border bg-subtle/60 text-[13px] text-ink-muted">
@@ -132,7 +136,7 @@
             <tbody class="divide-y divide-border">
               {#each recentThreads as thread (thread.id)}
                 {@const model = store.getModel(thread.modelId)}
-                <tr>
+                <tr class="transition-colors hover:bg-subtle/40">
                   <td class="px-4 py-3 font-medium text-ink">{thread.title}</td>
                   <td class="px-4 py-3 text-[13px] text-ink-muted">
                     {thread.runtimeContext.nodeName}{#if thread.runtimeContext.workspaceName}

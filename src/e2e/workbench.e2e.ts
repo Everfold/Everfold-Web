@@ -104,6 +104,7 @@ test.describe("Everfold Agent Workbench", () => {
     await expect(renameDialog).toBeVisible();
     await renameDialog.locator("input").fill("Axum 静态托管架构");
     await renameDialog.getByRole("button", { name: "保存" }).click();
+    await expect(renameDialog).not.toBeVisible();
     await expect(page.getByRole("link", { name: "Axum 静态托管架构" })).toBeVisible();
 
     await page

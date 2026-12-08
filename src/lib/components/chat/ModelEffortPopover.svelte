@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Check, ChevronDown, Cpu } from "@lucide/svelte";
+  import { Popover, RadioGroup, Separator } from "bits-ui";
   import { MODEL_CAPABILITY_KEYS, REASONING_EFFORT_KEYS } from "#lib/agent/labels";
   import type { ModelDescriptor, ReasoningEffort } from "#lib/agent/types";
   import { t } from "#lib/i18n/index.svelte";
@@ -24,75 +25,66 @@
   );
 
   const effortOrder: ReasoningEffort[] = ["low", "medium", "high", "max"];
-
-  function handleWindowClick() {
-    if (open) open = false;
-  }
 </script>
 
-<svelte:window onclick={handleWindowClick} />
-
-<div class="relative inline-block max-w-full">
-  <button
-    type="button"
+<Popover.Root bind:open>
+  <Popover.Trigger
     {disabled}
-    onclick={(e) => {
-      e.stopPropagation();
-      open = !open;
-    }}
-    aria-haspopup="dialog"
-    aria-expanded={open}
     aria-label={t("model.selectModel")}
-    class="inline-flex h-10 max-w-full cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-subtle/60 px-2.5 text-[13px] font-medium text-ink transition-colors hover:border-border-strong disabled:cursor-not-allowed disabled:opacity-60 sm:h-8"
+    class="inline-flex h-10 max-w-full cursor-pointer items-center gap-1.5 rounded-[9px] border border-border bg-surface px-2.5 text-[13px] font-medium text-ink shadow-mini transition-all hover:border-border-strong hover:bg-subtle/60 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:h-8"
   >
-    <Cpu class="h-3.5 w-3.5 shrink-0 text-brand" />
+    <Cpu class="h-3.5 w-3.5 shrink-0 text-ink" />
     <span class="truncate">
       {activeModel?.displayName ??
         t("model.selectModel")}{#if activeModel?.supportedEfforts.length && effectiveEffort}
         · {t(REASONING_EFFORT_KEYS[effectiveEffort])}{/if}
     </span>
     <ChevronDown class="h-3.5 w-3.5 shrink-0 text-ink-muted" />
-  </button>
+  </Popover.Trigger>
 
-  {#if open}
-    <div
-      role="dialog"
-      tabindex="-1"
+  <Popover.Portal>
+    <Popover.Content
+      side="top"
+      sideOffset={8}
+      align="start"
+      collisionPadding={12}
       aria-label={t("model.pickerTitle")}
-      onclick={(e) => e.stopPropagation()}
-      onkeydown={(e) => {
-        if (e.key === "Escape") open = false;
-      }}
-      class="absolute bottom-full left-0 z-50 mb-2 w-[min(92vw,380px)] rounded-2xl border border-border bg-elevated p-3.5 shadow-xl"
+      class="bits-popover z-50 w-[min(92vw,380px)] rounded-2xl border border-border bg-elevated p-3.5 shadow-popover outline-none"
     >
       <div class="text-sm font-semibold text-ink">{t("model.pickerTitle")}</div>
 
       <div class="mt-3 space-y-1.5">
         <div class="text-[12px] font-medium text-ink-muted">{t("model.effortLabel")}</div>
         {#if activeModel && activeModel.supportedEfforts.length > 0}
-          <div class="grid grid-cols-4 gap-1 rounded-lg border border-border bg-subtle/60 p-0.5">
+          <RadioGroup.Root
+            value={effectiveEffort ?? ""}
+            onValueChange={(nextEffort: string) => {
+              if (activeModel && nextEffort) {
+                onSelect(activeModel.id, nextEffort as ReasoningEffort);
+              }
+            }}
+            aria-label={t("model.effortLabel")}
+            class="grid grid-cols-4 gap-1 rounded-[9px] bg-subtle p-1 shadow-mini-inset"
+          >
             {#each effortOrder as effort (effort)}
               {@const supported = activeModel.supportedEfforts.includes(effort)}
-              {@const selected = effectiveEffort === effort}
-              <button
-                type="button"
+              <RadioGroup.Item
+                value={effort}
                 disabled={!supported}
-                onclick={() => onSelect(activeModel.id, effort)}
-                class={[
-                  "cursor-pointer rounded-md px-2 py-1 text-[12px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40",
-                  selected ? "bg-surface text-ink shadow-xs" : "text-ink-muted hover:text-ink",
-                ]}
+                class="cursor-pointer rounded-[7px] px-2 py-1 text-center text-[12px] font-medium text-ink-muted transition-all outline-none hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 data-[state=checked]:bg-surface data-[state=checked]:text-ink data-[state=checked]:shadow-mini"
               >
                 {t(REASONING_EFFORT_KEYS[effort])}
-              </button>
+              </RadioGroup.Item>
             {/each}
-          </div>
+          </RadioGroup.Root>
         {:else}
           <p class="text-[12px] text-ink-muted">{t("model.effortUnsupported")}</p>
         {/if}
       </div>
 
-      <div class="mt-3 max-h-60 space-y-1.5 overflow-y-auto pr-1">
+      <Separator.Root class="my-3 h-px bg-border" />
+
+      <div class="max-h-60 space-y-1.5 overflow-y-auto pr-1">
         {#each models as model (model.id)}
           {@const selected = model.id === activeModel?.id}
           <button
@@ -102,16 +94,16 @@
               open = false;
             }}
             class={[
-              "w-full cursor-pointer rounded-xl border p-2.5 text-left transition-colors",
+              "w-full cursor-pointer rounded-xl border p-2.5 text-left transition-all",
               selected
-                ? "border-brand bg-brand-soft"
-                : "border-border bg-canvas/50 hover:border-border-strong",
+                ? "border-border-strong bg-subtle shadow-mini"
+                : "border-border bg-canvas/50 hover:border-border-strong hover:bg-surface",
             ]}
           >
             <div class="flex items-center justify-between gap-2">
               <span class="truncate text-[13px] font-semibold text-ink">{model.displayName}</span>
               {#if selected}
-                <Check class="h-3.5 w-3.5 shrink-0 text-brand" />
+                <Check class="h-3.5 w-3.5 shrink-0 text-ink" />
               {/if}
             </div>
             <div class="mt-0.5 truncate text-[12px] text-ink-muted">
@@ -119,7 +111,9 @@
             </div>
             <div class="mt-1.5 flex flex-wrap gap-1">
               {#each model.capabilities as cap (cap)}
-                <span class="rounded bg-subtle px-1.5 py-0.5 text-[11px] text-ink-muted">
+                <span
+                  class="rounded-md border border-border/60 bg-surface/80 px-1.5 py-0.5 text-[11px] text-ink-muted"
+                >
                   {t(MODEL_CAPABILITY_KEYS[cap])}
                 </span>
               {/each}
@@ -127,6 +121,6 @@
           </button>
         {/each}
       </div>
-    </div>
-  {/if}
-</div>
+    </Popover.Content>
+  </Popover.Portal>
+</Popover.Root>

@@ -47,13 +47,13 @@
 {#if message.role === "user"}
   <div class="flex justify-end py-2">
     <div
-      class="chat-scaled-text max-w-[85%] rounded-2xl border border-border bg-subtle px-4 py-2.5 leading-relaxed text-ink sm:max-w-[75%]"
+      class="chat-scaled-text max-w-[85%] rounded-2xl border border-border bg-surface px-4 py-2.5 leading-relaxed text-ink shadow-card sm:max-w-[75%]"
     >
       {#if message.attachments?.length}
         <div class="mb-2 flex flex-wrap gap-1.5">
           {#each message.attachments as att (att.id)}
             <span
-              class="inline-flex max-w-full items-center gap-1.5 rounded-md border border-border bg-surface px-2 py-1 text-[12px] text-ink"
+              class="inline-flex max-w-full items-center gap-1.5 rounded-md border border-border bg-subtle/70 px-2 py-1 text-[12px] text-ink"
             >
               {#if att.previewUrl}
                 <img
@@ -108,11 +108,15 @@
             <button
               type="button"
               onclick={() => onOpenArtifact(block.artifactId)}
-              class="inline-flex min-h-11 max-w-full cursor-pointer items-center gap-2.5 rounded-lg border border-border bg-surface px-3.5 py-2 text-left text-sm transition-colors hover:border-brand hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:min-h-0"
+              class="inline-flex min-h-11 max-w-full cursor-pointer items-center gap-2.5 rounded-xl border border-border bg-surface px-3.5 py-2 text-left text-sm shadow-card transition-all hover:border-border-strong hover:shadow-mini focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:scale-[0.99] sm:min-h-0"
             >
-              <Icon class="h-4 w-4 shrink-0 text-brand" />
+              <Icon class="h-4 w-4 shrink-0 text-ink" />
               <span class="min-w-0 truncate font-medium text-ink">{block.title}</span>
-              <span class="shrink-0 font-mono text-[13px] text-ink-muted">{block.kind}</span>
+              <span
+                class="shrink-0 rounded border border-border bg-subtle px-1.5 py-0.5 font-mono text-[12px] text-ink-muted"
+              >
+                {block.kind}
+              </span>
             </button>
           </div>
         {:else if block.type === "text"}

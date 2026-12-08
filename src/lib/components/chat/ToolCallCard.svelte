@@ -45,7 +45,7 @@
   onOpenChange={(next: boolean) => {
     manualOpen = next;
   }}
-  class="my-2 rounded-lg border-border bg-surface"
+  class="my-2 rounded-xl border-border bg-surface shadow-card"
 >
   <ToolHeader type={headerLabel} state={toolState} />
 
@@ -55,14 +55,16 @@
     >
       {#if block.actionKind}
         <span
-          class="rounded border border-border bg-subtle px-1.5 py-0.5 font-mono text-[11px] text-ink"
+          class="rounded-md border border-border bg-subtle px-1.5 py-0.5 font-mono text-[11px] font-medium text-ink"
         >
           {t(ACTION_KIND_KEYS[block.actionKind])}
         </span>
       {/if}
       {#if block.executedOn}
-        <span class="inline-flex items-center gap-1 rounded bg-subtle/80 px-2 py-0.5">
-          <Server class="h-3 w-3 shrink-0 text-brand" />
+        <span
+          class="inline-flex items-center gap-1 rounded-md border border-border/70 bg-subtle/60 px-2 py-0.5"
+        >
+          <Server class="h-3 w-3 shrink-0 text-ink" />
           <span>
             {t("chat.executedOn", {
               node: block.executedOn.nodeName,

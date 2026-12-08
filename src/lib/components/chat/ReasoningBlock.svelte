@@ -23,7 +23,7 @@
   );
 </script>
 
-<div class="my-2 rounded-lg border border-border bg-subtle/40 px-3 py-2">
+<div class="my-2 rounded-xl border border-border bg-surface px-3.5 py-2.5 shadow-card">
   <Reasoning
     class="mb-0"
     isStreaming={block.status === "streaming"}
