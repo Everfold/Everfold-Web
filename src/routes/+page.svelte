@@ -2,7 +2,7 @@
   import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
   import { ArrowRight, Menu } from "@lucide/svelte";
-  import { getWorkspaceContext } from "#lib/agent/store.svelte";
+  import { buildRuntimeContext, getWorkspaceContext } from "#lib/agent/store.svelte";
   import type { ExecutionMode } from "#lib/agent/types";
   import Composer from "#lib/components/chat/Composer.svelte";
   import StatusDot from "#lib/components/ui/StatusDot.svelte";
@@ -11,29 +11,49 @@
   const store = getWorkspaceContext();
   let mode = $state<ExecutionMode>("plan");
 
+  let contextLabel = $derived(
+    store.selectedWorkspace
+      ? `${store.selectedNode.name} · ${store.selectedWorkspace.name}`
+      : store.selectedNode.name,
+  );
+
   let starterPrompts = $derived([
     {
       id: "starter-1",
       title: t("home.starter1Title"),
       desc: t("home.starter1Desc"),
-      agentId: "everfold-coder",
+      nodeIndex: 0,
+      workspaceIndex: 0,
     },
     {
       id: "starter-2",
       title: t("home.starter2Title"),
       desc: t("home.starter2Desc"),
-      agentId: "everfold-ops",
+      nodeIndex: 0,
+      workspaceIndex: 1,
     },
     {
       id: "starter-3",
       title: t("home.starter3Title"),
       desc: t("home.starter3Desc"),
-      agentId: "everfold-analyst",
+      nodeIndex: 1,
+      workspaceIndex: 0,
     },
   ]);
 
-  async function launchPrompt(prompt: string, chosenMode: ExecutionMode, agentId?: string) {
-    const thread = store.createThread(agentId ?? store.selectedAgentId);
+  async function launchPrompt(
+    prompt: string,
+    chosenMode: ExecutionMode,
+    nodeIndex?: number,
+    workspaceIndex?: number,
+  ) {
+    const node =
+      nodeIndex !== undefined ? (store.nodes[nodeIndex] ?? store.selectedNode) : undefined;
+    const workspace =
+      node && workspaceIndex !== undefined ? node.workspaces[workspaceIndex] : undefined;
+    const thread = store.createThread(
+      node ? { runtimeContext: buildRuntimeContext(node, workspace) } : undefined,
+    );
     await goto(resolve("/c/[threadId]", { threadId: thread.id }));
     void store.sendMessage(thread.id, prompt, chosenMode);
   }
@@ -64,7 +84,9 @@
           ? "running"
           : "error"}
       showLabel
-      label={store.config.mode === "demo" ? t("status.demoMode") : t("status.remoteBackend")}
+      label={store.hostedMode === "authority"
+        ? t("status.authorityOnline")
+        : t("status.demoPreview")}
     />
   </header>
 
@@ -78,18 +100,18 @@
         </h1>
         <p class="mt-2 text-sm leading-relaxed text-ink-muted">
           {t("home.connectedDesc", {
-            agent: store.selectedAgent.name,
-            model: store.selectedAgent.model,
+            context: contextLabel,
+            model: store.selectedModel.displayName,
           })}
         </p>
       </div>
 
       <Composer
-        agents={store.agents}
-        selectedAgentId={store.selectedAgentId}
+        models={store.models}
+        selectedModelId={store.selectedModelId}
         bind:mode
-        onAgentChange={(id: string) => {
-          store.selectedAgentId = id;
+        onModelChange={(id: string) => {
+          store.selectDraftModel(id);
         }}
         onSubmit={(prompt: string, chosenMode: ExecutionMode) =>
           void launchPrompt(prompt, chosenMode)}
@@ -99,7 +121,8 @@
         {#each starterPrompts as item (item.id)}
           <button
             type="button"
-            onclick={() => void launchPrompt(item.title, "plan", item.agentId)}
+            onclick={() =>
+              void launchPrompt(item.title, "plan", item.nodeIndex, item.workspaceIndex)}
             class="group flex cursor-pointer flex-col justify-between rounded-xl border border-border bg-surface p-4 text-left transition-colors hover:border-border-strong hover:bg-subtle/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             <div>

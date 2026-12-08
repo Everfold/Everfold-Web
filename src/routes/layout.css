@@ -6,6 +6,7 @@
 
 :root {
   color-scheme: light dark;
+  --chat-text-scale: 1;
 
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
@@ -14,6 +15,22 @@
   &:has(> head > meta[name="color-scheme"][content="light"]) {
     color-scheme: light;
   }
+}
+
+:root[data-text-size="small"] {
+  --chat-text-scale: 0.88;
+}
+
+:root[data-text-size="medium"] {
+  --chat-text-scale: 1;
+}
+
+:root[data-text-size="large"] {
+  --chat-text-scale: 1.14;
+}
+
+:root[data-text-size="extra_large"] {
+  --chat-text-scale: 1.28;
 }
 
 @theme {
@@ -115,11 +132,15 @@
 
 .everfold-prose {
   color: var(--color-ink);
-  font-size: 0.9375rem;
+  font-size: calc(0.9375rem * var(--chat-text-scale, 1));
   line-height: 1.7;
   max-width: 760px;
   min-width: 0;
   overflow-wrap: break-word;
+}
+
+.chat-scaled-text {
+  font-size: calc(0.9375rem * var(--chat-text-scale, 1));
 }
 
 .everfold-prose :where(h1, h2, h3, h4) {
@@ -171,6 +192,29 @@
 .everfold-prose :where(th) {
   background-color: var(--color-subtle);
   font-weight: 600;
+}
+
+:root[data-motion-speed="fast"] *,
+:root[data-motion-speed="fast"] *::before,
+:root[data-motion-speed="fast"] *::after {
+  transition-duration: 90ms !important;
+  animation-duration: 160ms !important;
+}
+
+:root[data-motion-speed="slow"] *,
+:root[data-motion-speed="slow"] *::before,
+:root[data-motion-speed="slow"] *::after {
+  transition-duration: 360ms !important;
+  animation-duration: 500ms !important;
+}
+
+:root[data-motion-speed="off"] *,
+:root[data-motion-speed="off"] *::before,
+:root[data-motion-speed="off"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

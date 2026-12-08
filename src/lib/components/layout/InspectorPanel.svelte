@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { Check, Copy, Download, ShieldCheck, X } from "@lucide/svelte";
+  import { Check, Copy, Download, Lock, ShieldCheck, X } from "@lucide/svelte";
+  import { WORKSPACE_CAPABILITY_KEYS, WORKSPACE_PERMISSION_KEYS } from "#lib/agent/labels";
   import type { Thread } from "#lib/agent/types";
   import CodeBlock from "#lib/components/chat/CodeBlock.svelte";
   import MarkdownRenderer from "#lib/components/chat/MarkdownRenderer.svelte";
@@ -8,9 +9,9 @@
 
   interface Props {
     thread: Thread;
-    tab: "artifact" | "logs";
+    tab: "artifact" | "context" | "logs";
     selectedArtifactId: string | null;
-    onTabChange: (tab: "artifact" | "logs") => void;
+    onTabChange: (tab: "artifact" | "context" | "logs") => void;
     onSelectArtifact: (artifactId: string) => void;
     onClose: () => void;
   }
@@ -55,7 +56,7 @@
   class="fixed inset-y-0 right-0 z-30 flex w-full flex-col border-l border-border bg-surface shadow-lg sm:w-[430px] lg:static lg:h-full lg:w-full lg:shadow-none"
   aria-label={t("inspector.panelAria")}
 >
-  <header class="flex items-center justify-between border-b border-border px-4 py-2.5">
+  <header class="flex items-center justify-between gap-2 border-b border-border px-4 py-2.5">
     <div class="inline-flex rounded-lg border border-border bg-subtle/60 p-0.5" role="tablist">
       <button
         type="button"
@@ -63,7 +64,7 @@
         aria-selected={tab === "artifact"}
         onclick={() => onTabChange("artifact")}
         class={[
-          "min-h-9 cursor-pointer rounded-md px-3 py-1 text-[13px] font-medium transition-colors lg:min-h-0",
+          "min-h-9 cursor-pointer rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors lg:min-h-0",
           tab === "artifact" ? "bg-surface text-ink shadow-xs" : "text-ink-muted hover:text-ink",
         ]}
       >
@@ -72,10 +73,22 @@
       <button
         type="button"
         role="tab"
+        aria-selected={tab === "context"}
+        onclick={() => onTabChange("context")}
+        class={[
+          "min-h-9 cursor-pointer rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors lg:min-h-0",
+          tab === "context" ? "bg-surface text-ink shadow-xs" : "text-ink-muted hover:text-ink",
+        ]}
+      >
+        {t("inspector.tabContext")}
+      </button>
+      <button
+        type="button"
+        role="tab"
         aria-selected={tab === "logs"}
         onclick={() => onTabChange("logs")}
         class={[
-          "min-h-9 cursor-pointer rounded-md px-3 py-1 text-[13px] font-medium transition-colors lg:min-h-0",
+          "min-h-9 cursor-pointer rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors lg:min-h-0",
           tab === "logs" ? "bg-surface text-ink shadow-xs" : "text-ink-muted hover:text-ink",
         ]}
       >
@@ -88,7 +101,7 @@
       size="icon"
       onclick={onClose}
       aria-label={t("inspector.closeAria")}
-      class="h-11 w-11 lg:h-9 lg:w-9"
+      class="h-11 w-11 shrink-0 lg:h-9 lg:w-9"
     >
       <X class="h-4 w-4" />
     </Button>
@@ -211,6 +224,66 @@
           {/if}
         </div>
       {/if}
+    {:else if tab === "context"}
+      <div class="space-y-4">
+        <div
+          class="flex items-start gap-2.5 rounded-lg border border-border bg-subtle/50 px-3 py-2.5 text-[13px] text-ink-muted"
+        >
+          <Lock class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+          <span>{t("context.lockedNote")}</span>
+        </div>
+
+        <dl class="divide-y divide-border rounded-xl border border-border bg-canvas/50 text-[13px]">
+          <div class="flex items-center justify-between gap-3 px-4 py-3">
+            <dt class="text-ink-muted">{t("context.fieldNode")}</dt>
+            <dd class="text-right font-medium text-ink">
+              {thread.runtimeContext.nodeName} · {thread.runtimeContext.nodePlatform}
+            </dd>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 px-4 py-3">
+            <dt class="text-ink-muted">{t("context.fieldWorkspace")}</dt>
+            <dd class="text-right font-medium text-ink">
+              {thread.runtimeContext.workspaceName || t("context.noWorkspace")}
+            </dd>
+          </div>
+
+          {#if thread.runtimeContext.workspaceFileScope}
+            <div class="space-y-1 px-4 py-3">
+              <dt class="text-ink-muted">{t("context.fieldScope")}</dt>
+              <dd class="font-mono text-[12px] break-all text-ink">
+                {thread.runtimeContext.workspaceFileScope}
+              </dd>
+            </div>
+          {/if}
+
+          {#if thread.runtimeContext.workspacePermission}
+            <div class="flex items-center justify-between gap-3 px-4 py-3">
+              <dt class="text-ink-muted">{t("context.fieldPermission")}</dt>
+              <dd>
+                <span
+                  class="rounded border border-border bg-surface px-2 py-0.5 text-[12px] font-medium text-ink"
+                >
+                  {t(WORKSPACE_PERMISSION_KEYS[thread.runtimeContext.workspacePermission])}
+                </span>
+              </dd>
+            </div>
+          {/if}
+
+          {#if thread.runtimeContext.workspaceCapabilities.length > 0}
+            <div class="space-y-2 px-4 py-3">
+              <dt class="text-ink-muted">{t("context.fieldCapabilities")}</dt>
+              <dd class="flex flex-wrap gap-1.5">
+                {#each thread.runtimeContext.workspaceCapabilities as cap (cap)}
+                  <span class="rounded bg-subtle px-2 py-0.5 text-[12px] text-ink">
+                    {t(WORKSPACE_CAPABILITY_KEYS[cap])}
+                  </span>
+                {/each}
+              </dd>
+            </div>
+          {/if}
+        </dl>
+      </div>
     {:else}
       <div class="space-y-2">
         <div class="text-[13px] text-ink-muted">{t("inspector.logsDesc")}</div>

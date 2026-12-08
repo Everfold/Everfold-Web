@@ -1,25 +1,97 @@
-export type AgentStatus = "online" | "busy" | "offline";
 export type SemanticStatus =
   "idle" | "thinking" | "running" | "waiting" | "success" | "error" | "cancelled";
+
 export type ExecutionMode = "chat" | "plan" | "auto";
 export type ArtifactKind = "code" | "diff" | "markdown" | "html" | "log";
 export type ConnectionState = "connected" | "connecting" | "disconnected";
 
-export interface McpServerInfo {
-  name: string;
-  status: "connected" | "degraded" | "offline";
-  toolCount: number;
-}
+export type NodeRole = "authority" | "worker";
+export type NodeStatus = "online" | "degraded" | "offline";
+export type NodeCapability =
+  "loop_host" | "llm_gateway" | "tool_runtime" | "mcp_bridge" | "code_mode";
 
-export interface AgentProfile {
+export type WorkspacePermissionLevel = "read_only" | "workspace_write" | "full_access";
+export type WorkspaceCapability = "shell" | "file_edit" | "mcp" | "code_mode" | "network";
+
+export interface WorkspaceDescriptor {
   id: string;
   name: string;
-  description: string;
-  model: string;
-  endpoint: string;
-  status: AgentStatus;
-  tools: string[];
-  mcpServers: McpServerInfo[];
+  fileScope: string;
+  permissionLevel: WorkspacePermissionLevel;
+  capabilities: WorkspaceCapability[];
+  description?: string;
+}
+
+export interface NodeDescriptor {
+  id: string;
+  name: string;
+  platform: string;
+  roles: NodeRole[];
+  status: NodeStatus;
+  capabilities: NodeCapability[];
+  latencyMs?: number;
+  isLocalDevice?: boolean;
+  workspaces: WorkspaceDescriptor[];
+}
+
+export interface NodeAttribution {
+  nodeId: string;
+  nodeName: string;
+  platform: string;
+}
+
+export type ModelCapability = "reasoning" | "tool_use" | "vision" | "code_mode";
+export type ReasoningEffort = "low" | "medium" | "high" | "max";
+
+export interface ModelDescriptor {
+  id: string;
+  displayName: string;
+  provider: string;
+  contextWindowLabel: string;
+  hostNodeName: string;
+  capabilities: ModelCapability[];
+  supportedEfforts: ReasoningEffort[];
+  defaultEffort?: ReasoningEffort;
+  isDefault?: boolean;
+}
+
+export type LoopState =
+  "idle" | "planning" | "executing_action" | "paused" | "awaiting_input" | "completed" | "failed";
+
+export type ActionKind = "llm_request" | "tool_call" | "mcp_call" | "code_mode";
+
+export interface SessionAttachment {
+  id: string;
+  displayName: string;
+  mimeType: string;
+  sizeBytes?: number;
+  previewUrl?: string;
+}
+
+export interface SessionRuntimeContext {
+  nodeId: string;
+  nodeName: string;
+  nodePlatform: string;
+  workspaceId?: string;
+  workspaceName: string;
+  workspaceFileScope: string;
+  workspacePermission?: WorkspacePermissionLevel;
+  workspaceCapabilities: WorkspaceCapability[];
+}
+
+export interface SessionSearchFilter {
+  workspaceName?: string;
+  nodeName?: string;
+  loopState?: LoopState;
+  includeArchived: boolean;
+}
+
+export type SessionMatchSource = "title" | "message";
+
+export interface SessionSearchHit {
+  thread: Thread;
+  matchedSnippet?: string;
+  matchSource?: SessionMatchSource;
 }
 
 export interface Artifact {
@@ -51,6 +123,8 @@ export interface ToolCallBlockData {
   id: string;
   toolName: string;
   summary: string;
+  actionKind?: ActionKind;
+  executedOn?: NodeAttribution;
   input: Record<string, unknown>;
   output?: string;
   status: "running" | "success" | "error";
@@ -86,8 +160,9 @@ export interface Message {
   role: "user" | "assistant";
   createdAt: string;
   blocks: ContentBlock[];
+  attachments?: SessionAttachment[];
   runId?: string;
-  status: "streaming" | "awaiting_approval" | "done" | "error" | "cancelled";
+  status: "streaming" | "paused" | "awaiting_approval" | "done" | "error" | "cancelled";
 }
 
 export type AgentEvent =
@@ -96,7 +171,10 @@ export type AgentEvent =
       seq: number;
       runId: string;
       timestamp: string;
-      agentId: string;
+      modelId: string;
+      nodeId: string;
+      workspaceId?: string;
+      reasoningEffort?: ReasoningEffort;
     }
   | {
       type: "reasoning_delta";
@@ -130,6 +208,8 @@ export type AgentEvent =
       blockId: string;
       toolName: string;
       summary: string;
+      actionKind?: ActionKind;
+      executedOn?: NodeAttribution;
       input: Record<string, unknown>;
     }
   | {
@@ -172,6 +252,19 @@ export type AgentEvent =
       artifact: Artifact;
     }
   | {
+      type: "run_paused";
+      seq: number;
+      runId: string;
+      timestamp: string;
+    }
+  | {
+      type: "run_resumed";
+      seq: number;
+      runId: string;
+      timestamp: string;
+      steeringMessage?: string;
+    }
+  | {
       type: "run_completed";
       seq: number;
       runId: string;
@@ -202,8 +295,13 @@ export interface RunEventLogEntry {
 export interface Thread {
   id: string;
   title: string;
-  agentId: string;
+  modelId: string;
+  reasoningEffort?: ReasoningEffort;
+  runtimeContext: SessionRuntimeContext;
   mode: ExecutionMode;
+  loopState: LoopState;
+  isPinned: boolean;
+  isArchived: boolean;
   createdAt: string;
   updatedAt: string;
   activeRunId: string | null;
@@ -211,11 +309,6 @@ export interface Thread {
   messages: Message[];
   artifacts: Record<string, Artifact>;
   eventLog: RunEventLogEntry[];
-}
-
-export interface BackendConfig {
-  mode: "demo" | "remote";
-  baseUrl: string;
 }
 
 export function nowIso(): string {

@@ -23,14 +23,15 @@ describe("WorkspaceStore & DemoAgentClient", () => {
     expect(parseAgentEvent(JSON.stringify({ type: "unknown_event" }))).toBeNull();
 
     const store = new WorkspaceStore();
-    const thread = store.createThread("everfold-coder", "单元测试会话");
+    const thread = store.createThread({ title: "单元测试会话" });
 
     store.applyEvent(thread.id, {
       type: "run_started",
       seq: 1,
       runId: "run-test",
       timestamp: "2026-12-07T00:00:01Z",
-      agentId: "everfold-coder",
+      modelId: "model-claude-sonnet",
+      nodeId: "node-authority-cloud",
     });
     store.applyEvent(thread.id, {
       type: "text_delta",
@@ -68,7 +69,7 @@ describe("WorkspaceStore & DemoAgentClient", () => {
 
   it("handles full DemoAgentClient HITL approval and rejection flows", async () => {
     const store = new WorkspaceStore();
-    const threadApprove = store.createThread("everfold-coder");
+    const threadApprove = store.createThread();
 
     const runPromise = store.sendMessage(threadApprove.id, "审查 Rust Axum SSE 路由", "plan");
 
@@ -88,7 +89,7 @@ describe("WorkspaceStore & DemoAgentClient", () => {
     expect(Object.keys(doneThread?.artifacts ?? {}).length).toBeGreaterThan(0);
 
     // Now test rejection path
-    const threadReject = store.createThread("everfold-ops");
+    const threadReject = store.createThread();
     const rejectRun = store.sendMessage(threadReject.id, "排查容器内存升高", "plan");
 
     await vi.waitFor(() => {

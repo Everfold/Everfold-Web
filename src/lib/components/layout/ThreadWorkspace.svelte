@@ -22,9 +22,14 @@
   let { thread, onOpenMobileMenu }: Props = $props();
   const store = getWorkspaceContext();
 
-  let agent = $derived(store.getAgent(thread.agentId));
+  let model = $derived(store.getModel(thread.modelId));
   let isRunning = $derived(thread.activeRunId !== null);
   let artifactCount = $derived(Object.keys(thread.artifacts).length);
+  let contextLabel = $derived(
+    thread.runtimeContext.workspaceName
+      ? `${thread.runtimeContext.nodeName} · ${thread.runtimeContext.workspaceName}`
+      : thread.runtimeContext.nodeName,
+  );
 </script>
 
 <div class="flex h-full min-w-0 flex-1 flex-col bg-canvas">
@@ -44,9 +49,16 @@
       <div class="min-w-0">
         <h1 class="truncate text-sm font-semibold text-ink">{thread.title}</h1>
         <div class="flex items-center gap-2 text-[13px] text-ink-muted">
-          <span>{agent?.name ?? thread.agentId}</span>
-          {#if agent}
-            <span class="hidden font-mono sm:inline">· {agent.model}</span>
+          <button
+            type="button"
+            onclick={() => store.openContext()}
+            aria-label={t("chat.contextBadgeAria", { context: contextLabel })}
+            class="cursor-pointer truncate hover:text-ink hover:underline"
+          >
+            {contextLabel}
+          </button>
+          {#if model}
+            <span class="hidden font-mono sm:inline">· {model.displayName}</span>
           {/if}
         </div>
       </div>
@@ -60,7 +72,9 @@
             ? "running"
             : "error"}
         showLabel
-        label={store.config.mode === "demo" ? t("status.demoMode") : t("status.remoteBackend")}
+        label={store.hostedMode === "authority"
+          ? t("status.authorityOnline")
+          : t("status.demoPreview")}
         class="hidden sm:inline-flex"
       />
 
@@ -93,13 +107,13 @@
         {#if thread.messages.length === 0}
           <ConversationEmptyState
             title={t("chat.emptyTitle")}
-            description={t("chat.emptyDesc", { agent: agent?.name ?? "Agent" })}
+            description={t("chat.emptyDesc", { model: model?.displayName ?? "Everfold Agent" })}
           />
         {:else}
           {#each thread.messages as message (message.id)}
             <MessageItem
               {message}
-              agentName={agent?.name ?? thread.agentId}
+              agentName={model?.displayName ?? thread.modelId}
               onApprove={(approvalId: string, decision: "approve" | "reject", reason?: string) =>
                 void store.approveAction(thread.id, approvalId, decision, reason)}
               onOpenArtifact={(artifactId: string) => store.openArtifact(artifactId)}

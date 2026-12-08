@@ -1,7 +1,8 @@
 <script lang="ts">
   import { page } from "$app/state";
   import { resolve } from "$app/paths";
-  import { Activity, Bot, Languages, Plus, Settings, Trash2, X } from "@lucide/svelte";
+  import { Activity, Languages, Plus, Server, Settings, Trash2, X } from "@lucide/svelte";
+  import { loopStateToSemanticStatus } from "#lib/agent/labels";
   import { getWorkspaceContext } from "#lib/agent/store.svelte";
   import type { SemanticStatus, Thread } from "#lib/agent/types";
   import { Button } from "#lib/components/ui/button";
@@ -18,10 +19,14 @@
   const store = getWorkspaceContext();
 
   function getThreadStatus(thread: Thread): SemanticStatus | null {
-    if (thread.activeRunId) {
-      const last = thread.messages.at(-1);
-      if (last?.status === "awaiting_approval") return "waiting";
-      return "running";
+    if (
+      thread.activeRunId ||
+      thread.loopState === "planning" ||
+      thread.loopState === "executing_action" ||
+      thread.loopState === "paused" ||
+      thread.loopState === "awaiting_input"
+    ) {
+      return loopStateToSemanticStatus(thread.loopState);
     }
     const hasPending = thread.messages.some((m) =>
       m.blocks.some((b) => b.type === "approval" && b.status === "pending"),
@@ -30,7 +35,9 @@
   }
 
   let sortedThreads = $derived(
-    [...store.threads].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
+    [...store.threads]
+      .filter((tItem) => !tItem.isArchived)
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
   );
 
   let currentPath = $derived(page.url.pathname);
@@ -145,17 +152,17 @@
     aria-label={t("sidebar.systemNav")}
   >
     <a
-      href={resolve("/agents")}
+      href={resolve("/nodes")}
       onclick={onCloseMobile}
       class={[
         "flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors lg:min-h-0",
-        currentPath === resolve("/agents")
+        currentPath === resolve("/nodes")
           ? "bg-subtle text-ink"
           : "text-ink-muted hover:bg-subtle/60 hover:text-ink",
       ]}
     >
-      <Bot class="h-4 w-4 shrink-0" />
-      <span>{t("sidebar.agents")}</span>
+      <Server class="h-4 w-4 shrink-0" />
+      <span>{t("sidebar.nodes")}</span>
     </a>
 
     <a
@@ -204,7 +211,9 @@
         class="inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-ink-muted transition-colors hover:bg-subtle/60 hover:text-ink focus-visible:outline-2 focus-visible:outline-brand lg:h-8 lg:px-2"
       >
         <Languages class="h-3.5 w-3.5 shrink-0" />
-        <span>{i18n.resolvedLocale === "zh-CN" ? "EN" : "中"}</span>
+        <span>
+          {i18n.resolvedLocale === "zh-CN" ? "简" : i18n.resolvedLocale === "zh-Hant" ? "繁" : "EN"}
+        </span>
       </button>
     </div>
   </nav>

@@ -39,7 +39,7 @@
     </div>
   </div>
 {:else}
-  <article class="py-3" aria-label={t("chat.assistantReply", { agent: agentName })}>
+  <article class="py-3" aria-label={t("chat.assistantReply", { model: agentName })}>
     <header class="mb-2 flex items-center gap-2.5 text-[13px] font-medium text-ink-muted">
       <span class="text-ink">{agentName}</span>
       {#if message.status === "streaming"}

@@ -13,8 +13,20 @@
           if (meta) meta.setAttribute("content", saved);
         }
         const savedLocale = localStorage.getItem("everfold:locale");
-        if (savedLocale === "zh-CN" || savedLocale === "en") {
+        if (savedLocale === "zh-CN" || savedLocale === "zh-Hant" || savedLocale === "en") {
           document.documentElement.lang = savedLocale;
+        }
+        const savedPrefs = localStorage.getItem("everfold:prefs");
+        if (savedPrefs) {
+          const prefs = JSON.parse(savedPrefs);
+          if (prefs && typeof prefs === "object") {
+            if (typeof prefs.chatTextSize === "string") {
+              document.documentElement.dataset.textSize = prefs.chatTextSize;
+            }
+            if (typeof prefs.animationSpeed === "string") {
+              document.documentElement.dataset.motionSpeed = prefs.animationSpeed;
+            }
+          }
         }
       } catch {}
     </script>

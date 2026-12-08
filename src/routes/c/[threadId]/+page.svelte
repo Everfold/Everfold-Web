@@ -36,7 +36,7 @@
           {thread}
           tab={store.inspectorTab}
           selectedArtifactId={store.selectedArtifactId}
-          onTabChange={(tab: "artifact" | "logs") => {
+          onTabChange={(tab: "artifact" | "context" | "logs") => {
             store.inspectorTab = tab;
           }}
           onSelectArtifact={(id: string) => {
@@ -61,7 +61,7 @@
         {thread}
         tab={store.inspectorTab}
         selectedArtifactId={store.selectedArtifactId}
-        onTabChange={(tab: "artifact" | "logs") => {
+        onTabChange={(tab: "artifact" | "context" | "logs") => {
           store.inspectorTab = tab;
         }}
         onSelectArtifact={(id: string) => {

@@ -1,6 +1,6 @@
 <script module lang="ts">
   import preview from "../../../../.storybook/preview";
-  import { DEMO_AGENTS } from "#lib/agent/client";
+  import { DEMO_MODELS } from "#lib/agent/client";
   import Composer from "./Composer.svelte";
   import { expect, fn } from "storybook/test";
 
@@ -8,11 +8,11 @@
     component: Composer,
     tags: ["autodocs"],
     args: {
-      agents: DEMO_AGENTS,
-      selectedAgentId: DEMO_AGENTS[0].id,
+      models: DEMO_MODELS,
+      selectedModelId: DEMO_MODELS[0].id,
       onSubmit: fn(),
       onStop: fn(),
-      onAgentChange: fn(),
+      onModelChange: fn(),
     },
   });
 </script>

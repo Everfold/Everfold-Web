@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import "./layout.css";
   import { goto } from "$app/navigation";
   import { resolve } from "$app/paths";
@@ -6,12 +7,17 @@
   import { WorkspaceStore, setWorkspaceContext } from "#lib/agent/store.svelte";
   import AppSidebar from "#lib/components/layout/AppSidebar.svelte";
   import { t } from "#lib/i18n/index.svelte";
+  import "#lib/preferences.svelte";
   import type { LayoutProps } from "./$types";
 
   let { children }: LayoutProps = $props();
 
   const store = new WorkspaceStore();
   setWorkspaceContext(store);
+
+  onMount(() => {
+    void store.bootstrapSameOrigin();
+  });
 
   function handleNewThread() {
     const thread = store.createThread();

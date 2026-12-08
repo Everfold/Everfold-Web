@@ -1,28 +1,28 @@
 <script lang="ts">
   import { ArrowUp, Square } from "@lucide/svelte";
-  import type { AgentProfile, ExecutionMode } from "#lib/agent/types";
+  import type { ExecutionMode, ModelDescriptor } from "#lib/agent/types";
   import { Button } from "#lib/components/ui/button";
   import { t } from "#lib/i18n/index.svelte";
 
   interface Props {
-    agents?: AgentProfile[];
-    selectedAgentId?: string;
+    models?: ModelDescriptor[];
+    selectedModelId?: string;
     mode?: ExecutionMode;
     isRunning?: boolean;
     placeholder?: string;
-    onAgentChange?: (agentId: string) => void;
+    onModelChange?: (modelId: string) => void;
     onModeChange?: (mode: ExecutionMode) => void;
     onSubmit: (prompt: string, mode: ExecutionMode) => void;
     onStop?: () => void;
   }
 
   let {
-    agents = [],
-    selectedAgentId = "",
+    models = [],
+    selectedModelId = "",
     mode = $bindable<ExecutionMode>("plan"),
     isRunning = false,
     placeholder,
-    onAgentChange,
+    onModelChange,
     onModeChange,
     onSubmit,
     onStop,
@@ -80,17 +80,17 @@
     class="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-2"
   >
     <div class="flex flex-wrap items-center gap-2">
-      {#if agents.length > 0}
-        <label for={agentSelectId} class="sr-only">{t("composer.selectAgent")}</label>
+      {#if models.length > 0}
+        <label for={agentSelectId} class="sr-only">{t("model.selectModel")}</label>
         <select
           id={agentSelectId}
-          value={selectedAgentId}
-          onchange={(e) => onAgentChange?.(e.currentTarget.value)}
+          value={selectedModelId}
+          onchange={(e) => onModelChange?.(e.currentTarget.value)}
           disabled={isRunning}
           class="h-10 rounded-md border border-border bg-subtle/60 py-0 pr-7 pl-2.5 text-base font-medium text-ink focus:border-brand focus:ring-0 focus:outline-none disabled:opacity-60 sm:h-8 sm:text-[13px]"
         >
-          {#each agents as agent (agent.id)}
-            <option value={agent.id}>{agent.name}</option>
+          {#each models as model (model.id)}
+            <option value={model.id}>{model.displayName}</option>
           {/each}
         </select>
       {/if}

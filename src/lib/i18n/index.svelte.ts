@@ -1,7 +1,8 @@
 import { en } from "./messages/en";
 import { zhCN, type MessageKey } from "./messages/zh-CN";
+import { zhHant } from "./messages/zh-Hant";
 
-export type Locale = "zh-CN" | "en";
+export type Locale = "zh-CN" | "zh-Hant" | "en";
 export type LocalePreference = "system" | Locale;
 export type { MessageKey };
 
@@ -9,21 +10,29 @@ const STORAGE_KEY = "everfold:locale";
 
 const dictionaries: Record<Locale, Record<MessageKey, string>> = {
   "zh-CN": zhCN,
+  "zh-Hant": zhHant,
   en,
 };
 
 export function detectBrowserLocale(): Locale {
   if (typeof navigator === "undefined") return "zh-CN";
-  const lang = (navigator.language || "").toLowerCase();
+  const lang = (navigator.language || "").toLowerCase().replaceAll("_", "-");
   if (lang.startsWith("en")) return "en";
+  if (lang.startsWith("zh-hant") || lang === "zh-tw" || lang === "zh-hk" || lang === "zh-mo") {
+    return "zh-Hant";
+  }
   return "zh-CN";
+}
+
+function isLocale(value: string | null): value is Locale {
+  return value === "zh-CN" || value === "zh-Hant" || value === "en";
 }
 
 function readStoredPreference(): LocalePreference {
   try {
     if (typeof localStorage === "undefined") return "system";
     const value = localStorage.getItem(STORAGE_KEY);
-    if (value === "zh-CN" || value === "en") {
+    if (isLocale(value)) {
       return value;
     }
   } catch {
@@ -57,8 +66,7 @@ export class LocaleController {
 
       const onStorage = (event: StorageEvent) => {
         if (event.key !== STORAGE_KEY) return;
-        const next: LocalePreference =
-          event.newValue === "zh-CN" || event.newValue === "en" ? event.newValue : "system";
+        const next: LocalePreference = isLocale(event.newValue) ? event.newValue : "system";
         this.preference = next;
         syncDocumentLang(this.resolvedLocale);
       };
@@ -83,7 +91,9 @@ export class LocaleController {
   }
 
   toggleLocale(): void {
-    this.setPreference(this.resolvedLocale === "zh-CN" ? "en" : "zh-CN");
+    const order: Locale[] = ["zh-CN", "zh-Hant", "en"];
+    const nextIndex = (order.indexOf(this.resolvedLocale) + 1) % order.length;
+    this.setPreference(order[nextIndex]);
   }
 
   t(key: MessageKey, params?: Record<string, string | number>): string {
