@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { Menu } from "@lucide/svelte";
+  import { resolve } from "$app/paths";
+  import { Archive, ChevronRight, Menu } from "@lucide/svelte";
   import { getWorkspaceContext } from "#lib/agent/store.svelte";
   import { Button } from "#lib/components/ui/button";
   import { i18n, t, type LocalePreference } from "#lib/i18n/index.svelte";
@@ -276,6 +277,24 @@
             />
           </label>
         </div>
+
+        <a
+          href={resolve("/archived")}
+          class="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-border bg-canvas/50 px-4 py-3 transition-colors hover:border-border-strong hover:bg-subtle/60"
+        >
+          <div class="flex items-center gap-3">
+            <Archive class="h-4 w-4 shrink-0 text-brand" />
+            <div>
+              <div class="text-sm font-medium text-ink">{t("settings.archivedEntryTitle")}</div>
+              <div class="text-[13px] text-ink-muted">
+                {store.archivedCount === 0
+                  ? t("settings.archivedEntryEmpty")
+                  : t("settings.archivedEntryCount", { count: store.archivedCount })}
+              </div>
+            </div>
+          </div>
+          <ChevronRight class="h-4 w-4 shrink-0 text-ink-muted" />
+        </a>
       </section>
 
       <section class="rounded-xl border border-border bg-surface p-5">

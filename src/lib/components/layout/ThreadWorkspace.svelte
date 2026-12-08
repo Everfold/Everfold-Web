@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Menu, PanelRightClose, PanelRightOpen } from "@lucide/svelte";
+  import { Archive, Menu, PanelRightClose, PanelRightOpen, RotateCcw } from "@lucide/svelte";
   import { getWorkspaceContext } from "#lib/agent/store.svelte";
   import type { ExecutionMode, Thread } from "#lib/agent/types";
   import {
@@ -129,16 +129,35 @@
     class="shrink-0 border-t border-border/70 bg-canvas px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:px-6"
   >
     <div class="mx-auto max-w-[760px]">
-      <Composer
-        mode={thread.mode}
-        {isRunning}
-        onModeChange={(nextMode: ExecutionMode) => {
-          thread.mode = nextMode;
-        }}
-        onSubmit={(prompt: string, chosenMode: ExecutionMode) =>
-          void store.sendMessage(thread.id, prompt, chosenMode)}
-        onStop={() => void store.cancelActiveRun(thread.id)}
-      />
+      {#if thread.isArchived}
+        <div
+          class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-4 py-3"
+        >
+          <div class="flex items-center gap-2.5 text-sm text-ink-muted">
+            <Archive class="h-4 w-4 shrink-0" />
+            <span>{t("chat.archivedBanner")}</span>
+          </div>
+          <Button
+            variant="default"
+            size="sm"
+            onclick={() => store.setThreadArchived(thread.id, false)}
+          >
+            <RotateCcw class="h-3.5 w-3.5" />
+            <span>{t("chat.restoreThread")}</span>
+          </Button>
+        </div>
+      {:else}
+        <Composer
+          mode={thread.mode}
+          {isRunning}
+          onModeChange={(nextMode: ExecutionMode) => {
+            thread.mode = nextMode;
+          }}
+          onSubmit={(prompt: string, chosenMode: ExecutionMode) =>
+            void store.sendMessage(thread.id, prompt, chosenMode)}
+          onStop={() => void store.cancelActiveRun(thread.id)}
+        />
+      {/if}
     </div>
   </div>
 </div>
