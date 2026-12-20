@@ -69,7 +69,7 @@
     "@lucide/svelte": "^1.89.0",
     "@shikijs/langs": "^4.6.1",
     "@shikijs/themes": "^4.6.1",
-    "bits-ui": "^2.24.0",
+    "bits-ui": "^2.24.1",
     "clsx": "^2.1.1",
     "dompurify": "^3.5.1",
     "katex": "^0.19.1",
